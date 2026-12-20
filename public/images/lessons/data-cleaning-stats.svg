@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" role="img" aria-label="Data Cleaning and Exploratory Statistics">
+  <rect width="880" height="260" rx="22" fill="#f4f3fb" stroke="#dedafa" stroke-width="2"/>
+  <text x="36" y="40" fill="#7267dd" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="1.3">DATA CLEANING &amp; SUMMARY PATTERNS</text>
+  <rect x="36" y="60" width="250" height="170" rx="14" fill="#fff" stroke="#e4d6d6"/>
+  <text x="54" y="88" fill="#a53d3d" font-family="sans-serif" font-size="14" font-weight="800">Raw Dataset</text>
+  <g font-family="monospace" font-size="12" fill="#525866">
+    <text x="54" y="118">" phnom penh " | NaN</text>
+    <text x="54" y="144">"Phnom Penh"   | 91</text>
+    <text x="54" y="170">"Phnom Penh"   | 91  (dup)</text>
+    <text x="54" y="196">"SIEM REAP"    | 84</text>
+  </g>
+
+  <path d="M300 145h38" stroke="#7267dd" stroke-width="4" stroke-linecap="round"/>
+  <path d="m328 137 12 8-12 8" fill="none" stroke="#7267dd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="352" y="60" width="248" height="170" rx="14" fill="#fff" stroke="#cde2b6"/>
+  <text x="370" y="88" fill="#4f7724" font-family="sans-serif" font-size="14" font-weight="800">Cleaned Data</text>
+  <g font-family="monospace" font-size="12" fill="#27323f">
+    <text x="370" y="118">Phnom Penh | 87.5 (median)</text>
+    <text x="370" y="144">Phnom Penh | 91.0</text>
+    <text x="370" y="170">Siem Reap  | 84.0</text>
+    <text x="370" y="198" fill="#4f7724">0 nulls · 0 duplicates</text>
+  </g>
+
+  <rect x="622" y="60" width="222" height="170" rx="14" fill="#17202a"/>
+  <text x="642" y="88" fill="#b9ef66" font-family="sans-serif" font-size="14" font-weight="800">Visual Summary</text>
+  <rect x="650" y="154" width="32" height="52" rx="6" fill="#7267dd"/>
+  <rect x="698" y="122" width="32" height="84" rx="6" fill="#b9ef66"/>
+  <rect x="746" y="138" width="32" height="68" rx="6" fill="#4d9fc6"/>
+  <rect x="794" y="112" width="32" height="94" rx="6" fill="#ffcb68"/>
+</svg>

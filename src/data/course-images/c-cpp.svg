@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142f55"/><stop offset="1" stop-color="#397db1"/></linearGradient></defs>
+  <rect width="960" height="540" rx="40" fill="url(#bg)"/>
+  <circle cx="744" cy="114" r="155" fill="#6ba8d5" opacity=".22"/>
+  <circle cx="200" cy="460" r="210" fill="#0d2546" opacity=".28"/>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="m254 193-74 77 74 77m111-154 74 77-74 77"/>
+  </g>
+  <rect x="474" y="146" width="290" height="246" rx="28" fill="#f7fbff"/>
+  <path d="M474 201h290" stroke="#d7e5ef" stroke-width="5"/>
+  <circle cx="510" cy="175" r="9" fill="#ef837c"/><circle cx="540" cy="175" r="9" fill="#e7bd59"/><circle cx="570" cy="175" r="9" fill="#78bd91"/>
+  <path d="M527 250h84m-84 47h157m-157 47h115" stroke="#a9c1d4" stroke-width="12" stroke-linecap="round"/>
+  <rect x="629" y="234" width="86" height="82" rx="18" fill="#2268a0"/>
+  <text x="672" y="287" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle">C++</text>
+</svg>

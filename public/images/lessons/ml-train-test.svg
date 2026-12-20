@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" role="img" aria-label="Machine Learning Train Test Split and Evaluation">
+  <rect width="880" height="260" rx="22" fill="#17202a"/>
+  <text x="36" y="40" fill="#c9c3ff" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">TRAIN / TEST SPLIT &amp; EVALUATION</text>
+  <rect x="36" y="68" width="248" height="44" rx="10" fill="#7267dd"/>
+  <text x="160" y="95" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="14" font-weight="700">80% Training Data (X_train)</text>
+  <rect x="294" y="68" width="122" height="44" rx="10" fill="#b9ef66"/>
+  <text x="355" y="95" text-anchor="middle" fill="#17202a" font-family="sans-serif" font-size="14" font-weight="800">20% Test</text>
+
+  <rect x="36" y="136" width="380" height="90" rx="14" fill="#232c3d" stroke="#3d4961"/>
+  <text x="56" y="168" fill="#fff" font-family="sans-serif" font-size="15" font-weight="700">model.fit(X_train, y_train)</text>
+  <text x="56" y="196" fill="#9fb3c8" font-family="monospace" font-size="13">Learn pattern without seeing X_test</text>
+
+  <path d="M432 150h36" stroke="#b9ef66" stroke-width="3" stroke-linecap="round"/>
+  <path d="m460 143 10 7-10 7" fill="none" stroke="#b9ef66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="486" y="68" width="358" height="158" rx="16" fill="#ffffff"/>
+  <text x="508" y="98" fill="#17202a" font-family="sans-serif" font-size="15" font-weight="800">Prediction vs Actual</text>
+  <line x1="510" y1="202" x2="820" y2="202" stroke="#d9dfe8" stroke-width="2"/>
+  <line x1="520" y1="196" x2="808" y2="112" stroke="#7267dd" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="556" cy="184" r="7" fill="#b9ef66" stroke="#17202a" stroke-width="2"/>
+  <circle cx="622" cy="158" r="7" fill="#b9ef66" stroke="#17202a" stroke-width="2"/>
+  <circle cx="696" cy="148" r="7" fill="#b9ef66" stroke="#17202a" stroke-width="2"/>
+  <circle cx="776" cy="118" r="7" fill="#b9ef66" stroke="#17202a" stroke-width="2"/>
+  <text x="508" y="218" fill="#5e6573" font-family="monospace" font-size="12">MAE = 2.4 pts · Compare vs baseline</text>
+</svg>

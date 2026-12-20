@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" role="img" aria-label="Analytics Data Model and Scheduled Workflow">
+  <rect width="880" height="260" rx="22" fill="#17202a"/>
+  <text x="36" y="40" fill="#e48c65" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">ANALYTICS DATA MODEL &amp; SCHEDULED RUNS</text>
+  <rect x="36" y="72" width="214" height="148" rx="14" fill="#232c3d" stroke="#4d9fc6"/>
+  <text x="54" y="100" fill="#8ad4f5" font-family="sans-serif" font-size="14" font-weight="800">dim_students</text>
+  <text x="54" y="130" fill="#d3d8e2" font-family="monospace" font-size="12">student_id (PK)</text>
+  <text x="54" y="152" fill="#d3d8e2" font-family="monospace" font-size="12">name</text>
+  <text x="54" y="174" fill="#d3d8e2" font-family="monospace" font-size="12">email</text>
+
+  <path d="M254 146h54" stroke="#b9ef66" stroke-width="3"/>
+  <rect x="312" y="64" width="256" height="164" rx="14" fill="#2d2957" stroke="#b9ef66" stroke-width="2"/>
+  <text x="332" y="94" fill="#b9ef66" font-family="sans-serif" font-size="15" font-weight="800">fact_enrollments</text>
+  <text x="332" y="124" fill="#ffffff" font-family="monospace" font-size="12">enrollment_id (PK)</text>
+  <text x="332" y="148" fill="#ffffff" font-family="monospace" font-size="12">student_id (FK)</text>
+  <text x="332" y="172" fill="#ffffff" font-family="monospace" font-size="12">course_id (FK)</text>
+  <text x="332" y="196" fill="#c9c3ff" font-family="monospace" font-size="12">enrolled_date · amount</text>
+
+  <path d="M572 146h54" stroke="#b9ef66" stroke-width="3"/>
+  <rect x="630" y="72" width="214" height="148" rx="14" fill="#232c3d" stroke="#e48c65"/>
+  <text x="648" y="100" fill="#f7c8b2" font-family="sans-serif" font-size="14" font-weight="800">dim_courses</text>
+  <text x="648" y="130" fill="#d3d8e2" font-family="monospace" font-size="12">course_id (PK)</text>
+  <text x="648" y="152" fill="#d3d8e2" font-family="monospace" font-size="12">title</text>
+  <text x="648" y="174" fill="#d3d8e2" font-family="monospace" font-size="12">instructor</text>
+</svg>

@@ -1,0 +1,2168 @@
+{
+  "data-science": {
+    "title": "Data Science",
+    "level": "Beginner",
+    "overview": "Learn how data scientists turn raw questions and messy datasets into clear insights and beginner machine-learning models using Python.",
+    "lessons": [
+      {
+        "title": "What data science is and how it answers questions",
+        "duration": "15 min",
+        "summary": "Discover what data science actually means in day-to-day work, how it differs from traditional reporting, and how every good project starts with a clear, measurable question rather than a complicated algorithm.",
+        "keyPoints": [
+          "Compare descriptive, diagnostic, predictive, and prescriptive questions.",
+          "Walk through the end-to-end data science workflow: question, data, exploration, modeling, and communication.",
+          "Identify real beginner-friendly problems such as predicting student study hours or store demand."
+        ],
+        "practice": "Write down 3 everyday questions you could investigate with a simple table of numbers (for example: what factors affect daily coffee shop sales?).",
+        "example": "orders = [\n    {\"distance_km\": 1.8, \"rain\": False, \"late\": False},\n    {\"distance_km\": 6.4, \"rain\": True, \"late\": True},\n    {\"distance_km\": 5.1, \"rain\": True, \"late\": True},\n]\n\nlate_rate = sum(1 for o in orders if o[\"late\"]) / len(orders)\nprint(f\"Late delivery rate: {late_rate:.0%}\")",
+        "sampleData": {
+          "title": "Sample Delivery Question Dataset",
+          "headers": ["order_id", "distance_km", "rain", "late"],
+          "rows": [
+            ["101", "1.8", "False", "False"],
+            ["102", "6.4", "True", "True"],
+            ["103", "5.1", "True", "True"]
+          ],
+          "output": "Late delivery rate: 67% (2 of 3 orders with >5 km in rain arrived late)"
+        },
+        "image": "/images/lessons/data-science-workflow.svg",
+        "imageAlt": "Four-step data science workflow from asking a question to modeling and sharing findings"
+      },
+      {
+        "title": "Set up Python and work in a notebook",
+        "duration": "20 min",
+        "summary": "Set up a beginner-friendly Python environment and learn how interactive notebooks (like Jupyter Notebook or Google Colab) let you mix explanations, code, and output charts in one place.",
+        "keyPoints": [
+          "Understand the difference between code cells and Markdown text cells.",
+          "Run cells in order and restart the kernel cleanly when variables get out of sync.",
+          "Check installed Python and library versions before starting a project."
+        ],
+        "practice": "Create a new notebook, add a Markdown heading introducing your project, and run a code cell that prints your Python version.",
+        "example": "import sys\nimport platform\n\nstudy_hours = [4, 6, 8]\nprint(\"Python:\", sys.version.split()[0])\nprint(\"OS:\", platform.system())\nprint(\"Mean hours:\", sum(study_hours) / len(study_hours))",
+        "sampleData": {
+          "title": "Notebook Cell Input & Output",
+          "headers": ["cell", "type", "purpose"],
+          "rows": [
+            ["Cell 1", "Markdown", "# Student Score Analysis"],
+            ["Cell 2", "Code", "Check Python version & list mean"]
+          ],
+          "output": "Python: 3.12.2\nOS: Linux\nMean hours: 6.0"
+        },
+        "image": "/images/lessons/notebook-dataframe.svg",
+        "imageAlt": "Interactive notebook cell paired with structured tabular output"
+      },
+      {
+        "title": "Learn Python basics for data work",
+        "duration": "25 min",
+        "summary": "Practice the core Python building blocks you will use constantly in data science: numbers, strings, lists, dictionaries, loops, and functions.",
+        "keyPoints": [
+          "Store collections of records using lists and dictionaries.",
+          "Use list comprehensions and loops to calculate quick totals and averages.",
+          "Write small reusable functions to keep data steps readable."
+        ],
+        "practice": "Given a list of five daily temperatures, write a Python function that returns the average and the highest temperature.",
+        "example": "students = [\n    {\"name\": \"Amina\", \"score\": 88},\n    {\"name\": \"Sokha\", \"score\": 93},\n    {\"name\": \"Lina\", \"score\": 79},\n]\n\nscores = [s[\"score\"] for s in students]\nprint(f\"Average: {sum(scores) / len(scores):.1f}, Top: {max(scores)}\")",
+        "sampleData": {
+          "title": "Python List of Dictionaries",
+          "headers": ["name", "score"],
+          "rows": [
+            ["Amina", "88"],
+            ["Sokha", "93"],
+            ["Lina", "79"]
+          ],
+          "output": "Average: 86.7, Top: 93"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Data flowing from variables and collections through loops and functions"
+      },
+      {
+        "title": "Load a dataset and understand its rows, columns, and types",
+        "duration": "25 min",
+        "summary": "Use the pandas library to open a CSV file as a DataFrame and inspect its shape, column names, sample rows, and data types before doing any analysis.",
+        "keyPoints": [
+          "Load tabular data with pandas.read_csv() and inspect head(), shape, and info().",
+          "Distinguish numeric, text (categorical), boolean, and date/time columns.",
+          "Spot early issues like numbers accidentally stored as text strings."
+        ],
+        "practice": "Load a sample CSV file into a DataFrame and print the row count, column count, first 5 rows, and column types.",
+        "example": "import pandas as pd\n\ndf = pd.read_csv(\"students.csv\")\nprint(\"Shape:\", df.shape)\nprint(df.dtypes)\nprint(df.head(3))",
+        "sampleData": {
+          "title": "students.csv Preview",
+          "headers": ["id", "name", "hours", "score"],
+          "rows": [
+            ["101", "Amina", "6.5", "88"],
+            ["102", "Sokha", "8.0", "93"],
+            ["103", "Lina", "4.5", "79"]
+          ],
+          "output": "Shape: (3, 4)\nid int64 | name object | hours float64 | score int64"
+        },
+        "image": "/images/lessons/notebook-dataframe.svg",
+        "imageAlt": "Pandas DataFrame showing typed columns and sample student rows"
+      },
+      {
+        "title": "Clean missing values, duplicates, and inconsistent data",
+        "duration": "30 min",
+        "summary": "Real-world datasets are almost never tidy. Learn how to detect missing cells, duplicate rows, and inconsistent text labels, and decide whether to fix, fill, or drop them safely.",
+        "keyPoints": [
+          "Count missing values per column using isna().sum() and find duplicates with duplicated().",
+          "Standardize messy text such as extra spaces or mixed capitalization.",
+          "Document every cleaning decision so your results remain honest and repeatable."
+        ],
+        "practice": "Clean a small table by trimming whitespace in a city column, removing exact duplicate rows, and filling missing numeric values with the median.",
+        "example": "import pandas as pd\n\ndf = df.drop_duplicates()\ndf[\"city\"] = df[\"city\"].str.strip().str.title()\ndf[\"score\"] = df[\"score\"].fillna(df[\"score\"].median())\nprint(df)",
+        "sampleData": {
+          "title": "Before vs After Cleaning",
+          "headers": ["raw_city", "raw_score", "clean_city", "clean_score"],
+          "rows": [
+            ["\" phnom penh \"", "NaN", "Phnom Penh", "87.5"],
+            ["\"Phnom Penh\"", "91", "Phnom Penh", "91.0"],
+            ["\"Phnom Penh\" (dup)", "91", "(removed)", "-"],
+            ["\"SIEM REAP\"", "84", "Siem Reap", "84.0"]
+          ],
+          "output": "3 unique rows remaining, 0 missing scores, city labels standardized"
+        },
+        "image": "/images/lessons/data-cleaning-stats.svg",
+        "imageAlt": "Cleaning messy dataset strings, duplicates, and missing values into clean rows"
+      },
+      {
+        "title": "Explore data with summaries and simple statistics",
+        "duration": "25 min",
+        "summary": "Perform Exploratory Data Analysis (EDA) by grouping records and computing counts, averages, medians, and spreads to uncover initial patterns and outliers.",
+        "keyPoints": [
+          "Use describe() and value_counts() to summarize numeric and categorical columns.",
+          "Compare subgroups with groupby() aggregations.",
+          "Recognize when median is safer than mean in skewed data."
+        ],
+        "practice": "Group a sample sales or student dataset by category and calculate the count, average, and maximum value for each group.",
+        "example": "summary = (\n    df.groupby(\"category\")[\"revenue\"]\n    .agg(count=\"count\", mean=\"mean\", median=\"median\")\n    .round(2)\n)\nprint(summary)",
+        "sampleData": {
+          "title": "Grouped Revenue Summary",
+          "headers": ["category", "count", "mean", "median"],
+          "rows": [
+            ["Books", "12", "24.50", "22.00"],
+            ["Courses", "18", "58.00", "55.00"],
+            ["Tools", "9", "41.20", "35.00"]
+          ],
+          "output": "Courses lead in both volume (18 orders) and median order size ($55.00)"
+        },
+        "image": "/images/lessons/data-cleaning-stats.svg",
+        "imageAlt": "Exploratory statistics and category comparison bar chart"
+      },
+      {
+        "title": "Choose clear charts to explain patterns",
+        "duration": "25 min",
+        "summary": "Match the right chart type to the question you are answering so readers understand your pattern in seconds without misleading axes or clutter.",
+        "keyPoints": [
+          "Use bar charts for comparing categories, line charts for trends over time, histograms for distributions, and scatter plots for relationships.",
+          "Add clear titles, axis labels, and units to every visual.",
+          "Avoid visual traps like truncated y-axes or overcrowded legends."
+        ],
+        "practice": "Create two charts from a cleaned dataset: one showing a distribution (histogram) and one comparing averages across categories (bar chart).",
+        "example": "import matplotlib.pyplot as plt\n\nscores = [72, 78, 84, 88, 91, 93, 95]\nplt.hist(scores, bins=4, color=\"#7267dd\", edgecolor=\"white\")\nplt.title(\"Student Exam Score Distribution\")\nplt.xlabel(\"Score\")\nplt.ylabel(\"Students\")\nplt.show()",
+        "sampleData": {
+          "title": "Chart Selection Guide & Histogram Bins",
+          "headers": ["score_range", "student_count", "best_chart"],
+          "rows": [
+            ["70 - 79", "2", "Histogram (Distribution)"],
+            ["80 - 89", "2", "Bar (Category Compare)"],
+            ["90 - 99", "3", "Scatter (X vs Y)"]
+          ],
+          "output": "Rendered 4-bin histogram peaking in the 90-99 score band"
+        },
+        "image": "/images/lessons/charts-dashboard.svg",
+        "imageAlt": "Clear bar, trend, and KPI visual layout"
+      },
+      {
+        "title": "Understand samples, averages, correlation, and uncertainty",
+        "duration": "25 min",
+        "summary": "Build foundational statistical intuition so you know when a pattern in a sample might generalize—and remember why correlation does not automatically mean causation.",
+        "keyPoints": [
+          "Understand population vs. sample and how sample size affects confidence.",
+          "Interpret correlation values between -1 and +1 alongside scatter plots.",
+          "Spot confounding variables that can create misleading correlations."
+        ],
+        "practice": "Compute a correlation matrix on two numeric columns and write one sentence explaining another factor that could influence both.",
+        "example": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\": [2, 4, 6, 8, 10],\n    \"exam_score\": [65, 74, 81, 89, 95],\n})\nprint(df.corr().round(3))",
+        "sampleData": {
+          "title": "Study Hours vs Exam Score Data",
+          "headers": ["study_hours", "exam_score", "r_correlation"],
+          "rows": [
+            ["2", "65", "0.997 (strong positive)"],
+            ["6", "81", "0.997 (strong positive)"],
+            ["10", "95", "0.997 (strong positive)"]
+          ],
+          "output": "study_hours <-> exam_score correlation = 0.997 (note: sleep & prior practice also matter)"
+        },
+        "image": "/images/lessons/ml-train-test.svg",
+        "imageAlt": "Scatter points and fitted trend line illustrating positive correlation"
+      },
+      {
+        "title": "Train a first machine-learning model with example data",
+        "duration": "30 min",
+        "summary": "Split a dataset into training and testing parts and train a simple baseline model with scikit-learn to make predictions on unseen rows.",
+        "keyPoints": [
+          "Separate input features (X) from the target column (y).",
+          "Use train_test_split() so the model is tested on data it has never seen.",
+          "Fit a beginner-friendly LinearRegression or DecisionTreeClassifier model."
+        ],
+        "practice": "Split a small dataset 80/20, fit a linear regression model on the training set, and print predictions on the test rows.",
+        "example": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX = [[2], [4], [5], [7], [9]]\ny = [64, 72, 78, 86, 94]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_train, y_train)\nprint(\"Predicted:\", model.predict(X_test).round(1))",
+        "sampleData": {
+          "title": "Train / Test Split Rows",
+          "headers": ["split", "study_hours (X)", "actual_score (y)", "predicted"],
+          "rows": [
+            ["Train (80%)", "2, 5, 7, 9", "64, 78, 86, 94", "-"],
+            ["Test (20%)", "4", "72", "73.2"]
+          ],
+          "output": "Predicted: [73.2] vs actual 72"
+        },
+        "image": "/images/lessons/ml-train-test.svg",
+        "imageAlt": "80 percent training split and 20 percent unseen test evaluation"
+      },
+      {
+        "title": "Evaluate model results and recognize their limitations",
+        "duration": "25 min",
+        "summary": "Measure how well your model performs with clear metrics and check where it makes mistakes, rather than trusting a single accuracy number.",
+        "keyPoints": [
+          "Use MAE/RMSE for numeric predictions and accuracy/confusion matrix for classification.",
+          "Compare your model against a simple baseline (such as always predicting the average).",
+          "Check for overfitting, small sample bias, and missing real-world context."
+        ],
+        "practice": "Calculate Mean Absolute Error (MAE) on your test predictions and list two situations where the model could perform poorly.",
+        "example": "from sklearn.metrics import mean_absolute_error\n\ny_test = [72, 85, 90]\npreds = [74.0, 82.5, 91.5]\nbaseline = [sum(y_test) / len(y_test)] * len(y_test)\n\nprint(\"Model MAE:\", round(mean_absolute_error(y_test, preds), 2))\nprint(\"Baseline MAE:\", round(mean_absolute_error(y_test, baseline), 2))",
+        "sampleData": {
+          "title": "Model vs Mean Baseline Comparison",
+          "headers": ["sample", "actual", "model_pred", "baseline_pred"],
+          "rows": [
+            ["Test #1", "72", "74.0", "82.3"],
+            ["Test #2", "85", "82.5", "82.3"],
+            ["Test #3", "90", "91.5", "82.3"]
+          ],
+          "output": "Model MAE: 2.0 pts | Baseline MAE: 6.89 pts (model beats baseline by 4.89 pts)"
+        },
+        "image": "/images/lessons/ml-train-test.svg",
+        "imageAlt": "Predicted values compared against actual target measurements"
+      },
+      {
+        "title": "Complete a beginner data science project and present findings",
+        "duration": "35 min",
+        "summary": "Bring together your question, data cleaning, exploration, chart storytelling, and simple baseline model into a short, readable notebook report.",
+        "keyPoints": [
+          "Structure your notebook clearly: question, dataset summary, cleaning steps, key visuals, model check, and conclusion.",
+          "Highlight key takeaways in plain language for non-technical readers.",
+          "Include next steps and known data limitations."
+        ],
+        "practice": "Pick one public beginner dataset (housing prices, student scores, or weather) and write a 5-section summary notebook with at least two charts.",
+        "example": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.read_csv(\"housing_sample.csv\").dropna()\nmodel = LinearRegression().fit(df[[\"area_sqm\"]], df[\"price_k\"])\nprint(\"Estimated price for 85 sqm:\", round(model.predict([[85]])[0], 1), \"k USD\")",
+        "sampleData": {
+          "title": "Housing Capstone Sample Dataset",
+          "headers": ["area_sqm", "bedrooms", "price_k"],
+          "rows": [
+            ["55", "1", "68"],
+            ["75", "2", "92"],
+            ["100", "3", "124"]
+          ],
+          "output": "Estimated price for 85 sqm: 105.1 k USD"
+        },
+        "image": "/images/lessons/data-science-workflow.svg",
+        "imageAlt": "End-to-end beginner data science capstone flow"
+      }
+    ]
+  },
+  "data-analysis": {
+    "title": "Data Analysis",
+    "level": "Beginner",
+    "overview": "Master the core analyst toolkit—structured questioning, spreadsheets, beginner SQL, data cleaning, summary statistics, and clear dashboard storytelling.",
+    "lessons": [
+      {
+        "title": "Understand the data analysis process and ask useful questions",
+        "duration": "15 min",
+        "summary": "Learn how data analysts support real decisions by turning broad business or community problems into specific, testable questions.",
+        "keyPoints": [
+          "Follow the 5-step analysis cycle: ask, prepare, clean, analyze, and share.",
+          "Turn vague requests ('why are sales down?') into focused metrics and timeframes.",
+          "Define who the audience is and what decision they need to make."
+        ],
+        "practice": "Rewrite two vague questions into specific analysis questions that name a metric, a comparison group, and a time period.",
+        "example": "metrics = {\n    \"q1_repeat_rate\": 0.42,\n    \"q2_repeat_rate\": 0.35,\n}\ndelta = metrics[\"q2_repeat_rate\"] - metrics[\"q1_repeat_rate\"]\nprint(f\"Repeat purchase change Q1->Q2: {delta:+.0%}\")",
+        "sampleData": {
+          "title": "Question Framing Comparison",
+          "headers": ["quarter", "total_buyers", "repeat_buyers", "repeat_rate"],
+          "rows": [
+            ["Q1", "500", "210", "42%"],
+            ["Q2", "520", "182", "35%"]
+          ],
+          "output": "Repeat purchase change Q1->Q2: -7% (focused metric answers the question clearly)"
+        },
+        "image": "/images/lessons/data-science-workflow.svg",
+        "imageAlt": "Structured analysis process from question definition to findings"
+      },
+      {
+        "title": "Organize data in tables and spreadsheets",
+        "duration": "20 min",
+        "summary": "Learn tidy table conventions in spreadsheets so formulas, filters, and pivot tables work reliably without manual copy-paste errors.",
+        "keyPoints": [
+          "Keep one header row, one observation per row, and one value per cell.",
+          "Use consistent date formats (YYYY-MM-DD) and plain numbers without currency text mixed in.",
+          "Summarize categories quickly with SUMIFS, COUNTIFS, and Pivot Tables."
+        ],
+        "practice": "Create a small 10-row expense sheet and build a summary table calculating total spending per category using SUMIF.",
+        "example": "=SUMIF(B2:B5, \"Food\", C2:C5)\n=AVERAGEIF(B2:B5, \"Food\", C2:C5)\n=COUNTIF(B2:B5, \"Food\")",
+        "sampleData": {
+          "title": "Tidy Expense Spreadsheet Rows",
+          "headers": ["date", "category", "amount_usd"],
+          "rows": [
+            ["2026-11-01", "Food", "12.50"],
+            ["2026-11-02", "Books", "18.00"],
+            ["2026-11-03", "Food", "9.50"],
+            ["2026-11-04", "Transit", "4.00"]
+          ],
+          "output": "SUMIF(Food) = 22.00 | AVERAGEIF(Food) = 11.00 | COUNTIF(Food) = 2"
+        },
+        "image": "/images/lessons/notebook-dataframe.svg",
+        "imageAlt": "Clean tidy spreadsheet table with uniform date, category, and numeric columns"
+      },
+      {
+        "title": "Write beginner SQL queries to select and filter data",
+        "duration": "25 min",
+        "summary": "Write your first SQL queries to pull only the columns and rows you need from a database table instead of downloading huge spreadsheets.",
+        "keyPoints": [
+          "Retrieve specific columns with SELECT ... FROM ... instead of always using SELECT *.",
+          "Filter rows using WHERE with =, >, <, BETWEEN, IN, and LIKE.",
+          "Limit preview results with LIMIT while exploring large tables."
+        ],
+        "practice": "Write a SQL query that returns order_id, customer_name, and total_amount for orders over $50 placed in 2026.",
+        "example": "SELECT order_id, customer_name, total_amount\nFROM orders\nWHERE total_amount > 50\n  AND order_date >= '2026-01-01'\nORDER BY order_date DESC\nLIMIT 20;",
+        "sampleData": {
+          "title": "orders Table Sample & Filtered Result",
+          "headers": ["order_id", "customer_name", "order_date", "total_amount"],
+          "rows": [
+            ["901", "Amina", "2026-11-10", "45.00 (filtered out)"],
+            ["902", "Dara", "2026-11-12", "78.00 (matched)"],
+            ["903", "Lina", "2026-11-14", "120.00 (matched)"]
+          ],
+          "output": "Returned 2 rows: order 903 ($120.00) and order 902 ($78.00)"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "Relational table filtering and SQL query output"
+      },
+      {
+        "title": "Sort, group, and summarize records with SQL",
+        "duration": "25 min",
+        "summary": "Turn thousands of individual rows into clear category totals, averages, and rankings directly inside SQL.",
+        "keyPoints": [
+          "Sort query outputs using ORDER BY ... DESC or ASC.",
+          "Aggregate rows using COUNT, SUM, AVG, MIN, and MAX with GROUP BY.",
+          "Filter aggregated groups with HAVING (after grouping) vs. WHERE (before grouping)."
+        ],
+        "practice": "Write a SQL query showing total revenue and order count per product category, sorted from highest revenue to lowest.",
+        "example": "SELECT category,\n       COUNT(*) AS orders,\n       SUM(amount) AS total_revenue\nFROM orders\nGROUP BY category\nHAVING COUNT(*) >= 2\nORDER BY total_revenue DESC;",
+        "sampleData": {
+          "title": "GROUP BY Output Table",
+          "headers": ["category", "orders", "total_revenue"],
+          "rows": [
+            ["Courses", "4", "240.00"],
+            ["Books", "2", "54.00"]
+          ],
+          "output": "1-row categories excluded by HAVING COUNT(*) >= 2; Courses ranked #1"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "SQL GROUP BY aggregation summarizing orders by category"
+      },
+      {
+        "title": "Join related tables and check the results",
+        "duration": "30 min",
+        "summary": "Combine information split across multiple tables—such as orders and customers—while checking row counts so joins do not accidentally duplicate numbers.",
+        "keyPoints": [
+          "Understand primary keys and foreign keys connecting tables.",
+          "Choose INNER JOIN (matching rows only) vs. LEFT JOIN (keep all left-table rows).",
+          "Verify row counts before and after joining to catch unintended many-to-many duplicates."
+        ],
+        "practice": "Join an orders table with a customers table on customer_id and verify that the total order count stays unchanged.",
+        "example": "SELECT c.name,\n       COUNT(o.id) AS order_count,\n       COALESCE(SUM(o.amount), 0) AS total_spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name;",
+        "sampleData": {
+          "title": "customers LEFT JOIN orders Result",
+          "headers": ["customer", "order_count", "total_spent"],
+          "rows": [
+            ["Amina", "2", "115.00"],
+            ["Dara", "1", "60.00"],
+            ["Lina", "0", "0.00"]
+          ],
+          "output": "LEFT JOIN keeps Lina (0 orders) instead of dropping her"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "Joining customers primary key to orders foreign key"
+      },
+      {
+        "title": "Clean inconsistent values and handle missing information",
+        "duration": "25 min",
+        "summary": "Spot silent data problems—blank cells, misspelled categories, duplicate entries, and outlier dates—before calculating KPIs.",
+        "keyPoints": [
+          "Use DISTINCT and NULL checks to audit every important column.",
+          "Normalize categories with TRIM(), LOWER(), or CASE expressions.",
+          "Keep raw data untouched and apply cleaning in a repeatable query or copy."
+        ],
+        "practice": "Write a SQL CASE expression or spreadsheet formula that groups 'usa', 'U.S.A.', and 'United States' into one clean label.",
+        "example": "SELECT customer_id,\n  CASE\n    WHEN LOWER(TRIM(country)) IN ('usa', 'u.s.a.', 'united states') THEN 'United States'\n    ELSE COALESCE(NULLIF(TRIM(country), ''), 'Unknown')\n  END AS clean_country\nFROM customers;",
+        "sampleData": {
+          "title": "Country Normalization Mapping",
+          "headers": ["customer_id", "raw_country", "clean_country"],
+          "rows": [
+            ["1", "\" usa \"", "United States"],
+            ["2", "\"U.S.A.\"", "United States"],
+            ["3", "NULL", "Unknown"]
+          ],
+          "output": "3 inconsistent country inputs consolidated into 2 clean labels"
+        },
+        "image": "/images/lessons/data-cleaning-stats.svg",
+        "imageAlt": "Normalizing messy country strings and NULL values"
+      },
+      {
+        "title": "Use descriptive statistics to find useful patterns",
+        "duration": "20 min",
+        "summary": "Summarize distributions accurately using mean, median, percentiles, and variation so extreme values do not distort your story.",
+        "keyPoints": [
+          "Compare mean vs. median to detect skewed numbers like salaries or order sizes.",
+          "Check minimum, maximum, and quartiles to spot unusual outliers.",
+          "Compare percentages and rates rather than raw counts when group sizes differ."
+        ],
+        "practice": "Compute both the average and median of [12, 14, 15, 16, 18, 120] and explain which better represents a typical item.",
+        "example": "import statistics\n\norders = [12, 14, 15, 16, 18, 120]\nprint(\"Mean:\", round(statistics.mean(orders), 2))\nprint(\"Median:\", statistics.median(orders))",
+        "sampleData": {
+          "title": "Skewed Order Amounts",
+          "headers": ["metric", "value", "interpretation"],
+          "rows": [
+            ["Mean", "$32.50", "Pulled up by one $120 wholesale order"],
+            ["Median", "$15.50", "Represents typical single-buyer order"]
+          ],
+          "output": "Mean: 32.5 | Median: 15.5"
+        },
+        "image": "/images/lessons/charts-dashboard.svg",
+        "imageAlt": "Summary metrics showing median order and distribution"
+      },
+      {
+        "title": "Build readable charts and a simple dashboard",
+        "duration": "25 min",
+        "summary": "Combine 3–4 focused charts and headline KPI cards into a clean dashboard layout that answers a specific question at a glance.",
+        "keyPoints": [
+          "Put top-level summary KPIs at the top and supporting breakdown charts below.",
+          "Keep colors purposeful—highlight the series that matters and mute background clutter.",
+          "Use direct labels and concise chart titles that state the takeaway."
+        ],
+        "practice": "Sketch or build a 1-page dashboard layout with 2 KPI cards (Total Sales, Active Customers) and 2 charts (Monthly Trend, Top Categories).",
+        "example": "SELECT strftime('%Y-%m', order_date) AS month,\n       COUNT(*) AS orders,\n       SUM(amount) AS monthly_sales\nFROM orders\nGROUP BY month\nORDER BY month;",
+        "sampleData": {
+          "title": "Dashboard Monthly Trend Feed",
+          "headers": ["month", "orders", "monthly_sales"],
+          "rows": [
+            ["2026-09", "84", "$3,780"],
+            ["2026-10", "96", "$4,210"],
+            ["2026-11", "105", "$4,490"]
+          ],
+          "output": "Total Revenue KPI: $12,480 (+18.8% from Sep to Nov)"
+        },
+        "image": "/images/lessons/charts-dashboard.svg",
+        "imageAlt": "KPI cards paired with monthly trend line and top category bar chart"
+      },
+      {
+        "title": "Explain findings with evidence and clear recommendations",
+        "duration": "20 min",
+        "summary": "Turn numbers into clear human communication: lead with the main takeaway, back it up with one clean visual, and suggest a practical next action.",
+        "keyPoints": [
+          "Use the headline -> evidence -> action structure when presenting findings.",
+          "State assumptions, sample period, and any caveats honestly.",
+          "Keep slides or written summaries concise and jargon-free."
+        ],
+        "practice": "Write a 3-sentence summary for a chart showing mobile checkout drop-off, including one concrete recommendation.",
+        "example": "funnel = {\"desktop_rate\": 0.72, \"mobile_rate\": 0.54}\ngap_pp = round((funnel[\"desktop_rate\"] - funnel[\"mobile_rate\"]) * 100)\nprint(f\"Mobile completion trails desktop by {gap_pp} percentage points.\")",
+        "sampleData": {
+          "title": "Checkout Funnel Evidence",
+          "headers": ["device", "started", "completed", "completion_rate"],
+          "rows": [
+            ["Desktop", "500", "360", "72%"],
+            ["Mobile", "800", "432", "54%"]
+          ],
+          "output": "Mobile completion trails desktop by 18 percentage points -> simplify address form"
+        },
+        "image": "/images/lessons/charts-dashboard.svg",
+        "imageAlt": "Executive chart summary supporting a clear recommendation"
+      },
+      {
+        "title": "Complete an end-to-end analysis project",
+        "duration": "35 min",
+        "summary": "Put the entire analysis workflow together on one dataset: frame the question, clean the data, query and summarize metrics, build charts, and write a brief recommendation.",
+        "keyPoints": [
+          "Document your data source, cleaning checks, and core metrics.",
+          "Answer 3 sub-questions using SQL or spreadsheet summaries.",
+          "Deliver a concise summary report with 2–3 charts and next-step actions."
+        ],
+        "practice": "Analyze a sample retail or course-enrollment CSV from start to finish and write a 1-page findings summary.",
+        "example": "SELECT c.title,\n       COUNT(r.id) AS enrollments\nFROM courses c\nLEFT JOIN course_registrations r ON r.course_id = c.id\nGROUP BY c.id, c.title\nORDER BY enrollments DESC;",
+        "sampleData": {
+          "title": "Course Enrollment Report Output",
+          "headers": ["course_title", "enrollments", "share"],
+          "rows": [
+            ["Data Science", "48", "38%"],
+            ["Data Analysis", "42", "33%"],
+            ["Python Programming", "37", "29%"]
+          ],
+          "output": "Top 3 beginner tracks represent 127 enrollments; Data Science leads at 38%"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "Final SQL query joining courses and registrations for project summary"
+      }
+    ]
+  },
+  "java-programming": {
+    "title": "Java Programming",
+    "level": "Beginner",
+    "overview": "Build a solid foundation in Java—from setting up the JDK and writing your first class to collections, error handling, and a CLI project.",
+    "lessons": [
+      {
+        "title": "Install the JDK and run your first Java program",
+        "duration": "20 min",
+        "summary": "Set up the Java Development Kit (JDK), learn how Java compiles source code into bytecode for the JVM, and run your first Hello World program.",
+        "keyPoints": [
+          "Verify your installation with java -version and javac -version.",
+          "Understand why the file name must match the public class name.",
+          "Compile and run a program from the terminal or an IDE."
+        ],
+        "practice": "Create Main.java, print a welcome message with your name, compile it with javac, and run it with java.",
+        "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java learner!\");\n    }\n}",
+        "sampleData": {
+          "title": "Compile & Run Commands",
+          "headers": ["step", "command", "result"],
+          "rows": [
+            ["Compile", "javac Main.java", "Creates Main.class bytecode"],
+            ["Execute", "java Main", "Runs main() on the JVM"]
+          ],
+          "output": "Hello, Java learner!"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Java source code compiling into bytecode and producing output"
+      },
+      {
+        "title": "Use variables, data types, and simple expressions",
+        "duration": "20 min",
+        "summary": "Learn Java's statically typed variables—int, double, boolean, char, and String—and perform arithmetic and string formatting safely.",
+        "keyPoints": [
+          "Declare variables with explicit types before assigning values.",
+          "Notice integer division vs. floating-point division in Java.",
+          "Read simple user input with Scanner."
+        ],
+        "practice": "Write a program that stores an item price and quantity, computes the total cost, and prints a formatted summary.",
+        "example": "String course = \"Java\";\nint quantity = 3;\ndouble price = 4.50;\ndouble total = quantity * price;\nSystem.out.printf(\"%s x%d = $%.2f%n\", course, quantity, total);",
+        "sampleData": {
+          "title": "Typed Variables Snapshot",
+          "headers": ["variable", "type", "value"],
+          "rows": [
+            ["course", "String", "\"Java\""],
+            ["quantity", "int", "3"],
+            ["price", "double", "4.50"]
+          ],
+          "output": "Java x3 = $13.50"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Typed variables flowing into formatted console output"
+      },
+      {
+        "title": "Make decisions with conditionals and loops",
+        "duration": "25 min",
+        "summary": "Control program flow using if/else branches, switch statements, and for/while loops to repeat tasks cleanly.",
+        "keyPoints": [
+          "Compare numbers with == and strings safely with .equals().",
+          "Choose between for loops (known count) and while loops (until a condition changes).",
+          "Avoid infinite loops by updating loop state on every pass."
+        ],
+        "practice": "Write a loop that prints numbers 1 to 20 and labels each number as Even or Odd.",
+        "example": "for (int i = 1; i <= 4; i++) {\n    String kind = (i % 2 == 0) ? \"Even\" : \"Odd\";\n    System.out.println(i + \" -> \" + kind);\n}",
+        "sampleData": {
+          "title": "Loop Iteration Trace",
+          "headers": ["i", "i % 2 == 0", "printed_label"],
+          "rows": [
+            ["1", "false", "1 -> Odd"],
+            ["2", "true", "2 -> Even"],
+            ["3", "false", "3 -> Odd"],
+            ["4", "true", "4 -> Even"]
+          ],
+          "output": "1 -> Odd\n2 -> Even\n3 -> Odd\n4 -> Even"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Conditional check inside a counting loop"
+      },
+      {
+        "title": "Write reusable methods and pass information",
+        "duration": "25 min",
+        "summary": "Break larger tasks into clean, single-purpose methods with parameters and return values.",
+        "keyPoints": [
+          "Define return types (or void when nothing is returned).",
+          "Pass arguments into methods and capture returned results.",
+          "Keep main() short by delegating logic to helper methods."
+        ],
+        "practice": "Write a method calculateAverage(int a, int b, int c) that returns a double and call it from main().",
+        "example": "static double calculateAverage(int a, int b, int c) {\n    return (a + b + c) / 3.0;\n}\n\npublic static void main(String[] args) {\n    System.out.println(\"Average: \" + calculateAverage(80, 90, 94));\n}",
+        "sampleData": {
+          "title": "Method Arguments & Return Value",
+          "headers": ["a", "b", "c", "returned_double"],
+          "rows": [
+            ["80", "90", "94", "88.0"]
+          ],
+          "output": "Average: 88.0"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Passing parameters into a reusable Java method"
+      },
+      {
+        "title": "Store related values in arrays and collections",
+        "duration": "25 min",
+        "summary": "Work with fixed-size arrays and flexible ArrayList collections to store, search, and loop over lists of items.",
+        "keyPoints": [
+          "Access array elements by zero-based index and check .length.",
+          "Use ArrayList<String> when you need to add or remove items dynamically.",
+          "Loop cleanly using the enhanced for-each loop."
+        ],
+        "practice": "Store 4 course names in an ArrayList<String>, add one more, remove one, and print the remaining courses.",
+        "example": "import java.util.ArrayList;\n\nvar courses = new ArrayList<String>();\ncourses.add(\"Java\");\ncourses.add(\"Python\");\ncourses.add(\"SQL\");\ncourses.remove(\"Python\");\nfor (String course : courses) {\n    System.out.println(course);\n}",
+        "sampleData": {
+          "title": "ArrayList State Changes",
+          "headers": ["operation", "size", "elements"],
+          "rows": [
+            ["add Java, Python, SQL", "3", "[Java, Python, SQL]"],
+            ["remove Python", "2", "[Java, SQL]"]
+          ],
+          "output": "Java\nSQL"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Managing Java collections and structured records"
+      },
+      {
+        "title": "Create classes, objects, and constructors",
+        "duration": "30 min",
+        "summary": "Model real-world entities in Java using classes, fields, constructors, and instance methods.",
+        "keyPoints": [
+          "Understand the difference between a class blueprint and an object instance.",
+          "Initialize fields cleanly inside a constructor.",
+          "Protect fields with private access and expose clear public methods."
+        ],
+        "practice": "Create a Course class with title and lessonCount fields, a constructor, and a printInfo() method.",
+        "example": "public class Course {\n    private final String title;\n    private final int lessonCount;\n\n    public Course(String title, int lessonCount) {\n        this.title = title;\n        this.lessonCount = lessonCount;\n    }\n\n    public String describe() {\n        return title + \" (\" + lessonCount + \" lessons)\";\n    }\n}",
+        "sampleData": {
+          "title": "Object Instances Created From Course Class",
+          "headers": ["instance", "title", "lessonCount", "describe()"],
+          "rows": [
+            ["c1", "Java Programming", "8", "Java Programming (8 lessons)"],
+            ["c2", "Data Science", "11", "Data Science (11 lessons)"]
+          ],
+          "output": "Java Programming (8 lessons)\nData Science (11 lessons)"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Java class blueprint creating course object instances"
+      },
+      {
+        "title": "Handle errors and read simple files",
+        "duration": "25 min",
+        "summary": "Keep programs from crashing unexpectedly by catching exceptions with try-catch and reading text files using try-with-resources.",
+        "keyPoints": [
+          "Handle invalid numeric input or missing files gracefully.",
+          "Use try-with-resources so file readers close automatically.",
+          "Give users helpful error messages instead of raw stack traces."
+        ],
+        "practice": "Write a small snippet that reads lines from notes.txt and prints a friendly message if the file does not exist.",
+        "example": "import java.io.IOException;\nimport java.nio.file.*;\n\ntry {\n    for (String line : Files.readAllLines(Path.of(\"notes.txt\"))) {\n        System.out.println(\"Note: \" + line);\n    }\n} catch (IOException e) {\n    System.out.println(\"Could not read notes.txt: \" + e.getMessage());\n}",
+        "sampleData": {
+          "title": "notes.txt File Contents",
+          "headers": ["line_number", "content"],
+          "rows": [
+            ["1", "Review Java loops"],
+            ["2", "Practice ArrayList"]
+          ],
+          "output": "Note: Review Java loops\nNote: Practice ArrayList"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Safe try-catch error handling when reading text files"
+      },
+      {
+        "title": "Build a small command-line application",
+        "duration": "35 min",
+        "summary": "Combine classes, ArrayList, loops, methods, and user input into a working console application such as a study task tracker.",
+        "keyPoints": [
+          "Present a simple numbered menu loop (Add, List, Complete, Exit).",
+          "Validate menu choices so bad input does not crash the loop.",
+          "Organize your code into at least two clean classes."
+        ],
+        "practice": "Build a CLI Study Task Manager where users can add tasks, list all tasks, and exit cleanly.",
+        "example": "import java.util.ArrayList;\n\nvar tasks = new ArrayList<String>();\ntasks.add(\"Practice loops\");\ntasks.add(\"Read JSON file\");\nfor (int i = 0; i < tasks.size(); i++) {\n    System.out.println(\"[\" + (i + 1) + \"] \" + tasks.get(i));\n}",
+        "sampleData": {
+          "title": "CLI Task Tracker Session",
+          "headers": ["menu_choice", "input", "stored_tasks"],
+          "rows": [
+            ["1 (Add)", "Practice loops", "1"],
+            ["1 (Add)", "Read JSON file", "2"],
+            ["2 (List)", "-", "[1] Practice loops, [2] Read JSON file"]
+          ],
+          "output": "[1] Practice loops\n[2] Read JSON file"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Java CLI application displaying stored tasks"
+      }
+    ]
+  },
+  "data-engineering": {
+    "title": "Data Engineering",
+    "level": "Beginner",
+    "overview": "Learn how data pipelines reliably collect, clean, transform, validate, model, and load data so analysts and data scientists can trust every table.",
+    "lessons": [
+      {
+        "title": "Understand data engineering roles and pipeline basics",
+        "duration": "15 min",
+        "summary": "See how data engineers build the roads and plumbing that move data from raw apps and files into clean, reliable analytics databases.",
+        "keyPoints": [
+          "Compare Data Engineering, Data Analysis, and Data Science responsibilities.",
+          "Understand ETL (Extract, Transform, Load) vs. ELT workflows.",
+          "Recognize core goals: reliability, freshness, data quality, and repeatability."
+        ],
+        "practice": "Draw a simple 3-box diagram showing a source (CSV/API), a transform step, and a destination database for a bookstore.",
+        "example": "raw_sales = [{\"item\": \"Python Book\", \"qty\": \"2\", \"price\": \"$15.00\"}]\nclean_sales = [\n    {\"item\": r[\"item\"], \"revenue\": int(r[\"qty\"]) * float(r[\"price\"].lstrip(\"$\"))}\n    for r in raw_sales\n]\nprint(clean_sales)",
+        "sampleData": {
+          "title": "Raw Source to Clean Destination",
+          "headers": ["stage", "format", "record"],
+          "rows": [
+            ["Extract", "CSV / JSON", "qty=\"2\", price=\"$15.00\""],
+            ["Transform", "Typed Python", "qty=2, price=15.00"],
+            ["Load", "SQL Table", "item='Python Book', revenue=30.00"]
+          ],
+          "output": "[{'item': 'Python Book', 'revenue': 30.0}]"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Four-stage data engineering pipeline from Extract to Load"
+      },
+      {
+        "title": "Learn relational tables, keys, and beginner SQL",
+        "duration": "25 min",
+        "summary": "Understand how relational databases organize data into connected tables with clear column types, primary keys, and foreign keys.",
+        "keyPoints": [
+          "Create tables with explicit types (INTEGER, TEXT, NUMERIC, TIMESTAMP).",
+          "Enforce uniqueness and relationships with PRIMARY KEY and FOREIGN KEY.",
+          "Query and verify inserted rows with beginner SQL."
+        ],
+        "practice": "Write a CREATE TABLE statement for courses and a related lessons table linked by course_id.",
+        "example": "CREATE TABLE courses (\n  id INTEGER PRIMARY KEY,\n  title TEXT NOT NULL\n);\n\nCREATE TABLE lessons (\n  id INTEGER PRIMARY KEY,\n  course_id INTEGER NOT NULL REFERENCES courses(id),\n  title TEXT NOT NULL\n);",
+        "sampleData": {
+          "title": "Linked Relational Tables",
+          "headers": ["table", "key_column", "sample_row"],
+          "rows": [
+            ["courses", "id (PK)", "(1, 'Data Engineering')"],
+            ["lessons", "course_id (FK -> 1)", "(10, 1, 'Learn relational tables')"]
+          ],
+          "output": "Foreign key ensures every lesson points to an existing course id"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "Primary key and foreign key relationship across database tables"
+      },
+      {
+        "title": "Use Python to read files and work with structured data",
+        "duration": "25 min",
+        "summary": "Use Python's built-in csv and json modules to read raw files line by line, inspect records, and write cleaned output files.",
+        "keyPoints": [
+          "Open CSV files safely with csv.DictReader and UTF-8 encoding.",
+          "Parse nested JSON records into flat dictionaries.",
+          "Process data cleanly without loading broken assumptions."
+        ],
+        "practice": "Write a Python script that reads users.csv using DictReader and prints only rows with a non-empty email.",
+        "example": "import csv\n\nwith open(\"users.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    valid = [row for row in csv.DictReader(f) if row[\"email\"].strip()]\nprint(f\"Valid records: {len(valid)}\")",
+        "sampleData": {
+          "title": "users.csv Input Records",
+          "headers": ["id", "name", "email", "kept"],
+          "rows": [
+            ["1", "Amina", "amina@example.com", "Yes"],
+            ["2", "Dara", "   ", "No (blank email)"],
+            ["3", "Lina", "lina@example.com", "Yes"]
+          ],
+          "output": "Valid records: 2"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Reading structured CSV and JSON records in the Extract stage"
+      },
+      {
+        "title": "Collect data from files and a simple public API",
+        "duration": "25 min",
+        "summary": "Practice the Extract stage by fetching JSON data from a simple HTTP API with timeouts and saving a raw snapshot before transforming it.",
+        "keyPoints": [
+          "Make HTTP GET requests with a timeout and status-code check.",
+          "Save raw responses (bronze/raw layer) so failed transforms can be re-run.",
+          "Handle temporary network errors cleanly instead of writing partial files."
+        ],
+        "practice": "Write a Python function that fetches JSON from a public endpoint, checks response.ok, and saves it to raw_data.json.",
+        "example": "import json, urllib.request\n\nwith urllib.request.urlopen(\"https://api.example.com/items\", timeout=10) as res:\n    payload = json.loads(res.read().decode(\"utf-8\"))\nwith open(\"raw_items.json\", \"w\", encoding=\"utf-8\") as out:\n    json.dump(payload, out, indent=2)",
+        "sampleData": {
+          "title": "API JSON Snapshot (raw_items.json)",
+          "headers": ["id", "title", "price_str", "fetched_at"],
+          "rows": [
+            ["501", "USB Hub", "\"$19.99\"", "2026-11-30T08:00Z"],
+            ["502", "Desk Lamp", "\"$24.50\"", "2026-11-30T08:00Z"]
+          ],
+          "output": "Saved 2 raw JSON records to raw_items.json with 10s timeout guard"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Extracting API JSON payload into a raw snapshot layer"
+      },
+      {
+        "title": "Transform raw data into a consistent, useful format",
+        "duration": "30 min",
+        "summary": "Practice the Transform stage: normalize dates, convert string numbers, standardize column names, and compute derived fields.",
+        "keyPoints": [
+          "Convert messy timestamps into standard ISO-8601 format.",
+          "Cast numeric strings safely and handle missing or malformed values.",
+          "Flatten nested JSON objects into clean table-ready columns."
+        ],
+        "practice": "Write a Python transform function that trims strings, converts price strings like '$12.50' to float 12.5, and drops invalid rows.",
+        "example": "def clean_order(raw):\n    price = float(raw[\"price\"].replace(\"$\", \"\").strip())\n    return {\n        \"order_id\": int(raw[\"id\"]),\n        \"customer\": raw[\"customer\"].strip().title(),\n        \"price_usd\": round(price, 2),\n    }\n\nprint(clean_order({\"id\": \" 42 \", \"customer\": \" sokha \", \"price\": \"$12.50\"}))",
+        "sampleData": {
+          "title": "Transform Input vs Output",
+          "headers": ["field", "raw_value", "cleaned_value"],
+          "rows": [
+            ["id", "\" 42 \"", "42 (int)"],
+            ["customer", "\" sokha \"", "\"Sokha\""],
+            ["price", "\"$12.50\"", "12.5 (float)"]
+          ],
+          "output": "{'order_id': 42, 'customer': 'Sokha', 'price_usd': 12.5}"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Transforming messy strings and currencies into uniform typed records"
+      },
+      {
+        "title": "Load data into a database and verify the results",
+        "duration": "25 min",
+        "summary": "Practice the Load stage by inserting cleaned records into SQLite inside a transaction and avoiding duplicates on re-runs (idempotency).",
+        "keyPoints": [
+          "Use parameterized SQL queries to prevent syntax bugs and injection.",
+          "Wrap batch inserts in a transaction so either all rows commit or none do.",
+          "Use UPSERT (ON CONFLICT DO UPDATE) so running the pipeline twice does not duplicate rows."
+        ],
+        "practice": "Load a list of cleaned dictionaries into a SQLite table using INSERT ... ON CONFLICT DO UPDATE and verify the final row count.",
+        "example": "with conn:\n    conn.executemany(\n        \"\"\"INSERT INTO products (id, name, price_usd)\n           VALUES (:id, :name, :price_usd)\n           ON CONFLICT(id) DO UPDATE SET\n             name=excluded.name,\n             price_usd=excluded.price_usd\"\"\",\n        cleaned_rows,\n    )",
+        "sampleData": {
+          "title": "Idempotent UPSERT Verification",
+          "headers": ["run", "input_rows", "rows_in_db_after", "duplicates"],
+          "rows": [
+            ["Run #1", "2", "2", "0"],
+            ["Run #2 (re-run)", "2", "2", "0"]
+          ],
+          "output": "Database keeps 2 rows on re-run with updated values and zero duplicates"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Idempotent database loading with transaction and UPSERT"
+      },
+      {
+        "title": "Design a small analytics-ready data model",
+        "duration": "25 min",
+        "summary": "Organize warehouse tables into simple facts (events/transactions) and dimensions (customers/products/dates) so analysts can query them fast.",
+        "keyPoints": [
+          "Separate measurable events (fact_orders) from descriptive entities (dim_customers, dim_products).",
+          "Keep column names consistent and self-explanatory (e.g., created_at_utc, amount_usd).",
+          "Avoid duplicating long text descriptions across millions of event rows."
+        ],
+        "practice": "Design the columns for one fact table (fact_enrollments) and two dimension tables (dim_students, dim_courses).",
+        "example": "SELECT c.title AS course_title,\n       COUNT(f.enrollment_id) AS enrollments\nFROM fact_enrollments f\nJOIN dim_courses c ON c.course_id = f.course_id\nGROUP BY c.title\nORDER BY enrollments DESC;",
+        "sampleData": {
+          "title": "Star Schema Sample Records",
+          "headers": ["table", "columns", "example_row"],
+          "rows": [
+            ["dim_students", "student_id, name", "(1, 'Amina')"],
+            ["dim_courses", "course_id, title", "(4, 'Data Engineering')"],
+            ["fact_enrollments", "enrollment_id, student_id, course_id, date", "(900, 1, 4, '2026-11-30')"]
+          ],
+          "output": "Data Engineering | 1 enrollment"
+        },
+        "image": "/images/lessons/data-warehouse-model.svg",
+        "imageAlt": "Fact and dimension star schema for analytics queries"
+      },
+      {
+        "title": "Add checks for missing, duplicate, and invalid records",
+        "duration": "25 min",
+        "summary": "Build automated data quality gates right inside your pipeline so bad records are caught and logged before reaching dashboards.",
+        "keyPoints": [
+          "Check non-null rules on required IDs and timestamps.",
+          "Check uniqueness of primary keys and valid value ranges (e.g., price >= 0).",
+          "Route bad rows to a quarantine log instead of silently dropping or crashing."
+        ],
+        "practice": "Write a validate_record(row) function that returns a list of errors for missing IDs, negative prices, or invalid dates.",
+        "example": "def validate_record(row):\n    errors = []\n    if not row.get(\"order_id\"): errors.append(\"missing order_id\")\n    if row.get(\"price_usd\", -1) < 0: errors.append(\"negative price\")\n    return errors\n\nfor r in rows:\n    print(r.get(\"order_id\"), \"->\", validate_record(r) or \"OK\")",
+        "sampleData": {
+          "title": "Data Quality Gate Results",
+          "headers": ["order_id", "price_usd", "validation_result"],
+          "rows": [
+            ["101", "25.00", "OK (loaded)"],
+            ["102", "-5.00", "Quarantined: negative price"],
+            ["None", "14.00", "Quarantined: missing order_id"]
+          ],
+          "output": "101 -> OK | 102 -> ['negative price'] | None -> ['missing order_id']"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Automated quality gate routing invalid rows to quarantine"
+      },
+      {
+        "title": "Schedule and monitor a repeatable batch workflow",
+        "duration": "20 min",
+        "summary": "Learn how batch jobs run on a schedule, log clear run summaries, and alert maintainers when a step fails.",
+        "keyPoints": [
+          "Understand cron schedules and task dependencies (Extract -> Transform -> Validate -> Load).",
+          "Log rows read, rows loaded, rows rejected, and execution duration on every run.",
+          "Design jobs to be safely re-runnable after a partial failure."
+        ],
+        "practice": "Add structured run logging to a script that prints start time, rows processed, rejected count, and finish status.",
+        "example": "import time\n\nstarted = time.perf_counter()\nread_count, loaded_count, rejected_count = 120, 118, 2\nelapsed_ms = round((time.perf_counter() - started) * 1000, 2)\nprint(f\"status=SUCCESS read={read_count} loaded={loaded_count} rejected={rejected_count} ms={elapsed_ms}\")",
+        "sampleData": {
+          "title": "Scheduled Run Log History",
+          "headers": ["run_time_utc", "read", "loaded", "rejected", "status"],
+          "rows": [
+            ["2026-11-29 02:00", "115", "115", "0", "SUCCESS"],
+            ["2026-11-30 02:00", "120", "118", "2", "SUCCESS"]
+          ],
+          "output": "status=SUCCESS read=120 loaded=118 rejected=2 ms=0.14"
+        },
+        "image": "/images/lessons/data-warehouse-model.svg",
+        "imageAlt": "Scheduled batch runs feeding the analytics warehouse"
+      },
+      {
+        "title": "Build a beginner end-to-end data pipeline project",
+        "duration": "35 min",
+        "summary": "Connect extract, transform, validation, SQLite loading, and summary verification into one clean, repeatable Python pipeline script.",
+        "keyPoints": [
+          "Organize the script into clear extract(), transform(), validate(), and load() functions.",
+          "Run the pipeline twice and verify row counts stay accurate (idempotent).",
+          "Run a final SQL check query to confirm analytics readiness."
+        ],
+        "practice": "Build a pipeline that reads raw_orders.csv, cleans and validates rows, loads them into orders.db, and prints a category summary.",
+        "example": "def run_pipeline(raw_rows):\n    clean = [{\"id\": int(r[\"id\"]), \"amount\": float(r[\"amount\"])} for r in raw_rows if float(r[\"amount\"]) >= 0]\n    rejected = len(raw_rows) - len(clean)\n    return {\"loaded\": len(clean), \"rejected\": rejected}\n\nprint(run_pipeline([{\"id\": \"1\", \"amount\": \"29.5\"}, {\"id\": \"2\", \"amount\": \"-3\"}]))",
+        "sampleData": {
+          "title": "End-to-End Pipeline Input & Summary",
+          "headers": ["id", "amount", "pipeline_action"],
+          "rows": [
+            ["1", "29.5", "Transformed & loaded into warehouse.db"],
+            ["2", "-3", "Rejected by validation check"]
+          ],
+          "output": "{'loaded': 1, 'rejected': 1}"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Complete beginner end-to-end ETL pipeline project"
+      }
+    ]
+  },
+  "cc-programming": {
+    "title": "C/C++ Programming",
+    "level": "Beginner",
+    "overview": "Understand how programs work close to memory and hardware with C and C++—from compiling your first binary to functions, pointers, structs, and debugging.",
+    "lessons": [
+      {
+        "title": "Install a compiler and run your first program",
+        "duration": "20 min",
+        "summary": "Install a C/C++ compiler (gcc/g++ or clang) and understand how source code is compiled into an executable program.",
+        "keyPoints": [
+          "Check compiler setup with g++ --version.",
+          "Enable helpful compiler warnings (-Wall -Wextra) from day one.",
+          "Understand #include headers and the main() entry point."
+        ],
+        "practice": "Write hello.cpp, compile it with g++ -Wall -Wextra hello.cpp -o hello, and run ./hello.",
+        "example": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, C++!\\n\";\n    return 0;\n}",
+        "sampleData": {
+          "title": "Compiler Build Steps",
+          "headers": ["step", "terminal_command", "result"],
+          "rows": [
+            ["Compile", "g++ -Wall -Wextra hello.cpp -o hello", "Builds ./hello executable"],
+            ["Run", "./hello", "Exit code 0"]
+          ],
+          "output": "Hello, C++!"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Compiling C++ source into an executable program"
+      },
+      {
+        "title": "Use variables, types, input, and output",
+        "duration": "20 min",
+        "summary": "Declare typed variables (int, double, char, bool, std::string) and read/write console input and output cleanly.",
+        "keyPoints": [
+          "Always initialize variables when you declare them to avoid garbage values.",
+          "Use std::cin and std::cout (or printf/scanf in C) for I/O.",
+          "Understand type sizes and implicit conversions."
+        ],
+        "practice": "Write a program that asks the user for a rectangle's width and height and prints its area.",
+        "example": "#include <iostream>\n\nint main() {\n    double width = 5.5, height = 3.0;\n    std::cout << \"Area: \" << (width * height) << \"\\n\";\n    return 0;\n}",
+        "sampleData": {
+          "title": "Rectangle Calculation Variables",
+          "headers": ["width", "height", "area (width * height)"],
+          "rows": [
+            ["5.5", "3.0", "16.5"],
+            ["8.0", "4.0", "32.0"]
+          ],
+          "output": "Area: 16.5"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Typed variables entering an arithmetic expression"
+      },
+      {
+        "title": "Make decisions with conditions and loops",
+        "duration": "25 min",
+        "summary": "Control execution paths with if/else statements, logical operators (&&, ||, !), and for/while loops.",
+        "keyPoints": [
+          "Avoid the classic = vs == assignment typo inside if conditions.",
+          "Use for loops for counting and while loops for user-driven repetition.",
+          "Use break and continue thoughtfully to keep loop logic readable."
+        ],
+        "practice": "Write a loop that sums integers from 1 to N entered by the user and prints the total.",
+        "example": "int sum = 0;\nfor (int i = 1; i <= 5; ++i) {\n    if (i % 2 == 1) sum += i;\n}\nstd::cout << \"Odd sum: \" << sum << \"\\n\";",
+        "sampleData": {
+          "title": "Loop Accumulation Trace (1 to 5)",
+          "headers": ["i", "i % 2 == 1", "running_sum"],
+          "rows": [
+            ["1", "true", "1"],
+            ["2", "false", "1"],
+            ["3", "true", "4"],
+            ["4", "false", "4"],
+            ["5", "true", "9"]
+          ],
+          "output": "Odd sum: 9"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Conditional branch inside a C++ for loop"
+      },
+      {
+        "title": "Write and reuse functions",
+        "duration": "25 min",
+        "summary": "Organize code into functions with clear parameter types and return values, and learn the difference between passing by value and passing by reference.",
+        "keyPoints": [
+          "Declare function prototypes before use or define helpers above main().",
+          "Pass large values by const reference (const std::string&) to avoid unnecessary copies.",
+          "Keep each function focused on a single job."
+        ],
+        "practice": "Write a bool isEven(int n) function and a void printGreeting(const std::string& name) function.",
+        "example": "bool isEven(int n) {\n    return n % 2 == 0;\n}\n\nint main() {\n    std::cout << std::boolalpha << isEven(8) << \" \" << isEven(7) << \"\\n\";\n}",
+        "sampleData": {
+          "title": "Function Test Inputs",
+          "headers": ["input_n", "n % 2", "isEven(n)"],
+          "rows": [
+            ["8", "0", "true"],
+            ["7", "1", "false"]
+          ],
+          "output": "true false"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Passing arguments into reusable C++ helper functions"
+      },
+      {
+        "title": "Work with arrays, strings, and simple collections",
+        "duration": "25 min",
+        "summary": "Store sequences safely using std::vector and std::string while understanding why out-of-bounds indexing causes bugs.",
+        "keyPoints": [
+          "Prefer std::vector over raw C arrays for dynamic sizing and .size().",
+          "Iterate safely with range-based for loops.",
+          "Use std::string methods like .length() and .substr()."
+        ],
+        "practice": "Store 5 integers in a std::vector<int>, compute their average, and print the largest element.",
+        "example": "#include <vector>\n#include <iostream>\n\nstd::vector<int> nums = {10, 25, 15, 30};\nint total = 0;\nfor (int x : nums) total += x;\nstd::cout << \"Count=\" << nums.size() << \" Avg=\" << (total / 4.0) << \"\\n\";",
+        "sampleData": {
+          "title": "std::vector<int> Elements",
+          "headers": ["index", "value"],
+          "rows": [
+            ["0", "10"],
+            ["1", "25"],
+            ["2", "15"],
+            ["3", "30"]
+          ],
+          "output": "Count=4 Avg=20"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Iterating safely over std::vector elements"
+      },
+      {
+        "title": "Understand references and pointers safely",
+        "duration": "30 min",
+        "summary": "Demystify memory addresses, references (&), and pointers (*) so you know how C/C++ passes and shares data without guesswork.",
+        "keyPoints": [
+          "A reference is an alias to an existing variable; a pointer holds a memory address (or nullptr).",
+          "Always check pointers for nullptr before dereferencing.",
+          "Prefer references and standard containers over manual new/delete in beginner code."
+        ],
+        "practice": "Write a swap(int& a, int& b) function using references and verify two variables swap values in main().",
+        "example": "void swapValues(int& a, int& b) {\n    int temp = a;\n    a = b;\n    b = temp;\n}\n// int x = 3, y = 9; swapValues(x, y); -> x=9, y=3",
+        "sampleData": {
+          "title": "Memory Reference Swap",
+          "headers": ["state", "x", "y"],
+          "rows": [
+            ["Before swapValues(x, y)", "3", "9"],
+            ["After swapValues(x, y)", "9", "3"]
+          ],
+          "output": "x is now 9, y is now 3 (modified in place via references)"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Safe reference aliasing and structured memory access"
+      },
+      {
+        "title": "Group related data with structs and classes",
+        "duration": "25 min",
+        "summary": "Bundle related fields and behavior together using struct and class definitions to keep complex data tidy.",
+        "keyPoints": [
+          "Use struct for simple grouped records and class when encapsulating invariants.",
+          "Initialize member variables cleanly with constructors.",
+          "Store collections of structs inside a std::vector."
+        ],
+        "practice": "Define a Student struct with name and score, create a vector of 3 students, and print those with score >= 80.",
+        "example": "struct Student {\n    std::string name;\n    int score;\n};\n\nstd::vector<Student> group = {{\"Amina\", 91}, {\"Dara\", 76}, {\"Lina\", 85}};\nfor (const auto& s : group) {\n    if (s.score >= 80) std::cout << s.name << \" (\" << s.score << \")\\n\";\n}",
+        "sampleData": {
+          "title": "Vector of Student Structs",
+          "headers": ["name", "score", "score >= 80"],
+          "rows": [
+            ["Amina", "91", "Printed"],
+            ["Dara", "76", "Skipped"],
+            ["Lina", "85", "Printed"]
+          ],
+          "output": "Amina (91)\nLina (85)"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Grouping related fields into C++ struct records"
+      },
+      {
+        "title": "Find and fix common compiler and runtime errors",
+        "duration": "20 min",
+        "summary": "Learn how to read compiler error messages starting from the first error, catch warnings early, and trace runtime bugs cleanly.",
+        "keyPoints": [
+          "Fix the very first compiler error first—later errors often cascade from it.",
+          "Watch out for uninitialized variables, integer overflow, and off-by-one loop bounds.",
+          "Use -g debug symbols and targeted print statements or a debugger to inspect state."
+        ],
+        "practice": "Intentionally introduce a missing semicolon and an out-of-bounds loop index in a scratch file, read the compiler/runtime output, and fix both.",
+        "example": "// Buggy: for (int i = 0; i <= nums.size(); ++i) // off-by-one!\n// Fixed: uses '<' instead of '<=' and compiles cleanly with -Wall -Wextra\nfor (std::size_t i = 0; i < nums.size(); ++i) {\n    std::cout << nums.at(i) << \"\\n\";\n}",
+        "sampleData": {
+          "title": "Common C++ Bugs & Fixes",
+          "headers": ["bug_type", "symptom", "safe_fix"],
+          "rows": [
+            ["Off-by-one loop", "Reads 1 past end", "Use i < nums.size() and .at(i)"],
+            ["if (x = 5)", "Assigns instead of checks", "Compile with -Wall and use =="]
+          ],
+          "output": "Compiled with 0 warnings and safe bounds-checked access"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Fixing off-by-one and compiler warning bugs safely"
+      },
+      {
+        "title": "Build a small command-line project",
+        "duration": "35 min",
+        "summary": "Combine input/output, functions, structs, and vectors into a fast, menu-driven C++ console program.",
+        "keyPoints": [
+          "Structure data with a struct and store items in std::vector.",
+          "Separate menu display, add/search actions, and summary output into functions.",
+          "Compile cleanly with zero warnings."
+        ],
+        "practice": "Build a simple CLI Contact Book or Expense Tracker supporting Add, View All, and Total calculation.",
+        "example": "struct Expense { std::string label; double usd; };\nstd::vector<Expense> list = {{\"Lunch\", 4.50}, {\"Notebook\", 2.75}};\ndouble total = 0;\nfor (const auto& e : list) total += e.usd;\nstd::cout << \"Items: \" << list.size() << \" | Total: $\" << total << \"\\n\";",
+        "sampleData": {
+          "title": "CLI Expense Tracker Records",
+          "headers": ["label", "usd"],
+          "rows": [
+            ["Lunch", "4.50"],
+            ["Notebook", "2.75"]
+          ],
+          "output": "Items: 2 | Total: $7.25"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "C++ CLI expense tracker combining structs, vector, and summary output"
+      }
+    ]
+  },
+  "python-programming": {
+    "title": "Python Programming",
+    "level": "Beginner",
+    "overview": "Start from zero and learn Python step by step—variables, loops, functions, collections, files, packages, error handling, and a complete project.",
+    "lessons": [
+      {
+        "title": "Install Python and run your first script",
+        "duration": "15 min",
+        "summary": "Install Python, verify the command line works, and learn the difference between running commands in the interactive REPL and saving reusable .py scripts.",
+        "keyPoints": [
+          "Check Python in your terminal with python3 --version.",
+          "Run a saved script file using python3 hello.py.",
+          "Understand Python's indentation rules and readable syntax."
+        ],
+        "practice": "Create hello.py that prints two lines greeting the user and run it from your terminal.",
+        "example": "course = \"Python Programming\"\nlessons = 9\nprint(f\"Welcome to {course} ({lessons} lessons)!\")",
+        "sampleData": {
+          "title": "Script Execution Output",
+          "headers": ["file", "command", "stdout"],
+          "rows": [
+            ["hello.py", "python3 hello.py", "Welcome to Python Programming (9 lessons)!"]
+          ],
+          "output": "Welcome to Python Programming (9 lessons)!"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Running your first Python script from the terminal"
+      },
+      {
+        "title": "Use variables, numbers, strings, and basic input",
+        "duration": "20 min",
+        "summary": "Store values in well-named variables, combine text with f-strings, convert user input into numbers, and do basic math.",
+        "keyPoints": [
+          "Understand int, float, str, and bool types.",
+          "Remember that input() always returns text—convert with int() or float() when calculating.",
+          "Format output cleanly using f-strings."
+        ],
+        "practice": "Ask the user for their birth year, convert it with int(), and print their approximate age.",
+        "example": "name = \"Amina\"\nbirth_year = int(\"2004\")\ncurrent_year = 2026\nprint(f\"{name} turns {current_year - birth_year} in {current_year}.\")",
+        "sampleData": {
+          "title": "Input String Conversion",
+          "headers": ["raw_input", "converted_int", "calculated_age"],
+          "rows": [
+            ["\"2004\"", "2004", "22"]
+          ],
+          "output": "Amina turns 22 in 2026."
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Converting string input to integer and formatting with f-strings"
+      },
+      {
+        "title": "Make decisions with conditions and repeat work with loops",
+        "duration": "25 min",
+        "summary": "Write programs that branch based on conditions using if/elif/else and repeat steps cleanly using for and while loops.",
+        "keyPoints": [
+          "Combine conditions with and, or, and not.",
+          "Iterate over sequences or ranges with for item in items.",
+          "Use while loops for repeating until a user chooses to quit."
+        ],
+        "practice": "Write a number-guessing loop that tells the user 'Too high', 'Too low', or 'Correct!'.",
+        "example": "scores = [72, 85, 91, 64]\nfor s in scores:\n    grade = \"Pass\" if s >= 75 else \"Review\"\n    print(f\"{s} -> {grade}\")",
+        "sampleData": {
+          "title": "Score Classification Loop",
+          "headers": ["score", "condition (s >= 75)", "label"],
+          "rows": [
+            ["72", "False", "Review"],
+            ["85", "True", "Pass"],
+            ["91", "True", "Pass"],
+            ["64", "False", "Review"]
+          ],
+          "output": "72 -> Review\n85 -> Pass\n91 -> Pass\n64 -> Review"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Python for loop evaluating pass/review conditions"
+      },
+      {
+        "title": "Write functions and organize reusable code",
+        "duration": "25 min",
+        "summary": "Package repeated logic into clean functions with parameters, default values, and return statements.",
+        "keyPoints": [
+          "Return values instead of only printing inside functions so results can be reused.",
+          "Add short docstrings explaining what the function expects and returns.",
+          "Use local variables inside functions to avoid accidental global state."
+        ],
+        "practice": "Write a function celsius_to_fahrenheit(c) that returns the converted temperature and test it on 3 values.",
+        "example": "def celsius_to_fahrenheit(celsius: float) -> float:\n    \"\"\"Convert Celsius to Fahrenheit.\"\"\"\n    return round((celsius * 9 / 5) + 32, 1)\n\nfor c in [0, 25, 37]:\n    print(f\"{c}C -> {celsius_to_fahrenheit(c)}F\")",
+        "sampleData": {
+          "title": "Temperature Function Inputs & Outputs",
+          "headers": ["celsius", "fahrenheit"],
+          "rows": [
+            ["0", "32.0"],
+            ["25", "77.0"],
+            ["37", "98.6"]
+          ],
+          "output": "0C -> 32.0F\n25C -> 77.0F\n37C -> 98.6F"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Pure Python conversion function returning formatted values"
+      },
+      {
+        "title": "Work with lists, dictionaries, and sets",
+        "duration": "25 min",
+        "summary": "Choose the right Python collection for the job: ordered lists, key-value dictionaries, and unique sets.",
+        "keyPoints": [
+          "Append, slice, and sort lists.",
+          "Store structured lookups in dictionaries and read keys safely with .get().",
+          "Use sets to remove duplicates or check membership quickly."
+        ],
+        "practice": "Given a list of words with repeats, use a dictionary to count how many times each word appears.",
+        "example": "tags = [\"python\", \"data\", \"python\", \"sql\", \"data\"]\ncounts = {}\nfor tag in tags:\n    counts[tag] = counts.get(tag, 0) + 1\nprint(\"Unique:\", sorted(set(tags)))\nprint(\"Counts:\", counts)",
+        "sampleData": {
+          "title": "List -> Set & Dictionary Frequency",
+          "headers": ["tag", "occurrences"],
+          "rows": [
+            ["python", "2"],
+            ["data", "2"],
+            ["sql", "1"]
+          ],
+          "output": "Unique: ['data', 'python', 'sql']\nCounts: {'python': 2, 'data': 2, 'sql': 1}"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Counting unique topics using Python sets and dictionaries"
+      },
+      {
+        "title": "Read and write simple text and data files",
+        "duration": "20 min",
+        "summary": "Persist program data beyond a single run by reading and writing text, CSV, and JSON files using Python's with statement.",
+        "keyPoints": [
+          "Use with open(..., encoding='utf-8') so files close automatically.",
+          "Read files line by line or save structured data with json.dump().",
+          "Use pathlib.Path for clean, cross-platform file paths."
+        ],
+        "practice": "Write a list of 3 study goals to goals.txt and read the file back to display numbered lines.",
+        "example": "import json\nfrom pathlib import Path\n\ngoals = [{\"topic\": \"Loops\", \"done\": True}, {\"topic\": \"JSON\", \"done\": False}]\nPath(\"goals.json\").write_text(json.dumps(goals, indent=2), encoding=\"utf-8\")\nloaded = json.loads(Path(\"goals.json\").read_text(encoding=\"utf-8\"))\nprint(f\"Saved and reloaded {len(loaded)} goals.\")",
+        "sampleData": {
+          "title": "goals.json Saved Payload",
+          "headers": ["topic", "done"],
+          "rows": [
+            ["Loops", "True"],
+            ["JSON", "False"]
+          ],
+          "output": "Saved and reloaded 2 goals."
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Writing and reading JSON data files safely with pathlib"
+      },
+      {
+        "title": "Use modules and install a package in a virtual environment",
+        "duration": "20 min",
+        "summary": "Keep project dependencies isolated with venv and import both Python standard-library modules and third-party packages.",
+        "keyPoints": [
+          "Create and activate a virtual environment (python3 -m venv .venv).",
+          "Use built-in modules like math, random, datetime, and pathlib.",
+          "Record installed packages in requirements.txt."
+        ],
+        "practice": "Create a virtual environment, activate it, and import datetime in a script to print today's formatted date.",
+        "example": "import datetime\nimport math\n\ntoday = datetime.date(2026, 11, 30)\nstudy_minutes = 135\nprint(f\"{today.isoformat()} | Hours (rounded up): {math.ceil(study_minutes / 60)}\")",
+        "sampleData": {
+          "title": "Virtual Environment & Standard Modules",
+          "headers": ["module", "function_used", "value"],
+          "rows": [
+            ["datetime", "date.isoformat()", "2026-11-30"],
+            ["math", "math.ceil(135 / 60)", "3"]
+          ],
+          "output": "2026-11-30 | Hours (rounded up): 3"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Using isolated Python virtual environments and modules"
+      },
+      {
+        "title": "Handle errors and test small pieces of code",
+        "duration": "25 min",
+        "summary": "Catch expected errors cleanly with try/except and write quick assert checks to verify your functions behave properly.",
+        "keyPoints": [
+          "Catch specific exceptions (like ValueError or FileNotFoundError) rather than bare except.",
+          "Validate edge cases such as empty lists or zero division.",
+          "Write simple assert tests for your helper functions."
+        ],
+        "practice": "Write a safe_divide(a, b) function that handles ZeroDivisionError and verify it with 3 assert statements.",
+        "example": "def safe_divide(a: float, b: float):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nassert safe_divide(10, 2) == 5.0\nassert safe_divide(10, 0) is None\nprint(\"All assertions passed!\")",
+        "sampleData": {
+          "title": "Assertion Test Cases",
+          "headers": ["call", "expected", "actual"],
+          "rows": [
+            ["safe_divide(10, 2)", "5.0", "5.0 (Pass)"],
+            ["safe_divide(10, 0)", "None", "None (Pass)"]
+          ],
+          "output": "All assertions passed!"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Try/except handling and automated assert checks"
+      },
+      {
+        "title": "Build a beginner Python project from start to finish",
+        "duration": "35 min",
+        "summary": "Combine user input, functions, dictionaries, JSON/text persistence, and error handling into a practical CLI tool.",
+        "keyPoints": [
+          "Break the project into small functions before coding.",
+          "Save and reload user data from a JSON file.",
+          "Handle invalid inputs gracefully without crashing."
+        ],
+        "practice": "Build a CLI Flashcard Quiz or Expense Log that saves entries to JSON and prints summary stats.",
+        "example": "expenses = [{\"item\": \"Coffee\", \"usd\": 2.5}, {\"item\": \"Book\", \"usd\": 14.0}]\n\ndef summarize(items):\n    total = sum(x[\"usd\"] for x in items)\n    return {\"count\": len(items), \"total_usd\": round(total, 2)}\n\nprint(summarize(expenses))",
+        "sampleData": {
+          "title": "Expense Log JSON Data",
+          "headers": ["item", "usd"],
+          "rows": [
+            ["Coffee", "2.50"],
+            ["Book", "14.00"]
+          ],
+          "output": "{'count': 2, 'total_usd': 16.5}"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Complete Python CLI project saving and summarizing JSON entries"
+      }
+    ]
+  },
+  "htmlcss-programming": {
+    "title": "HTML/CSS Programming",
+    "level": "Beginner",
+    "overview": "Learn how to structure accessible web pages with semantic HTML and style modern, responsive layouts with CSS Flexbox, Grid, and media queries.",
+    "lessons": [
+      {
+        "title": "Create a web page and understand the HTML document structure",
+        "duration": "15 min",
+        "summary": "Create your first .html file and understand how <!DOCTYPE html>, <html>, <head>, and <body> work together inside a browser.",
+        "keyPoints": [
+          "Include <!DOCTYPE html>, lang attribute, charset UTF-8, and viewport meta tag.",
+          "Understand the difference between page metadata (<head>) and visible content (<body>).",
+          "Preview your HTML file live in a web browser."
+        ],
+        "practice": "Create index.html with a proper document skeleton, a page <title>, and a visible <h1> welcome heading.",
+        "example": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>StudyCourse</title>\n  </head>\n  <body>\n    <h1>Hello, Web!</h1>\n  </body>\n</html>",
+        "sampleData": {
+          "title": "HTML Document Sections",
+          "headers": ["element", "role", "visible_on_page"],
+          "rows": [
+            ["<head>", "Charset, viewport, page title", "Browser tab only"],
+            ["<body>", "Headings, paragraphs, buttons", "Yes (Main canvas)"]
+          ],
+          "output": "Browser tab displays 'StudyCourse'; page canvas renders 'Hello, Web!'"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "HTML structure, CSS box model, and responsive layout preview"
+      },
+      {
+        "title": "Add headings, paragraphs, links, images, and lists",
+        "duration": "20 min",
+        "summary": "Build real page content with heading hierarchy (h1–h6), paragraphs, hyperlinks, lists, and accessible images with alt text.",
+        "keyPoints": [
+          "Use one main <h1> per page and nest <h2>/<h3> logically.",
+          "Write descriptive link text and meaningful alt attributes on <img> tags.",
+          "Choose <ul> for unordered bullet lists and <ol> for ordered steps."
+        ],
+        "practice": "Add a short bio section with a heading, two paragraphs, a bulleted list of 3 skills, and an image with alt text.",
+        "example": "<section>\n  <h2>Beginner Tracks</h2>\n  <ul>\n    <li><a href=\"/courses/data-science/lessons\">Data Science</a></li>\n    <li><a href=\"/courses/data-analysis/lessons\">Data Analysis</a></li>\n  </ul>\n  <img src=\"/images/lessons/data-science-workflow.svg\" alt=\"Data science workflow\" />\n</section>",
+        "sampleData": {
+          "title": "Content Element Checklist",
+          "headers": ["tag", "attribute", "purpose"],
+          "rows": [
+            ["<a>", "href=\"/courses/...\"", "Navigates to target course"],
+            ["<img>", "alt=\"...\"", "Describes image for screen readers"]
+          ],
+          "output": "Renders 2 clickable course links and an accessible diagram image"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Structuring headings, links, lists, and accessible images"
+      },
+      {
+        "title": "Use semantic HTML to organize page content",
+        "duration": "20 min",
+        "summary": "Replace generic <div> soup with meaningful landmarks (<header>, <nav>, <main>, <section>, <article>, <footer>) that help both developers and screen readers.",
+        "keyPoints": [
+          "Use <header>, <nav>, <main>, and <footer> to define page landmarks.",
+          "Group self-contained cards or blog posts in <article> elements.",
+          "Use real <button> elements for actions and <a> tags for navigation."
+        ],
+        "practice": "Refactor a simple page layout so the top bar uses <header>/<nav>, primary content sits in <main>, and bottom info sits in <footer>.",
+        "example": "<header>\n  <nav aria-label=\"Main navigation\">\n    <a href=\"/\">Home</a>\n    <a href=\"/courses\">Courses</a>\n  </nav>\n</header>\n<main>\n  <article><h2>Data Engineering</h2></article>\n</main>\n<footer><p>© 2026 StudyCourse</p></footer>",
+        "sampleData": {
+          "title": "Semantic Landmark Tree",
+          "headers": ["landmark_tag", "replaces", "accessibility_benefit"],
+          "rows": [
+            ["<nav>", "<div class=\"nav\">", "Jump directly to navigation"],
+            ["<main>", "<div class=\"content\">", "Skip header directly to content"],
+            ["<article>", "<div class=\"card\">", "Marks standalone course card"]
+          ],
+          "output": "Screen-reader landmark tree exposes Banner, Navigation, Main, and Contentinfo"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Semantic HTML page regions organized cleanly"
+      },
+      {
+        "title": "Connect a stylesheet and style text, colors, and spacing",
+        "duration": "20 min",
+        "summary": "Link an external style.css file and give your page visual hierarchy with fonts, line-height, color contrast, and CSS custom properties.",
+        "keyPoints": [
+          "Connect CSS using <link rel=\"stylesheet\" href=\"style.css\">.",
+          "Define reusable theme colors in :root variables.",
+          "Ensure readable contrast and comfortable line-height (1.5–1.7 for body copy)."
+        ],
+        "practice": "Create style.css, set custom variables for background, ink, and accent colors, and style headings and body text.",
+        "example": ":root {\n  --ink: #17202a;\n  --violet: #7267dd;\n}\nbody {\n  color: var(--ink);\n  font-family: 'DM Sans', system-ui, sans-serif;\n  line-height: 1.65;\n}\nh1 { color: var(--violet); }",
+        "sampleData": {
+          "title": "Design Token Values",
+          "headers": ["css_variable", "hex_value", "contrast_usage"],
+          "rows": [
+            ["--ink", "#17202a", "Primary dark body text"],
+            ["--violet", "#7267dd", "Primary accent & buttons"]
+          ],
+          "output": "Consistent typography and color tokens applied across all headings and links"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "CSS custom variables and visual typography styling"
+      },
+      {
+        "title": "Understand selectors, the box model, and CSS layout",
+        "duration": "25 min",
+        "summary": "Master how every HTML element is a rectangular box made of content, padding, border, and margin—and why box-sizing: border-box saves hours of frustration.",
+        "keyPoints": [
+          "Target elements using tag, class (.card), and descendant selectors cleanly.",
+          "Understand padding (inside space) vs. margin (outside space).",
+          "Set box-sizing: border-box globally for predictable widths."
+        ],
+        "practice": "Style a .card class with padding, a subtle border, rounded corners, and a max-width centered on the page.",
+        "example": "* { box-sizing: border-box; }\n.card {\n  width: 320px;\n  padding: 20px;\n  border: 2px solid #dedafa;\n  margin: 16px auto;\n  border-radius: 16px;\n}",
+        "sampleData": {
+          "title": "Box Model Width Calculation",
+          "headers": ["box_sizing", "declared_width", "padding+border", "rendered_total_width"],
+          "rows": [
+            ["content-box (default)", "320px", "44px", "364px"],
+            ["border-box (recommended)", "320px", "44px", "320px (exact!)"]
+          ],
+          "output": "With border-box, .card stays exactly 320px wide"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "CSS Box Model showing margin, border, padding, and content layers"
+      },
+      {
+        "title": "Arrange content with Flexbox and CSS Grid",
+        "duration": "30 min",
+        "summary": "Build clean navigation bars with Flexbox (1D row/column alignment) and multi-column card layouts with CSS Grid (2D layouts).",
+        "keyPoints": [
+          "Use display: flex with gap, justify-content, and align-items for navbars and toolbars.",
+          "Use display: grid with grid-template-columns and gap for card grids.",
+          "Combine repeat(auto-fit, minmax(260px, 1fr)) for fluid grids."
+        ],
+        "practice": "Create a top navbar with Flexbox and a 3-card course grid using CSS Grid.",
+        "example": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n.course-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 20px;\n}",
+        "sampleData": {
+          "title": "1200px Viewport Grid Sizing",
+          "headers": ["layout_mode", "tracks", "gap", "card_width"],
+          "rows": [
+            ["Flexbox (.navbar)", "1 row", "16px", "Auto-sized items"],
+            ["CSS Grid (.course-grid)", "3 equal columns", "20px", "~386px per card"]
+          ],
+          "output": "3 evenly aligned course cards across desktop width"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Flexbox navbar and three-column CSS Grid layout"
+      },
+      {
+        "title": "Make pages responsive for mobile and desktop screens",
+        "duration": "25 min",
+        "summary": "Adapt typography, spacing, and multi-column grids smoothly across phones, tablets, and desktops using fluid units and media queries.",
+        "keyPoints": [
+          "Use min(), max(), and clamp() for fluid container widths and heading sizes.",
+          "Stack multi-column grids into a single column at mobile breakpoints (@media (max-width: 768px)).",
+          "Test layouts in browser DevTools device mode to prevent horizontal overflow."
+        ],
+        "practice": "Add a media query that switches a 3-column grid to 1 column below 760px and scales padding comfortably.",
+        "example": ".course-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n@media (max-width: 760px) {\n  .course-grid {\n    grid-template-columns: 1fr;\n  }\n}",
+        "sampleData": {
+          "title": "Breakpoint Behavior",
+          "headers": ["screen_width", "grid_columns", "horizontal_scroll"],
+          "rows": [
+            ["1280px (Desktop)", "3 columns", "None"],
+            ["375px (Mobile)", "1 column", "None"]
+          ],
+          "output": "Cards stack cleanly at 375px with zero horizontal overflow"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Responsive breakpoint shifting multi-column grid to single column"
+      },
+      {
+        "title": "Build and review an accessible personal portfolio page",
+        "duration": "35 min",
+        "summary": "Combine semantic HTML, custom styling, Flexbox/Grid, responsive breakpoints, and keyboard/contrast checks into a personal portfolio page.",
+        "keyPoints": [
+          "Include hero intro, skills/projects grid, and contact footer.",
+          "Verify keyboard Tab navigation and visible :focus-visible outlines.",
+          "Check image alt text and heading order from top to bottom."
+        ],
+        "practice": "Build a 1-page responsive portfolio showcasing 3 sample projects and test it at both 375px and 1280px widths.",
+        "example": "a:focus-visible,\nbutton:focus-visible {\n  outline: 3px solid #7267dd;\n  outline-offset: 3px;\n  border-radius: 6px;\n}",
+        "sampleData": {
+          "title": "Accessibility Audit Results",
+          "headers": ["check", "status", "verified_behavior"],
+          "rows": [
+            ["Keyboard Tab order", "Pass", "Visible #7267dd focus ring on all links/buttons"],
+            ["Heading order", "Pass", "Single h1 followed by h2 project headings"],
+            ["Image alt text", "Pass", "All project thumbnails carry descriptive alt text"]
+          ],
+          "output": "Portfolio passes keyboard focus, heading hierarchy, and mobile width checks"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Accessible responsive portfolio page structure"
+      }
+    ]
+  },
+  "javascript-programming": {
+    "title": "JavaScript Programming",
+    "level": "Beginner",
+    "overview": "Make web pages interactive with JavaScript—covering core syntax, functions, arrays and objects, DOM manipulation, events, and fetching API data.",
+    "lessons": [
+      {
+        "title": "Open the browser console and run your first JavaScript",
+        "duration": "15 min",
+        "summary": "Learn how JavaScript runs inside the browser, use DevTools Console to test snippets live, and connect a <script> file to an HTML page.",
+        "keyPoints": [
+          "Open browser DevTools Console and run console.log() expressions.",
+          "Link an external app.js file with defer so HTML loads first.",
+          "Read basic syntax error messages in the console."
+        ],
+        "practice": "Open your browser console, print a greeting, and calculate 24 * 7 directly in the console.",
+        "example": "// app.js loaded via <script defer src=\"app.js\"></script>\nconst hoursPerWeek = 24 * 7;\nconsole.log(\"Hours in a week:\", hoursPerWeek);",
+        "sampleData": {
+          "title": "Browser Console Execution",
+          "headers": ["expression", "evaluated_result"],
+          "rows": [
+            ["24 * 7", "168"],
+            ["typeof 168", "\"number\""]
+          ],
+          "output": "Hours in a week: 168"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Running JavaScript expressions inside the browser"
+      },
+      {
+        "title": "Use variables, values, operators, and simple expressions",
+        "duration": "20 min",
+        "summary": "Store values safely with const and let, explore JavaScript primitive types, and use template literals and strict equality (===).",
+        "keyPoints": [
+          "Prefer const by default and use let only when reassignment is needed.",
+          "Always use strict equality (=== / !==) instead of loose ==.",
+          "Build dynamic strings cleanly with backtick template literals."
+        ],
+        "practice": "Declare const courseName and let lessonCount, increment lessonCount, and log a template literal summary.",
+        "example": "const course = \"JavaScript\";\nlet completed = 1;\ncompleted += 1;\nconsole.log(`${course}: ${completed} lessons done | strict check: ${completed === 2}`);",
+        "sampleData": {
+          "title": "Strict Equality Comparison",
+          "headers": ["comparison", "result", "reason"],
+          "rows": [
+            ["2 === 2", "true", "Same value and type (number)"],
+            ["2 === \"2\"", "false", "Number !== String"]
+          ],
+          "output": "JavaScript: 2 lessons done | strict check: true"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "JavaScript const and let variables evaluated with strict equality"
+      },
+      {
+        "title": "Make decisions with conditions and loops",
+        "duration": "25 min",
+        "summary": "Write branching logic with if/else and ternary expressions, and repeat actions over ranges or lists with for loops.",
+        "keyPoints": [
+          "Understand truthy and falsy values in JavaScript.",
+          "Use for (const item of list) to iterate cleanly over arrays.",
+          "Handle fallback values with the nullish coalescing operator (??)."
+        ],
+        "practice": "Loop through an array of numbers and log only values greater than or equal to 50.",
+        "example": "const scores = [42, 78, 91, 35];\nconst passing = [];\nfor (const score of scores) {\n  if (score >= 50) passing.push(score);\n}\nconsole.log(\"Passing scores:\", passing);",
+        "sampleData": {
+          "title": "Score Filtering Loop",
+          "headers": ["score", "score >= 50", "action"],
+          "rows": [
+            ["42", "false", "Skipped"],
+            ["78", "true", "Added to passing"],
+            ["91", "true", "Added to passing"],
+            ["35", "false", "Skipped"]
+          ],
+          "output": "Passing scores: [78, 91]"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Iterating through JavaScript arrays with conditional branches"
+      },
+      {
+        "title": "Write functions and understand their inputs and outputs",
+        "duration": "25 min",
+        "summary": "Write classic and arrow functions, pass arguments, return values, and compose small pure helpers.",
+        "keyPoints": [
+          "Compare function declarations and arrow functions (=>).",
+          "Use default parameter values for optional arguments.",
+          "Keep functions predictable by returning new values rather than mutating inputs."
+        ],
+        "practice": "Write an arrow function formatDuration(minutes) that returns e.g. '25 min' and test it on 3 numbers.",
+        "example": "const formatLessonLabel = (index, title) =>\n  `Lesson ${String(index + 1).padStart(2, \"0\")}: ${title}`;\n\nconsole.log(formatLessonLabel(0, \"Console Basics\"));",
+        "sampleData": {
+          "title": "Arrow Function Input & Return",
+          "headers": ["index", "title", "returned_string"],
+          "rows": [
+            ["0", "Console Basics", "Lesson 01: Console Basics"],
+            ["1", "Variables", "Lesson 02: Variables"]
+          ],
+          "output": "Lesson 01: Console Basics"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Arrow function mapping index and title into formatted label"
+      },
+      {
+        "title": "Work with arrays and objects",
+        "duration": "25 min",
+        "summary": "Model real app data as arrays of objects and transform them cleanly using .map(), .filter(), and .find().",
+        "keyPoints": [
+          "Access and destructure object properties cleanly.",
+          "Filter lists without mutating the original array using .filter().",
+          "Transform lists into summaries or UI strings with .map()."
+        ],
+        "practice": "Given an array of course objects { title, lessons }, filter courses with at least 8 lessons and map to their titles.",
+        "example": "const courses = [\n  { title: \"Data Science\", lessons: 11 },\n  { title: \"Quick Intro\", lessons: 3 },\n  { title: \"Data Analysis\", lessons: 10 },\n];\nconst fullTracks = courses.filter((c) => c.lessons >= 8).map((c) => c.title);\nconsole.log(fullTracks);",
+        "sampleData": {
+          "title": "Courses Array Transformation",
+          "headers": ["title", "lessons", "kept_by_filter (>= 8)"],
+          "rows": [
+            ["Data Science", "11", "Yes"],
+            ["Quick Intro", "3", "No"],
+            ["Data Analysis", "10", "Yes"]
+          ],
+          "output": "[\"Data Science\", \"Data Analysis\"]"
+        },
+        "image": "/images/lessons/notebook-dataframe.svg",
+        "imageAlt": "Filtering and mapping arrays of JavaScript objects"
+      },
+      {
+        "title": "Select page elements and update the DOM",
+        "duration": "25 min",
+        "summary": "Connect JavaScript to HTML by querying elements with querySelector and safely updating text, attributes, and CSS classes.",
+        "keyPoints": [
+          "Select elements using document.querySelector() and querySelectorAll().",
+          "Update visible text safely with textContent (avoiding XSS risks from innerHTML on user data).",
+          "Toggle visual states using element.classList.toggle()."
+        ],
+        "practice": "Select a heading and a status badge on a sample page and update their textContent from JavaScript.",
+        "example": "const statusEl = document.querySelector(\"#status\");\nstatusEl.textContent = \"Lesson 06 Ready\";\nstatusEl.classList.add(\"is-active\");",
+        "sampleData": {
+          "title": "DOM Element State Before & After",
+          "headers": ["property", "before", "after"],
+          "rows": [
+            ["#status.textContent", "\"Loading...\"", "\"Lesson 06 Ready\""],
+            ["#status.className", "\"badge\"", "\"badge is-active\""]
+          ],
+          "output": "DOM updates text safely without HTML injection risk"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Selecting and safely updating DOM elements with textContent"
+      },
+      {
+        "title": "Respond to clicks, forms, and other browser events",
+        "duration": "25 min",
+        "summary": "Make pages interactive by attaching addEventListener handlers for clicks, input typing, and form submissions.",
+        "keyPoints": [
+          "Prevent full-page reload on form submit using event.preventDefault().",
+          "Read live search or input values via event.target.value.",
+          "Update UI state immediately in response to user actions."
+        ],
+        "practice": "Attach a click listener to a button that increments a counter shown in the DOM.",
+        "example": "let completedCount = 0;\nbutton.addEventListener(\"click\", () => {\n  completedCount += 1;\n  counterEl.textContent = `${completedCount} completed`;\n});",
+        "sampleData": {
+          "title": "Click Event Sequence",
+          "headers": ["user_action", "completedCount", "rendered_text"],
+          "rows": [
+            ["Initial load", "0", "0 completed"],
+            ["Click #1", "1", "1 completed"],
+            ["Click #2", "2", "2 completed"]
+          ],
+          "output": "UI re-renders immediately on every button click"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Click event listener updating browser DOM counter"
+      },
+      {
+        "title": "Fetch data from a simple API and handle loading errors",
+        "duration": "30 min",
+        "summary": "Use async/await and fetch() to load JSON data from an API while showing loading status and handling network or HTTP errors cleanly.",
+        "keyPoints": [
+          "Always check response.ok before calling response.json().",
+          "Wrap async fetch calls in try/catch/finally to clear loading states.",
+          "Display clear feedback when a request fails."
+        ],
+        "practice": "Write an async loadCourses() function using fetch('/api/courses') with try/catch error handling.",
+        "example": "async function loadCourses() {\n  const res = await fetch(\"/api/courses\");\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}",
+        "sampleData": {
+          "title": "GET /api/courses JSON Response",
+          "headers": ["slug", "title", "lesson_count"],
+          "rows": [
+            ["data-science", "Data Science", "11"],
+            ["data-analysis", "Data Analysis", "10"]
+          ],
+          "output": "Parsed JSON array rendered into CourseCatalog cards"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Async fetch loading JSON courses from backend API"
+      },
+      {
+        "title": "Build a small interactive browser application",
+        "duration": "35 min",
+        "summary": "Put variables, arrays, DOM updates, events, and optional localStorage persistence together in a working mini web app.",
+        "keyPoints": [
+          "Keep application state in an array/object and render DOM updates from state.",
+          "Support adding, filtering, and toggling items cleanly.",
+          "Save state to localStorage so refreshes keep user progress."
+        ],
+        "practice": "Build an interactive Study Checklist app where users can add topics, check them off, and filter remaining items.",
+        "example": "const topics = [\n  { id: 1, title: \"DOM Events\", done: true },\n  { id: 2, title: \"Fetch API\", done: false },\n];\nlocalStorage.setItem(\"study-topics\", JSON.stringify(topics));\nconst remaining = topics.filter((t) => !t.done);\nconsole.log(\"Remaining:\", remaining.map((t) => t.title));",
+        "sampleData": {
+          "title": "Checklist State in localStorage",
+          "headers": ["id", "title", "done"],
+          "rows": [
+            ["1", "DOM Events", "true"],
+            ["2", "Fetch API", "false"]
+          ],
+          "output": "Remaining: [\"Fetch API\"] (state persisted across browser reloads)"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Interactive study checklist updating state and localStorage"
+      }
+    ]
+  },
+  "cybersecurity-fundamentals": {
+    "title": "Cybersecurity Fundamentals",
+    "level": "Beginner",
+    "overview": "Build strong defensive security habits—understanding threats, the CIA triad, authentication, safe networking, phishing defense, least privilege, and incident response.",
+    "lessons": [
+      {
+        "title": "Learn cybersecurity basics, ethics, and safe practice",
+        "duration": "15 min",
+        "summary": "Understand what cybersecurity protects, why defensive mindset and ethics matter, and the golden rule of never testing systems you do not own or have written permission to test.",
+        "keyPoints": [
+          "Learn the difference between defensive security (blue team) and authorized testing.",
+          "Always practice only inside your own lab environment or explicit learning sandboxes.",
+          "Understand that security is a continuous habit, not a one-time checkbox."
+        ],
+        "practice": "List 3 digital accounts or files you rely on daily and write down what would happen if each were lost or exposed.",
+        "example": "AUTHORIZED_LABS = {\"localhost\", \"127.0.0.1\"}\n\ndef can_test(target_host: str, has_written_permission: bool) -> bool:\n    return target_host in AUTHORIZED_LABS or has_written_permission\n\nprint(\"Local lab:\", can_test(\"127.0.0.1\", False))\nprint(\"External site:\", can_test(\"example.com\", False))",
+        "sampleData": {
+          "title": "Authorized Testing Scope Check",
+          "headers": ["target_host", "written_permission", "allowed"],
+          "rows": [
+            ["127.0.0.1", "False (own lab)", "True"],
+            ["example.com", "False", "False (blocked)"]
+          ],
+          "output": "Local lab: True\nExternal site: False"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Defensive cybersecurity principles and authorized practice boundaries"
+      },
+      {
+        "title": "Identify information assets, risks, and common threats",
+        "duration": "20 min",
+        "summary": "Learn core risk vocabulary—asset, vulnerability, threat, and impact—so you can prioritize protecting what matters most.",
+        "keyPoints": [
+          "Distinguish an asset (what you value), a vulnerability (a weakness), and a threat (what could exploit it).",
+          "Assess risk by considering both likelihood and impact.",
+          "Recognize common beginner risks: reused passwords, unpatched software, and public leaks."
+        ],
+        "practice": "Create a simple 3-row asset table listing Asset, Potential Threat, and One Mitigation for a student website.",
+        "example": "risks = [\n    {\"asset\": \"Admin Login\", \"likelihood\": 4, \"impact\": 5},\n    {\"asset\": \"Public CSS\", \"likelihood\": 1, \"impact\": 1},\n]\nfor r in risks:\n    score = r[\"likelihood\"] * r[\"impact\"]\n    print(f\"{r['asset']}: risk_score={score}\")",
+        "sampleData": {
+          "title": "Asset Risk Register",
+          "headers": ["asset", "likelihood (1-5)", "impact (1-5)", "risk_score", "priority"],
+          "rows": [
+            ["Admin Login", "4", "5", "20", "High (Add MFA)"],
+            ["Public CSS", "1", "1", "1", "Low"]
+          ],
+          "output": "Admin Login: risk_score=20\nPublic CSS: risk_score=1"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Risk scoring across information assets and threats"
+      },
+      {
+        "title": "Understand confidentiality, integrity, and availability",
+        "duration": "20 min",
+        "summary": "Explore the CIA Triad—the three core pillars behind almost every security control, policy, and engineering decision.",
+        "keyPoints": [
+          "Confidentiality: only authorized people can read sensitive data (encryption, access control).",
+          "Integrity: data is accurate and cannot be silently altered (hashing, audit logs).",
+          "Availability: systems remain reachable when needed (backups, uptime monitoring)."
+        ],
+        "practice": "Match three controls—HTTPS encryption, checksum verification, and daily offline backups—to C, I, and A.",
+        "example": "import hashlib\n\ndata = b\"course_id=1&student=amina\"\nsha256 = hashlib.sha256(data).hexdigest()\nprint(\"Integrity hash:\", sha256[:16] + \"...\")",
+        "sampleData": {
+          "title": "CIA Triad Controls Mapping",
+          "headers": ["pillar", "control_example", "protects_against"],
+          "rows": [
+            ["Confidentiality", "HTTPS / TLS + Access Auth", "Eavesdropping & unauthorized reads"],
+            ["Integrity", "SHA-256 checksums", "Silent file tampering"],
+            ["Availability", "Daily tested backups", "Ransomware or disk failure"]
+          ],
+          "output": "Integrity hash: 9e4b7c2d8f01a3c5..."
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "CIA Triad pillars: Confidentiality, Integrity, and Availability"
+      },
+      {
+        "title": "Protect accounts with strong passwords and multi-factor authentication",
+        "duration": "20 min",
+        "summary": "Eliminate the #1 account takeover vector by using long unique passphrases, a password manager, and phishing-resistant Multi-Factor Authentication (MFA).",
+        "keyPoints": [
+          "Use long, unique passphrases (never reuse a password across two sites).",
+          "Store credentials in a reputable password manager.",
+          "Enable MFA (authenticator app or hardware passkey) on email, code hosts, and cloud accounts."
+        ],
+        "practice": "Audit your top 3 personal accounts (email, GitHub/Git, banking) to confirm each has a unique password and MFA enabled.",
+        "example": "def check_account_hygiene(account: dict) -> str:\n    if not account[\"unique_password\"]:\n        return \"At Risk: reused password\"\n    if not account[\"mfa_enabled\"]:\n        return \"Moderate Risk: enable MFA\"\n    return \"Strong: unique password + MFA\"",
+        "sampleData": {
+          "title": "Account Security Audit",
+          "headers": ["account", "unique_password", "mfa_enabled", "audit_status"],
+          "rows": [
+            ["Primary Email", "True", "True", "Strong: unique password + MFA"],
+            ["Git Hosting", "True", "False", "Moderate Risk: enable MFA"],
+            ["Forum Account", "False", "False", "At Risk: reused password"]
+          ],
+          "output": "2 accounts flagged for immediate unique password or MFA upgrade"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Account defense with unique passphrases and MFA"
+      },
+      {
+        "title": "Learn basic networking concepts and safer browsing habits",
+        "duration": "25 min",
+        "summary": "Understand IP addresses, DNS, ports, HTTP vs. HTTPS, and how to stay safe on untrusted Wi-Fi networks.",
+        "keyPoints": [
+          "Understand how DNS translates domain names to IP addresses.",
+          "Verify HTTPS padlock/domain spelling before entering credentials.",
+          "Avoid logging into sensitive accounts on unencrypted public networks without HTTPS/VPN."
+        ],
+        "practice": "Inspect a website certificate in your browser's address bar and verify the exact domain name it was issued for.",
+        "example": "from urllib.parse import urlparse\n\nfor url in [\"https://studycourse.example/login\", \"http://studycourse.example/login\"]:\n    parsed = urlparse(url)\n    safe = parsed.scheme == \"https\"\n    print(f\"{parsed.scheme.upper()} port={443 if safe else 80} encrypted={safe}\")",
+        "sampleData": {
+          "title": "Network Protocol Comparison",
+          "headers": ["protocol", "default_port", "encrypted", "safe_for_login"],
+          "rows": [
+            ["HTTP", "80", "No (plaintext)", "No"],
+            ["HTTPS", "443", "Yes (TLS)", "Yes"]
+          ],
+          "output": "HTTPS port=443 encrypted=True\nHTTP port=80 encrypted=False"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "HTTPS encrypted transport vs plaintext HTTP traffic"
+      },
+      {
+        "title": "Recognize phishing and other social engineering attempts",
+        "duration": "20 min",
+        "summary": "Spot psychological tricks—fake urgency, look-alike domains, unexpected attachments, and impersonation—used to bypass technical defenses.",
+        "keyPoints": [
+          "Check the actual sender domain and hover over links before clicking.",
+          "Treat urgent 'account suspended' or 'verify password now' messages with skepticism.",
+          "Verify sensitive requests through a second independent channel (official app or known phone)."
+        ],
+        "practice": "Review a sample suspicious email and list 3 red flags (sender domain mismatch, urgency, deceptive link).",
+        "example": "from urllib.parse import urlparse\n\ntrusted = {\"studycourse.org\"}\nlink = \"https://studycourse-verify.example/reset\"\nhost = urlparse(link).hostname\nprint(\"Trusted domain?\", host in trusted, \"| Host:\", host)",
+        "sampleData": {
+          "title": "Suspicious Email Inspection",
+          "headers": ["signal", "observed_value", "verdict"],
+          "rows": [
+            ["Sender domain", "support@paypa1-security.example", "Look-alike '1' instead of 'l'"],
+            ["Message tone", "\"Account closes in 2 hours!\"", "Artificial urgency"],
+            ["Link host", "studycourse-verify.example", "Not in trusted domains"]
+          ],
+          "output": "Trusted domain? False | Host: studycourse-verify.example"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Detecting look-alike domains and phishing red flags"
+      },
+      {
+        "title": "Apply updates, backups, and least-privilege access",
+        "duration": "25 min",
+        "summary": "Harden laptops and applications with three high-impact habits: timely patching, the 3-2-1 backup rule, and giving accounts only the minimum access they need.",
+        "keyPoints": [
+          "Apply OS, browser, and dependency security updates promptly.",
+          "Follow the 3-2-1 backup rule (3 copies, 2 media types, 1 offsite/offline).",
+          "Practice least privilege: separate daily user accounts from admin privileges and never commit API secrets."
+        ],
+        "practice": "Check your project folder for any hardcoded secrets or .env files and verify .env is listed in .gitignore.",
+        "example": "roles = {\n    \"student\": {\"read_courses\", \"register_self\"},\n    \"admin\": {\"read_courses\", \"manage_courses\", \"view_registrations\"},\n}\nprint(\"Student can delete course?\", \"manage_courses\" in roles[\"student\"])",
+        "sampleData": {
+          "title": "Least-Privilege Role Matrix",
+          "headers": ["role", "read_courses", "register_self", "manage_courses"],
+          "rows": [
+            ["student", "Allowed", "Allowed", "Denied"],
+            ["admin", "Allowed", "-", "Allowed"]
+          ],
+          "output": "Student can delete course? False"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Least privilege permissions, backups, and patching"
+      },
+      {
+        "title": "Understand how to report and respond to a security incident",
+        "duration": "20 min",
+        "summary": "Know the calm, ordered steps to take if an account is compromised, a secret is leaked, or malware is suspected.",
+        "keyPoints": [
+          "Contain first: revoke leaked tokens/sessions and change compromised passwords from a clean device.",
+          "Preserve evidence (timestamps, emails, logs) before wiping or guessing.",
+          "Report promptly to the platform owner, IT/security contact, or course administrator."
+        ],
+        "practice": "Write a 4-step response checklist for what to do if an API key is accidentally pushed to a public repository.",
+        "example": "incident_steps = [\n    \"1. Revoke/rotate the exposed key immediately\",\n    \"2. Inspect access logs for unauthorized requests\",\n    \"3. Move secrets to environment variables (.env)\",\n    \"4. Document timeline and lessons learned\",\n]\nprint(\"\\n\".join(incident_steps))",
+        "sampleData": {
+          "title": "Leaked API Key Incident Timeline",
+          "headers": ["minute", "action", "goal"],
+          "rows": [
+            ["T+1 min", "Revoke exposed API key", "Stop unauthorized access"],
+            ["T+5 min", "Review API logs", "Confirm whether key was used"],
+            ["T+15 min", "Move key to .env (gitignored)", "Prevent recurrence"]
+          ],
+          "output": "Key rotated and verified clean with zero unauthorized usage in logs"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Ordered incident response runbook from containment to review"
+      },
+      {
+        "title": "Complete a defensive security checklist for a sample project",
+        "duration": "30 min",
+        "summary": "Review a sample web project from a defender's perspective—checking authentication, input validation, secret handling, HTTPS, and backups.",
+        "keyPoints": [
+          "Verify sensitive routes require server-side authentication and authorization.",
+          "Confirm user inputs are validated and secrets live in environment variables.",
+          "Document recovery backups and update cadence."
+        ],
+        "practice": "Run through a 6-item defensive checklist on a sample web app and write one remediation note for any missing item.",
+        "example": "checks = {\n    \"secrets_in_env\": True,\n    \"admin_auth_middleware\": True,\n    \"parameterized_sql\": True,\n    \"tested_backups\": True,\n}\npassed = sum(1 for ok in checks.values() if ok)\nprint(f\"Security readiness: {passed}/{len(checks)} controls verified\")",
+        "sampleData": {
+          "title": "Sample Web App Security Checklist",
+          "headers": ["control", "verified", "evidence"],
+          "rows": [
+            ["secrets_in_env", "True", ".env ignored by git"],
+            ["admin_auth_middleware", "True", "RequireFirebaseAdmin on admin routes"],
+            ["parameterized_sql", "True", "Eloquent ORM / prepared bindings"],
+            ["tested_backups", "True", "Verified restore from snapshot"]
+          ],
+          "output": "Security readiness: 4/4 controls verified"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Final defensive security audit checklist for a web application"
+      }
+    ]
+  },
+  "mysql-database": {
+    "title": "MySQL Database Mastery",
+    "level": "Beginner to Advanced",
+    "overview": "Design relational schemas, query real business tables with JOINs, CTEs, and window functions, and optimize MySQL 8 databases from scratch.",
+    "lessons": [
+      {
+        "title": "Design tables, data types, and primary/foreign keys (DDL)",
+        "duration": "20 min",
+        "summary": "Create clean relational tables using MySQL 8 utf8mb4 encoding, accurate column types (INT, DECIMAL, VARCHAR, ENUM, TIMESTAMP), and integrity constraints.",
+        "keyPoints": [
+          "Choose exact DECIMAL types for currency instead of floating-point numbers.",
+          "Enforce PRIMARY KEY, NOT NULL, UNIQUE, and FOREIGN KEY relationships.",
+          "Support multilingual text (including Khmer & emoji) with utf8mb4."
+        ],
+        "practice": "Write a CREATE TABLE products statement with product_id, name, category, unit_price, and stock_qty (>= 0).",
+        "example": "CREATE TABLE products (\n  product_id INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(120) NOT NULL,\n  category ENUM('Beverage', 'Electronics', 'Books') NOT NULL,\n  unit_price DECIMAL(10, 2) NOT NULL CHECK (unit_price >= 0),\n  stock_qty INT NOT NULL DEFAULT 0\n) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;",
+        "sampleData": {
+          "title": "cambodia_shop.products Schema",
+          "headers": ["column", "type", "constraint"],
+          "rows": [
+            ["product_id", "INT", "PRIMARY KEY, AUTO_INCREMENT"],
+            ["name", "VARCHAR(120)", "NOT NULL"],
+            ["unit_price", "DECIMAL(10,2)", "CHECK (unit_price >= 0)"]
+          ],
+          "output": "Query OK, 0 rows affected — Table `products` created with utf8mb4"
+        },
+        "image": "/images/lessons/data-warehouse-model.svg",
+        "imageAlt": "Relational database schema showing primary and foreign key links"
+      },
+      {
+        "title": "Insert, read, update, and safely delete records (CRUD)",
+        "duration": "20 min",
+        "summary": "Populate and maintain database rows reliably using multi-row INSERT, ON DUPLICATE KEY UPDATE, and targeted UPDATE/DELETE statements.",
+        "keyPoints": [
+          "Insert multiple rows in a single atomic statement.",
+          "Always test your WHERE clause with SELECT before running UPDATE or DELETE.",
+          "Handle upserts cleanly with ON DUPLICATE KEY UPDATE."
+        ],
+        "practice": "Insert three sample products into the products table, then update the stock_qty of one item by product_id.",
+        "example": "INSERT INTO products (name, category, unit_price, stock_qty)\nVALUES\n  ('Iced Latte', 'Beverage', 2.50, 40),\n  ('USB-C Hub', 'Electronics', 18.00, 15),\n  ('SQL Handbook', 'Books', 12.00, 25);\n\nUPDATE products SET stock_qty = stock_qty - 2 WHERE product_id = 1;",
+        "sampleData": {
+          "title": "Inserted Rows in products",
+          "headers": ["product_id", "name", "category", "unit_price", "stock_qty"],
+          "rows": [
+            ["1", "Iced Latte", "Beverage", "2.50", "38"],
+            ["2", "USB-C Hub", "Electronics", "18.00", "15"],
+            ["3", "SQL Handbook", "Books", "12.00", "25"]
+          ],
+          "output": "3 rows inserted; product_id 1 updated to stock_qty = 38"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "CRUD SQL queries reading and modifying structured table records"
+      },
+      {
+        "title": "Filter, search, and sort rows with WHERE, LIKE, and ORDER BY",
+        "duration": "20 min",
+        "summary": "Slice tables accurately using comparison operators, IN, BETWEEN, pattern matching with LIKE, NULL checks, and multi-column sorting.",
+        "keyPoints": [
+          "Check missing values with IS NULL / IS NOT NULL rather than = NULL.",
+          "Combine AND / OR conditions safely with explicit parentheses.",
+          "Paginate ordered results cleanly using ORDER BY ... LIMIT ... OFFSET."
+        ],
+        "practice": "Write a query that returns products priced between $2 and $15 ordered from highest price to lowest.",
+        "example": "SELECT product_id, name, unit_price, stock_qty\nFROM products\nWHERE unit_price BETWEEN 2.00 AND 15.00\n  AND stock_qty > 0\nORDER BY unit_price DESC, name ASC\nLIMIT 5;",
+        "sampleData": {
+          "title": "Filtered & Sorted Product Query",
+          "headers": ["product_id", "name", "unit_price", "stock_qty"],
+          "rows": [
+            ["3", "SQL Handbook", "12.00", "25"],
+            ["1", "Iced Latte", "2.50", "38"]
+          ],
+          "output": "2 matching in-stock products between $2.00 and $15.00"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "Filtering and ordering database rows with SQL predicates"
+      },
+      {
+        "title": "Summarize metrics with GROUP BY, HAVING, and aggregations",
+        "duration": "25 min",
+        "summary": "Turn raw transaction rows into business KPIs using COUNT, SUM, AVG, MIN, MAX, GROUP BY, and post-aggregation HAVING filters.",
+        "keyPoints": [
+          "Remember the golden rule: WHERE filters raw rows before grouping; HAVING filters grouped totals.",
+          "Calculate revenue, order counts, and average basket size per category.",
+          "Add grand totals quickly with GROUP BY ... WITH ROLLUP."
+        ],
+        "practice": "Group products by category and return only categories whose total inventory value (unit_price * stock_qty) exceeds $100.",
+        "example": "SELECT\n  category,\n  COUNT(*) AS item_count,\n  ROUND(SUM(unit_price * stock_qty), 2) AS inventory_value\nFROM products\nGROUP BY category\nHAVING inventory_value >= 100\nORDER BY inventory_value DESC;",
+        "sampleData": {
+          "title": "Inventory Value by Category",
+          "headers": ["category", "item_count", "inventory_value"],
+          "rows": [
+            ["Books", "1", "300.00"],
+            ["Electronics", "1", "270.00"]
+          ],
+          "output": "Beverage ($95.00) excluded by HAVING inventory_value >= 100"
+        },
+        "image": "/images/lessons/charts-dashboard.svg",
+        "imageAlt": "Aggregated category totals and KPI summary chart"
+      },
+      {
+        "title": "Combine related tables with INNER JOIN and LEFT JOIN",
+        "duration": "25 min",
+        "summary": "Connect customers, orders, and order_items seamlessly across foreign keys, and spot unmatched records using LEFT JOIN.",
+        "keyPoints": [
+          "Use INNER JOIN when a match is required in both tables.",
+          "Use LEFT JOIN + WHERE right_table.id IS NULL to find customers who have never ordered.",
+          "Qualify every column with readable table aliases (c, o, oi)."
+        ],
+        "practice": "Join customers and orders so every customer appears with their total order count (including 0 for customers with no orders).",
+        "example": "SELECT\n  c.customer_name,\n  COUNT(o.order_id) AS total_orders,\n  COALESCE(SUM(o.total_usd), 0.00) AS lifetime_spend\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.customer_name\nORDER BY lifetime_spend DESC;",
+        "sampleData": {
+          "title": "Customer Lifetime Spend Report",
+          "headers": ["customer_name", "total_orders", "lifetime_spend"],
+          "rows": [
+            ["Sophea Chan", "3", "64.50"],
+            ["Dara Sok", "1", "18.00"],
+            ["Lina Meas", "0", "0.00"]
+          ],
+          "output": "LEFT JOIN preserves Lina Meas with 0 orders and $0.00 spend"
+        },
+        "image": "/images/lessons/sql-query-joins.svg",
+        "imageAlt": "INNER JOIN and LEFT JOIN combining customer and order tables"
+      },
+      {
+        "title": "Write readable pipelines with CTEs, Window Functions, and Indexes",
+        "duration": "30 min",
+        "summary": "Structure multi-step analytics using WITH (Common Table Expressions), rank rows with ROW_NUMBER / RANK OVER(...), and speed up lookups with CREATE INDEX and EXPLAIN.",
+        "keyPoints": [
+          "Break complex nested subqueries into named WITH steps.",
+          "Compute top-N per category and running totals using OVER (PARTITION BY ... ORDER BY ...).",
+          "Inspect query execution plans with EXPLAIN and add composite indexes on hot filter/join columns."
+        ],
+        "practice": "Use a CTE and DENSE_RANK() OVER (PARTITION BY category ORDER BY unit_price DESC) to find the #1 highest-priced product in each category.",
+        "example": "WITH ranked_products AS (\n  SELECT\n    category,\n    name,\n    unit_price,\n    DENSE_RANK() OVER (PARTITION BY category ORDER BY unit_price DESC) AS price_rank\n  FROM products\n)\nSELECT category, name, unit_price\nFROM ranked_products\nWHERE price_rank = 1;",
+        "sampleData": {
+          "title": "Top Product per Category via Window Function",
+          "headers": ["category", "name", "unit_price", "price_rank"],
+          "rows": [
+            ["Beverage", "Iced Latte", "2.50", "1"],
+            ["Books", "SQL Handbook", "12.00", "1"],
+            ["Electronics", "USB-C Hub", "18.00", "1"]
+          ],
+          "output": "Top-ranked product returned per category in a single pass"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "CTE and window function pipeline producing ranked analytical output"
+      }
+    ]
+  }
+}

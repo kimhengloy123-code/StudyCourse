@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Data Engineering? — 9:16 Explainer Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6F2;
+      --grid: #E2E6DC;
+      --navy: #1B2A41;
+      --teal: #1A9BB0;
+      --teal-soft: #D6F0F4;
+      --white: #FFFFFF;
+      --sand: #F4E6CE;
+      --coral: #F2C1B6;
+      --mint: #CDECE0;
+      --slate: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #141B26;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--navy);
+      user-select: none;
+    }
+
+    /* Viewport wrapper that centers and scales the 1080x1920 stage */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 16px 76px 16px;
+    }
+
+    .viewport.clean-mode {
+      padding: 0;
+    }
+
+    .stage-shell {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: center center;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .viewport.clean-mode .stage-shell {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Full 1080x1920 canvas */
+    .stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background-color: var(--bg);
+      overflow: hidden;
+    }
+
+    /* Faint architectural grid SVG background */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* Top progress strip */
+    .top-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 12px;
+      background: #E2E6DC;
+      z-index: 20;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+    }
+
+    /* Top "ILLUSTRATIVE · SIMPLIFIED" label (shown on Scenes 2-4) */
+    .illustrative-badge {
+      position: absolute;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 3px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    .illustrative-badge.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Main Title */
+    .title-block {
+      position: absolute;
+      top: 118px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .title-block h1 {
+      font-size: 66px;
+      line-height: 1.12;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .title-block h1 .accent {
+      color: var(--teal);
+    }
+
+    /* Scene tag pill under title */
+    .scene-pill-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .scene-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 28px;
+      background: var(--teal-soft);
+      border: 4px solid var(--navy);
+      border-radius: 999px;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .scene-pill-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid var(--navy);
+    }
+
+    /* Middle illustration SVG layer */
+    .scene-svg {
+      position: absolute;
+      top: 320px;
+      left: 0;
+      width: 1080px;
+      height: 890px;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    /* Bottom Presenter + Caption Area */
+    .presenter-wrap {
+      position: absolute;
+      top: 1228px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 264px;
+      height: 264px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .presenter-circle {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 7px solid var(--navy);
+      box-shadow: 0 10px 0 var(--navy);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .presenter-circle.pop {
+      transform: scale(1.07);
+    }
+
+    /* Custom cut-out PNG image slot */
+    .presenter-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: none;
+    }
+
+    .presenter-img.active {
+      display: block;
+    }
+
+    .presenter-svg {
+      width: 234px;
+      height: 234px;
+      display: block;
+    }
+
+    .presenter-svg.hidden {
+      display: none;
+    }
+
+    .presenter-mood-tag {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: var(--white);
+      border: 4px solid var(--navy);
+      border-radius: 999px;
+      padding: 4px 20px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 14;
+    }
+
+    /* Caption Card */
+    .caption-bar {
+      position: absolute;
+      top: 1530px;
+      left: 64px;
+      right: 64px;
+      min-height: 236px;
+      background: var(--white);
+      border: 7px solid var(--navy);
+      border-radius: 36px;
+      box-shadow: 0 12px 0 var(--navy);
+      padding: 34px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 12;
+    }
+
+    .caption-text {
+      font-family: "Noto Sans Khmer", "Plus Jakarta Sans", sans-serif;
+      font-size: 42px;
+      line-height: 1.65;
+      font-weight: 700;
+      color: var(--navy);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .caption-text.switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .caption-text .kw {
+      color: var(--teal);
+      font-weight: 800;
+      border-bottom: 5px solid var(--teal);
+      padding-bottom: 2px;
+    }
+
+    /* Bottom scene dots inside 9:16 frame */
+    .scene-dots {
+      position: absolute;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .scene-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 4px solid var(--navy);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .scene-dot.active {
+      width: 56px;
+      background: var(--teal);
+    }
+
+    /* Floating player controls (outside the 1080x1920 stage) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(27, 42, 65, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: #F5F6F2;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      max-width: calc(100vw - 24px);
+    }
+
+    .controls.hidden {
+      display: none;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      color: #F5F6F2;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #158294;
+    }
+
+    .scrubber {
+      width: 180px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .time-readout {
+      min-width: 78px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: #CBD5E1;
+      font-size: 12px;
+    }
+
+    /* Optional Presenter PNG Swap Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg);
+      color: var(--navy);
+      border: 4px solid var(--navy);
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .upload-row input[type="file"] {
+      font-size: 12px;
+      max-width: 210px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .modal-btn.primary {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    @media (max-width: 640px) {
+      .scrubber { width: 96px; }
+      .scene-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage-shell" id="stageShell">
+      <div class="stage" id="stage">
+        <!-- Faint Grid Pattern Background -->
+        <svg class="grid-bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="bgGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E2E6DC" stroke-width="2" />
+            </pattern>
+          </defs>
+          <rect width="1080" height="1920" fill="#F5F6F2" />
+          <rect width="1080" height="1920" fill="url(#bgGrid)" />
+        </svg>
+
+        <!-- Top timeline bar -->
+        <div class="top-progress-track">
+          <div class="top-progress-fill" id="topProgress"></div>
+        </div>
+
+        <!-- Top Label on Later Scenes -->
+        <div class="illustrative-badge" id="illustrativeBadge">ILLUSTRATIVE · SIMPLIFIED</div>
+
+        <!-- Centered Title -->
+        <header class="title-block">
+          <h1>What is <span class="accent">Data Engineering</span>?</h1>
+          <div class="scene-pill-wrap">
+            <div class="scene-pill">
+              <span class="scene-pill-dot"></span>
+              <span id="sceneLabel">01 · The Problem</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Middle Scene Illustration Canvas (1080 x 890) -->
+        <svg class="scene-svg" id="sceneSvg" viewBox="0 0 1080 890" xmlns="http://www.w3.org/2000/svg">
+
+          <!-- =======================================================
+               SCENE 1 (0–4s): THE PROBLEM — Messy raw data pile
+               ======================================================= -->
+          <g id="scene1" opacity="1">
+            <!-- Ground/chaos platform shadow -->
+            <ellipse id="s1Shadow" cx="540" cy="690" rx="340" ry="38" fill="#E2E6DC" />
+
+            <!-- Chaotic dashed incoming paths -->
+            <g id="s1Trails" fill="none" stroke="#1A9BB0" stroke-width="4" stroke-dasharray="12 12" stroke-linecap="round" opacity="0.55">
+              <path d="M 110 120 Q 300 220 420 430" />
+              <path d="M 970 130 Q 790 250 660 440" />
+              <path d="M 90 520 Q 260 510 380 560" />
+              <path d="M 990 500 Q 820 500 700 560" />
+              <path d="M 540 60 L 540 370" />
+            </g>
+
+            <!-- Confusion marks (?, !) -->
+            <g id="s1Marks" opacity="0">
+              <g transform="translate(260, 250) rotate(-14)">
+                <circle cx="0" cy="0" r="34" fill="#F2C1B6" stroke="#1B2A41" stroke-width="6" />
+                <text x="0" y="14" text-anchor="middle" font-size="40" font-weight="800" fill="#1B2A41">?</text>
+              </g>
+              <g transform="translate(825, 240) rotate(12)">
+                <circle cx="0" cy="0" r="34" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" />
+                <text x="0" y="14" text-anchor="middle" font-size="40" font-weight="800" fill="#1B2A41">!</text>
+              </g>
+              <g transform="translate(545, 165) rotate(-5)">
+                <circle cx="0" cy="0" r="28" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                <text x="0" y="11" text-anchor="middle" font-size="32" font-weight="800" fill="#1B2A41">?</text>
+              </g>
+            </g>
+
+            <!-- Item 1: CSV File -->
+            <g id="s1-csv">
+              <rect x="-78" y="-92" width="156" height="184" rx="22" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+              <path d="M 24 -92 L 78 -38 L 24 -38 Z" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+              <rect x="-54" y="-66" width="62" height="30" rx="8" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+              <text x="-23" y="-44" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">CSV</text>
+              <!-- mini table rows -->
+              <rect x="-52" y="-16" width="104" height="80" rx="10" fill="#F5F6F2" stroke="#1B2A41" stroke-width="5" />
+              <line x1="-52" y1="10" x2="52" y2="10" stroke="#1B2A41" stroke-width="5" />
+              <line x1="-52" y1="36" x2="52" y2="36" stroke="#1B2A41" stroke-width="5" />
+              <line x1="-14" y1="-16" x2="-14" y2="64" stroke="#1B2A41" stroke-width="5" />
+              <line x1="20" y1="-16" x2="20" y2="64" stroke="#1B2A41" stroke-width="5" />
+            </g>
+
+            <!-- Item 2: Mobile App Icon -->
+            <g id="s1-app">
+              <rect x="-66" y="-96" width="132" height="192" rx="28" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-48" y="-66" width="96" height="122" rx="12" fill="#F4E6CE" stroke="#1B2A41" stroke-width="5" />
+              <circle cx="0" cy="76" r="10" fill="#1A9BB0" stroke="#1B2A41" stroke-width="4" />
+              <!-- app tiles -->
+              <rect x="-34" y="-50" width="28" height="28" rx="7" fill="#1A9BB0" stroke="#1B2A41" stroke-width="4" />
+              <rect x="6" y="-50" width="28" height="28" rx="7" fill="#FFFFFF" stroke="#1B2A41" stroke-width="4" />
+              <rect x="-34" y="-10" width="68" height="22" rx="7" fill="#FFFFFF" stroke="#1B2A41" stroke-width="4" />
+              <rect x="-34" y="22" width="44" height="18" rx="7" fill="#F2C1B6" stroke="#1B2A41" stroke-width="4" />
+            </g>
+
+            <!-- Item 3: IoT Sensor Icon -->
+            <g id="s1-sensor">
+              <rect x="-78" y="-78" width="156" height="156" rx="30" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" />
+              <!-- signal arcs -->
+              <path d="M -38 -18 A 48 48 0 0 1 38 -18" fill="none" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <path d="M -22 2 A 28 28 0 0 1 22 2" fill="none" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+              <circle cx="0" cy="24" r="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+              <line x1="0" y1="38" x2="0" y2="56" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <line x1="-22" y1="56" x2="22" y2="56" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+            </g>
+
+            <!-- Item 4: Database Cylinder -->
+            <g id="s1-db">
+              <path d="M -72 -46 L -72 54 A 72 26 0 0 0 72 54 L 72 -46 Z" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+              <path d="M -72 4 A 72 26 0 0 0 72 4" fill="none" stroke="#1B2A41" stroke-width="6" />
+              <ellipse cx="0" cy="-46" rx="72" ry="26" fill="#F4E6CE" stroke="#1B2A41" stroke-width="7" />
+              <circle cx="-42" cy="-16" r="6" fill="#1A9BB0" />
+              <circle cx="-42" cy="34" r="6" fill="#1A9BB0" />
+            </g>
+
+            <!-- Item 5: Web / JSON Logs -->
+            <g id="s1-json">
+              <rect x="-82" y="-66" width="164" height="132" rx="22" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-82" y="-66" width="164" height="36" rx="18" fill="#F2C1B6" stroke="#1B2A41" stroke-width="7" />
+              <circle cx="-54" cy="-48" r="6" fill="#1B2A41" />
+              <circle cx="-34" cy="-48" r="6" fill="#1B2A41" />
+              <text x="0" y="24" text-anchor="middle" font-size="34" font-weight="800" fill="#1B2A41">{ log }</text>
+            </g>
+
+            <!-- Item 6: Broken / Messy Spreadsheet Card -->
+            <g id="s1-mess">
+              <rect x="-74" y="-58" width="148" height="116" rx="20" fill="#F4E6CE" stroke="#1B2A41" stroke-width="7" />
+              <line x1="-46" y1="-22" x2="46" y2="-22" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <line x1="-46" y1="4" x2="22" y2="4" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <line x1="-46" y1="30" x2="36" y2="30" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+            </g>
+
+            <!-- Label under pile -->
+            <g id="s1Tag" transform="translate(540, 770)" opacity="0">
+              <rect x="-215" y="-34" width="430" height="68" rx="20" fill="#FFFFFF" stroke="#1B2A41" stroke-width="6" />
+              <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="800" fill="#1B2A41">RAW · MESSY · UNORGANIZED</text>
+            </g>
+          </g>
+
+          <!-- =======================================================
+               SCENE 2 (4–9s): THE PIPELINE — Extract -> Transform -> Load
+               ======================================================= -->
+          <g id="scene2" opacity="0">
+            <!-- Outer Pipe Track (horizontal 3-station pipe) -->
+            <!-- Main pipe body -->
+            <rect x="74" y="348" width="932" height="144" rx="72" fill="#FFFFFF" stroke="#1B2A41" stroke-width="8" />
+            <!-- Inner pipe channel -->
+            <rect x="96" y="370" width="888" height="100" rx="50" fill="#F5F6F2" stroke="#1B2A41" stroke-width="4" />
+
+            <!-- Pipe flanges / connectors -->
+            <rect x="336" y="334" width="24" height="172" rx="10" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+            <rect x="720" y="334" width="24" height="172" rx="10" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+
+            <!-- Animated flow chevrons inside pipe -->
+            <g id="s2FlowArrows" fill="none" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+              <polyline points="265,402 285,420 265,438" />
+              <polyline points="300,402 320,420 300,438" />
+              <polyline points="650,402 670,420 650,438" />
+              <polyline points="685,402 705,420 685,438" />
+            </g>
+
+            <!-- Moving items inside the pipe (animated in JS) -->
+            <g id="s2Particles">
+              <!-- 4 pipeline items that morph from messy raw to clean teal blocks at x=540 -->
+              <g id="pItem0"></g>
+              <g id="pItem1"></g>
+              <g id="pItem2"></g>
+              <g id="pItem3"></g>
+            </g>
+
+            <!-- Station 1: EXTRACT (left) -->
+            <g id="stExtract" transform="translate(205, 420)">
+              <rect x="-102" y="-128" width="204" height="256" rx="34" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-102" y="-128" width="204" height="62" rx="28" fill="#F4E6CE" stroke="#1B2A41" stroke-width="7" />
+              <text x="0" y="-88" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41">1. EXTRACT</text>
+              <!-- Funnel icon -->
+              <path d="M -52 -32 L 52 -32 L 16 20 L 16 68 L -16 84 L -16 20 Z" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" stroke-linejoin="round" />
+              <text x="0" y="168" text-anchor="middle" font-size="24" font-weight="700" fill="#64748B">Collect raw data</text>
+            </g>
+
+            <!-- Station 2: TRANSFORM (center — highlighted in teal) -->
+            <g id="stTransform" transform="translate(540, 420)">
+              <rect id="stTransformBox" x="-112" y="-144" width="224" height="288" rx="36" fill="#FFFFFF" stroke="#1B2A41" stroke-width="8" />
+              <rect x="-112" y="-144" width="224" height="66" rx="30" fill="#1A9BB0" stroke="#1B2A41" stroke-width="8" />
+              <text x="0" y="-102" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">2. TRANSFORM</text>
+              <!-- Rotating Gear -->
+              <g id="s2Gear" transform="translate(0, 26)">
+                <circle cx="0" cy="0" r="46" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" />
+                <rect x="-11" y="-66" width="22" height="24" rx="6" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                <rect x="-11" y="42" width="22" height="24" rx="6" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                <rect x="-66" y="-11" width="24" height="22" rx="6" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                <rect x="42" y="-11" width="24" height="22" rx="6" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              </g>
+              <!-- Clean sparkle burst -->
+              <g id="s2Sparkles" fill="#1A9BB0" stroke="#1B2A41" stroke-width="4">
+                <polygon points="78,-42 84,-28 98,-22 84,-16 78,-2 72,-16 58,-22 72,-28" />
+                <polygon points="-78,56 -73,66 -63,71 -73,76 -78,86 -83,76 -93,71 -83,66" />
+              </g>
+              <text x="0" y="184" text-anchor="middle" font-size="24" font-weight="800" fill="#1A9BB0">Clean &amp; standardize</text>
+            </g>
+
+            <!-- Station 3: LOAD (right) -->
+            <g id="stLoad" transform="translate(875, 420)">
+              <rect x="-102" y="-128" width="204" height="256" rx="34" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-102" y="-128" width="204" height="62" rx="28" fill="#CDECE0" stroke="#1B2A41" stroke-width="7" />
+              <text x="0" y="-88" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41">3. LOAD</text>
+              <!-- Output tray + arrow -->
+              <path d="M 0 -32 L 0 42" stroke="#1B2A41" stroke-width="8" stroke-linecap="round" />
+              <polyline points="-26,18 0,46 26,18" fill="none" stroke="#1B2A41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M -46 44 L -46 76 L 46 76 L 46 44" fill="none" stroke="#1B2A41" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="0" y="168" text-anchor="middle" font-size="24" font-weight="700" fill="#64748B">Send clean blocks</text>
+            </g>
+
+            <!-- Top Before -> After legend -->
+            <g transform="translate(540, 148)">
+              <!-- Messy mini pill -->
+              <rect x="-390" y="-44" width="290" height="88" rx="24" fill="#FFFFFF" stroke="#1B2A41" stroke-width="6" />
+              <g transform="translate(-330, 0) rotate(-12)">
+                <rect x="-22" y="-22" width="44" height="44" rx="8" fill="#F2C1B6" stroke="#1B2A41" stroke-width="5" />
+              </g>
+              <g transform="translate(-292, 6) rotate(16)">
+                <circle cx="0" cy="0" r="18" fill="#F4E6CE" stroke="#1B2A41" stroke-width="5" />
+              </g>
+              <text x="-185" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41">Raw Input</text>
+
+              <!-- Arrow -->
+              <line x1="-70" y1="0" x2="62" y2="0" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <polyline points="42,-20 66,0 42,20" fill="none" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Clean mini pill -->
+              <rect x="100" y="-44" width="290" height="88" rx="24" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+              <rect x="132" y="-18" width="36" height="36" rx="8" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+              <rect x="176" y="-18" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#1B2A41" stroke-width="5" />
+              <text x="302" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41">Clean Data</text>
+            </g>
+
+            <!-- Bottom ETL Summary Bar -->
+            <g transform="translate(540, 760)">
+              <rect x="-350" y="-36" width="700" height="72" rx="22" fill="#FFFFFF" stroke="#1B2A41" stroke-width="6" />
+              <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="800" fill="#1B2A41">
+                EXTRACT  →  <tspan fill="#1A9BB0">TRANSFORM</tspan>  →  LOAD
+              </text>
+            </g>
+          </g>
+
+          <!-- =======================================================
+               SCENE 3 (9–14s): STORAGE — Clean blocks in Data Warehouse
+               ======================================================= -->
+          <g id="scene3" opacity="0">
+            <!-- Top delivery chute -->
+            <rect x="488" y="34" width="104" height="122" rx="14" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+            <rect x="468" y="138" width="144" height="28" rx="10" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+            <!-- Chute arrow -->
+            <path d="M 540 62 L 540 116" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+            <polyline points="522,98 540,118 558,98" fill="none" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Data Warehouse Building / Big Tidy Shelf -->
+            <g transform="translate(540, 500)">
+              <!-- Roof / Pediment -->
+              <polygon points="-350,-210 0,-308 350,-210" fill="#D6F0F4" stroke="#1B2A41" stroke-width="8" stroke-linejoin="round" />
+              <rect x="-158" y="-260" width="316" height="44" rx="12" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+              <text x="0" y="-229" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF" letter-spacing="2">DATA WAREHOUSE</text>
+
+              <!-- Main warehouse frame -->
+              <rect x="-332" y="-210" width="664" height="456" rx="24" fill="#FFFFFF" stroke="#1B2A41" stroke-width="8" />
+
+              <!-- 3 Tidy Shelves -->
+              <!-- Shelf 1 -->
+              <rect x="-296" y="-170" width="592" height="118" rx="18" fill="#F5F6F2" stroke="#1B2A41" stroke-width="5" />
+              <text x="-274" y="-102" font-size="22" font-weight="800" fill="#64748B">USERS</text>
+              <!-- Shelf 2 -->
+              <rect x="-296" y="-34" width="592" height="118" rx="18" fill="#F5F6F2" stroke="#1B2A41" stroke-width="5" />
+              <text x="-274" y="34" font-size="22" font-weight="800" fill="#64748B">ORDERS</text>
+              <!-- Shelf 3 -->
+              <rect x="-296" y="102" width="592" height="118" rx="18" fill="#F5F6F2" stroke="#1B2A41" stroke-width="5" />
+              <text x="-274" y="170" font-size="22" font-weight="800" fill="#64748B">EVENTS</text>
+
+              <!-- Clean blocks that drop into place (animated via JS) -->
+              <g id="s3Blocks">
+                <!-- Row 1 (USERS): 4 blocks -->
+                <g class="s3-block" data-row="0" data-col="0">
+                  <rect x="-152" y="-150" width="84" height="78" rx="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-132" y1="-120" x2="-88" y2="-120" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-132" y1="-100" x2="-102" y2="-100" stroke="#D6F0F4" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="0" data-col="1">
+                  <rect x="-50" y="-150" width="84" height="78" rx="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-30" y1="-120" x2="14" y2="-120" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-30" y1="-100" x2="0" y2="-100" stroke="#D6F0F4" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="0" data-col="2">
+                  <rect x="52" y="-150" width="84" height="78" rx="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="72" y1="-120" x2="116" y2="-120" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="72" y1="-100" x2="102" y2="-100" stroke="#D6F0F4" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="0" data-col="3">
+                  <rect x="154" y="-150" width="84" height="78" rx="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="174" y1="-120" x2="218" y2="-120" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="174" y1="-100" x2="204" y2="-100" stroke="#D6F0F4" stroke-width="6" stroke-linecap="round" />
+                </g>
+
+                <!-- Row 2 (ORDERS): 4 blocks -->
+                <g class="s3-block" data-row="1" data-col="0">
+                  <rect x="-152" y="-14" width="84" height="78" rx="14" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-132" y1="16" x2="-88" y2="16" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-132" y1="36" x2="-102" y2="36" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="1" data-col="1">
+                  <rect x="-50" y="-14" width="84" height="78" rx="14" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-30" y1="16" x2="14" y2="16" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-30" y1="36" x2="0" y2="36" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="1" data-col="2">
+                  <rect x="52" y="-14" width="84" height="78" rx="14" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="72" y1="16" x2="116" y2="16" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="72" y1="36" x2="102" y2="36" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="1" data-col="3">
+                  <rect x="154" y="-14" width="84" height="78" rx="14" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="174" y1="16" x2="218" y2="16" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="174" y1="36" x2="204" y2="36" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+
+                <!-- Row 3 (EVENTS): 4 blocks -->
+                <g class="s3-block" data-row="2" data-col="0">
+                  <rect x="-152" y="122" width="84" height="78" rx="14" fill="#CDECE0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-132" y1="152" x2="-88" y2="152" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-132" y1="172" x2="-102" y2="172" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="2" data-col="1">
+                  <rect x="-50" y="122" width="84" height="78" rx="14" fill="#CDECE0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="-30" y1="152" x2="14" y2="152" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="-30" y1="172" x2="0" y2="172" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="2" data-col="2">
+                  <rect x="52" y="122" width="84" height="78" rx="14" fill="#CDECE0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="72" y1="152" x2="116" y2="152" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="72" y1="172" x2="102" y2="172" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="s3-block" data-row="2" data-col="3">
+                  <rect x="154" y="122" width="84" height="78" rx="14" fill="#CDECE0" stroke="#1B2A41" stroke-width="6" />
+                  <line x1="174" y1="152" x2="218" y2="152" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                  <line x1="174" y1="172" x2="204" y2="172" stroke="#1A9BB0" stroke-width="6" stroke-linecap="round" />
+                </g>
+              </g>
+
+              <!-- Row checkmarks on right edge -->
+              <g id="s3Check0" transform="translate(268, -111)" opacity="0">
+                <circle cx="0" cy="0" r="22" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+                <polyline points="-9,1 -2,8 10,-7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g id="s3Check1" transform="translate(268, 25)" opacity="0">
+                <circle cx="0" cy="0" r="22" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+                <polyline points="-9,1 -2,8 10,-7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g id="s3Check2" transform="translate(268, 161)" opacity="0">
+                <circle cx="0" cy="0" r="22" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+                <polyline points="-9,1 -2,8 10,-7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Warehouse base -->
+              <rect x="-362" y="246" width="724" height="28" rx="12" fill="#1B2A41" />
+            </g>
+
+            <!-- Bottom Status Pill -->
+            <g id="s3Tag" transform="translate(540, 825)" opacity="0">
+              <rect x="-250" y="-32" width="500" height="64" rx="20" fill="#FFFFFF" stroke="#1B2A41" stroke-width="6" />
+              <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#1B2A41">CLEAN · SAFE · READY TO USE</text>
+            </g>
+          </g>
+
+          <!-- =======================================================
+               SCENE 4 (14–20s): INSIGHTS — Clean data powers decisions
+               ======================================================= -->
+          <g id="scene4" opacity="0">
+            <!-- Top compact Data Warehouse Hub -->
+            <g transform="translate(540, 140)">
+              <polygon points="-148,-42 0,-94 148,-42" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+              <rect x="-136" y="-42" width="272" height="106" rx="18" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-106" y="-18" width="56" height="56" rx="10" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+              <rect x="-28" y="-18" width="56" height="56" rx="10" fill="#D6F0F4" stroke="#1B2A41" stroke-width="5" />
+              <rect x="50" y="-18" width="56" height="56" rx="10" fill="#CDECE0" stroke="#1B2A41" stroke-width="5" />
+            </g>
+
+            <!-- Branching connector pipes to 3 outcome cards -->
+            <g fill="none" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 540 204 L 540 278" />
+              <path d="M 540 278 L 210 278 L 210 342" />
+              <path d="M 540 278 L 540 342" />
+              <path d="M 540 278 L 870 278 L 870 342" />
+            </g>
+
+            <!-- Animated teal data pulses along branches -->
+            <circle id="s4PulseL" cx="540" cy="204" r="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+            <circle id="s4PulseC" cx="540" cy="204" r="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+            <circle id="s4PulseR" cx="540" cy="204" r="14" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" />
+
+            <!-- Card 1: Dashboards (left) -->
+            <g id="s4Card0" transform="translate(210, 504)">
+              <rect x="-140" y="-154" width="280" height="308" rx="30" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-140" y="-154" width="280" height="62" rx="26" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" />
+              <text x="0" y="-114" text-anchor="middle" font-size="25" font-weight="800" fill="#1B2A41">DASHBOARD</text>
+              <!-- Rising Bar Chart -->
+              <line x1="-96" y1="88" x2="96" y2="88" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+              <rect id="s4Bar1" x="-78" y="34" width="38" height="54" rx="8" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" />
+              <rect id="s4Bar2" x="-19" y="-8" width="38" height="96" rx="8" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+              <rect id="s4Bar3" x="40" y="-54" width="38" height="142" rx="8" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+              <text x="0" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#64748B">Clear charts</text>
+            </g>
+
+            <!-- Card 2: Smart Decisions (center) -->
+            <g id="s4Card1" transform="translate(540, 504)">
+              <rect x="-140" y="-154" width="280" height="308" rx="30" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-140" y="-154" width="280" height="62" rx="26" fill="#1A9BB0" stroke="#1B2A41" stroke-width="7" />
+              <text x="0" y="-114" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">DECISIONS</text>
+              <!-- Lightbulb icon -->
+              <g id="s4Bulb" transform="translate(0, 12)">
+                <path d="M -46 -18 A 48 48 0 1 1 46 -18 C 40 4 24 14 24 34 L -24 34 C -24 14 -40 4 -46 -18 Z" fill="#F4E6CE" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+                <rect x="-22" y="34" width="44" height="18" rx="6" fill="#D6F0F4" stroke="#1B2A41" stroke-width="6" />
+                <line x1="-14" y1="64" x2="14" y2="64" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <!-- Light rays -->
+                <line x1="0" y1="-84" x2="0" y2="-68" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+                <line x1="-66" y1="-54" x2="-54" y2="-44" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+                <line x1="66" y1="-54" x2="54" y2="-44" stroke="#1A9BB0" stroke-width="7" stroke-linecap="round" />
+                <!-- Check inside bulb -->
+                <polyline points="-16,-16 -4,-4 20,-28" fill="none" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="0" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#64748B">Better answers</text>
+            </g>
+
+            <!-- Card 3: AI & Apps (right) -->
+            <g id="s4Card2" transform="translate(870, 504)">
+              <rect x="-140" y="-154" width="280" height="308" rx="30" fill="#FFFFFF" stroke="#1B2A41" stroke-width="7" />
+              <rect x="-140" y="-154" width="280" height="62" rx="26" fill="#CDECE0" stroke="#1B2A41" stroke-width="7" />
+              <text x="0" y="-114" text-anchor="middle" font-size="25" font-weight="800" fill="#1B2A41">AI &amp; APPS</text>
+              <!-- Chip + Sparkle icon -->
+              <g transform="translate(0, 12)">
+                <rect x="-48" y="-48" width="96" height="96" rx="20" fill="#D6F0F4" stroke="#1B2A41" stroke-width="7" />
+                <!-- chip pins -->
+                <line x1="-22" y1="-68" x2="-22" y2="-48" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="22" y1="-68" x2="22" y2="-48" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="-22" y1="48" x2="-22" y2="68" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="22" y1="48" x2="22" y2="68" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="-68" y1="-22" x2="-48" y2="-22" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="-68" y1="22" x2="-48" y2="22" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="48" y1="-22" x2="68" y2="-22" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <line x1="48" y1="22" x2="68" y2="22" stroke="#1B2A41" stroke-width="7" stroke-linecap="round" />
+                <!-- inner sparkle -->
+                <polygon points="0,-28 8,-8 28,0 8,8 0,28 -8,8 -28,0 -8,-8" fill="#1A9BB0" stroke="#1B2A41" stroke-width="5" stroke-linejoin="round" />
+              </g>
+              <text x="0" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#64748B">Smart products</text>
+            </g>
+
+            <!-- Bottom Summary Banner -->
+            <g id="s4Banner" transform="translate(540, 775)" opacity="0">
+              <rect x="-385" y="-42" width="770" height="84" rx="24" fill="#1B2A41" />
+              <text x="0" y="11" text-anchor="middle" font-size="29" font-weight="800" fill="#FFFFFF">
+                Raw Data  →  <tspan fill="#1A9BB0">Pipeline</tspan>  →  Warehouse  →  <tspan fill="#D6F0F4">Insights</tspan>
+              </text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Presenter Avatar Area (replace with your own cut-out PNG per expression) -->
+        <div class="presenter-wrap">
+          <div class="presenter-circle" id="presenterCircle">
+            <!-- Custom PNG slot (automatically shown when configured or uploaded) -->
+            <img id="presenterImg" class="presenter-img" alt="Presenter" />
+
+            <!-- Built-in Flat Vector Placeholder Avatar (one expression per scene) -->
+            <svg id="presenterSvg" class="presenter-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft backdrop -->
+              <circle cx="120" cy="120" r="118" fill="#D6F0F4" />
+
+              <!-- Shoulders / Shirt -->
+              <path d="M 38 242 C 42 184 74 166 120 166 C 166 166 198 184 202 242 Z" fill="#1A9BB0" stroke="#1B2A41" stroke-width="7" stroke-linejoin="round" />
+              <!-- Collar -->
+              <path d="M 96 168 L 120 192 L 144 168" fill="#FFFFFF" stroke="#1B2A41" stroke-width="6" stroke-linejoin="round" />
+
+              <!-- Neck -->
+              <rect x="104" y="144" width="32" height="28" rx="10" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" />
+
+              <!-- Head -->
+              <circle cx="120" cy="104" r="56" fill="#F4E6CE" stroke="#1B2A41" stroke-width="7" />
+
+              <!-- Hair -->
+              <path d="M 64 102 C 62 56 88 38 122 38 C 156 38 180 60 176 102 C 164 78 144 68 120 68 C 94 68 78 80 64 102 Z" fill="#1B2A41" stroke="#1B2A41" stroke-width="6" stroke-linejoin="round" />
+
+              <!-- Ears -->
+              <circle cx="64" cy="108" r="10" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" />
+              <circle cx="176" cy="108" r="10" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" />
+
+              <!-- Expression: THINKING (Scene 1) -->
+              <g id="expr-thinking">
+                <!-- Eyebrows (one raised) -->
+                <path d="M 88 86 Q 98 80 108 86" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <path d="M 132 82 Q 142 74 152 82" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <!-- Eyes looking slightly up -->
+                <circle cx="99" cy="101" r="6" fill="#1B2A41" />
+                <circle cx="141" cy="101" r="6" fill="#1B2A41" />
+                <!-- Flat thoughtful mouth -->
+                <path d="M 108 130 Q 120 126 132 132" fill="none" stroke="#1B2A41" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Hand on chin -->
+                <path d="M 134 158 C 142 138 158 134 166 146 C 172 156 162 174 146 178 Z" fill="#F4E6CE" stroke="#1B2A41" stroke-width="6" stroke-linejoin="round" />
+                <!-- Thought dots -->
+                <circle cx="192" cy="54" r="6" fill="#FFFFFF" stroke="#1B2A41" stroke-width="4" />
+                <circle cx="206" cy="36" r="10" fill="#FFFFFF" stroke="#1B2A41" stroke-width="4" />
+              </g>
+
+              <!-- Expression: SURPRISED (Scene 2) -->
+              <g id="expr-surprised" style="display:none;">
+                <!-- Raised brows -->
+                <path d="M 86 80 Q 98 70 110 80" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <path d="M 130 80 Q 142 70 154 80" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <!-- Wide eyes -->
+                <circle cx="99" cy="102" r="10" fill="#FFFFFF" stroke="#1B2A41" stroke-width="5" />
+                <circle cx="99" cy="102" r="4.5" fill="#1B2A41" />
+                <circle cx="141" cy="102" r="10" fill="#FFFFFF" stroke="#1B2A41" stroke-width="5" />
+                <circle cx="141" cy="102" r="4.5" fill="#1B2A41" />
+                <!-- "O" mouth -->
+                <ellipse cx="120" cy="132" rx="10" ry="12" fill="#1B2A41" />
+                <!-- Sparkle -->
+                <polygon points="196,46 200,56 210,60 200,64 196,74 192,64 182,60 192,56" fill="#1A9BB0" stroke="#1B2A41" stroke-width="3" />
+              </g>
+
+              <!-- Expression: HAPPY (Scene 3) -->
+              <g id="expr-happy" style="display:none;">
+                <!-- Happy arched eyes -->
+                <path d="M 88 104 Q 99 90 110 104" fill="none" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                <path d="M 130 104 Q 141 90 152 104" fill="none" stroke="#1B2A41" stroke-width="6" stroke-linecap="round" />
+                <!-- Rosy cheeks -->
+                <circle cx="84" cy="118" r="8" fill="#F2C1B6" />
+                <circle cx="156" cy="118" r="8" fill="#F2C1B6" />
+                <!-- Big warm smile -->
+                <path d="M 98 124 Q 120 146 142 124" fill="#FFFFFF" stroke="#1B2A41" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Expression: PROUD (Scene 4) -->
+              <g id="expr-proud" style="display:none;">
+                <!-- Confident eyes -->
+                <circle cx="99" cy="101" r="6.5" fill="#1B2A41" />
+                <circle cx="141" cy="101" r="6.5" fill="#1B2A41" />
+                <path d="M 87 86 Q 99 79 111 86" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <path d="M 129 86 Q 141 79 153 86" fill="none" stroke="#1B2A41" stroke-width="5" stroke-linecap="round" />
+                <circle cx="84" cy="118" r="8" fill="#F2C1B6" />
+                <circle cx="156" cy="118" r="8" fill="#F2C1B6" />
+                <!-- Big smile -->
+                <path d="M 96 122 Q 120 148 144 122 Z" fill="#FFFFFF" stroke="#1B2A41" stroke-width="5.5" stroke-linejoin="round" />
+                <!-- Celebration stars -->
+                <polygon points="44,48 48,58 58,62 48,66 44,76 40,66 30,62 40,58" fill="#1A9BB0" stroke="#1B2A41" stroke-width="3" />
+                <polygon points="196,44 200,54 210,58 200,62 196,72 192,62 182,58 192,54" fill="#F4E6CE" stroke="#1B2A41" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+          <div class="presenter-mood-tag" id="presenterMoodTag">thinking</div>
+        </div>
+
+        <!-- Khmer Caption Bar -->
+        <div class="caption-bar">
+          <div class="caption-text" id="captionText"></div>
+        </div>
+
+        <!-- 4 Scene Indicator Dots -->
+        <div class="scene-dots" id="sceneDots">
+          <div class="scene-dot active"></div>
+          <div class="scene-dot"></div>
+          <div class="scene-dot"></div>
+          <div class="scene-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Player Controls (press H to hide for clean screen recording) -->
+  <div class="controls" id="controls">
+    <button class="ctrl-btn primary" id="btnPlayPause" title="Space">Pause</button>
+    <button class="ctrl-btn" id="btnRestart" title="R">Restart</button>
+    <input class="scrubber" id="scrubber" type="range" min="0" max="20" step="0.05" value="0" aria-label="Timeline scrubber" />
+    <span class="time-readout" id="timeReadout">0.0s / 20s</span>
+    <button class="ctrl-btn scene-jump" data-seek="0">1</button>
+    <button class="ctrl-btn scene-jump" data-seek="4">2</button>
+    <button class="ctrl-btn scene-jump" data-seek="9">3</button>
+    <button class="ctrl-btn scene-jump" data-seek="14">4</button>
+    <button class="ctrl-btn" id="btnPresenter">Presenter PNGs</button>
+    <button class="ctrl-btn" id="btnHideUI" title="Press H to toggle">Hide UI (H)</button>
+  </div>
+
+  <!-- Presenter Cut-Out PNG Swap Modal -->
+  <div class="modal-backdrop" id="presenterModal">
+    <div class="modal">
+      <h2>Replace Presenter with Cut-Out PNGs</h2>
+      <p>
+        Upload one transparent PNG per expression to preview immediately, or set file paths permanently in <code>PRESENTER_IMAGES</code> at the top of the script.
+      </p>
+      <div class="upload-row">
+        <span>1. Thinking (0–4s)</span>
+        <input type="file" accept="image/*" data-expr="thinking" />
+      </div>
+      <div class="upload-row">
+        <span>2. Surprised (4–9s)</span>
+        <input type="file" accept="image/*" data-expr="surprised" />
+      </div>
+      <div class="upload-row">
+        <span>3. Happy (9–14s)</span>
+        <input type="file" accept="image/*" data-expr="happy" />
+      </div>
+      <div class="upload-row">
+        <span>4. Proud (14–20s)</span>
+        <input type="file" accept="image/*" data-expr="proud" />
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn" id="btnResetPresenter">Reset to Vector</button>
+        <button class="modal-btn primary" id="btnCloseModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EASY PRESENTER PNG CONFIGURATION
+       Replace "" with your own cut-out PNG path or URL for each expression,
+       e.g. "./presenter-thinking.png". Leave "" to use the built-in vector avatar.
+       ========================================================================= */
+    const PRESENTER_IMAGES = {
+      thinking: "",
+      surprised: "",
+      happy: "",
+      proud: ""
+    };
+
+    const DURATION = 20.0; // Total loop duration in seconds
+
+    const SCENES = [
+      {
+        id: 0,
+        start: 0,
+        end: 4,
+        label: "01 · The Problem",
+        expression: "thinking",
+        illustrative: false,
+        captionHtml: '<span class="kw">ទិន្នន័យ</span>មកពីច្រើនប្រភព ហើយមិនទាន់រៀបចំ។'
+      },
+      {
+        id: 1,
+        start: 4,
+        end: 9,
+        label: "02 · The Pipeline",
+        expression: "surprised",
+        illustrative: true,
+        captionHtml: 'Data Engineer សង់ <span class="kw">pipeline</span> ដើម្បីបញ្ជូន និងសម្អាតទិន្នន័យ។'
+      },
+      {
+        id: 2,
+        start: 9,
+        end: 14,
+        label: "03 · Storage",
+        expression: "happy",
+        illustrative: true,
+        captionHtml: 'ទិន្នន័យស្អាតត្រូវបានរក្សាទុកយ៉ាងមានរបៀបក្នុង <span class="kw">Data Warehouse</span>។'
+      },
+      {
+        id: 3,
+        start: 14,
+        end: 20,
+        label: "04 · Insights",
+        expression: "proud",
+        illustrative: true,
+        captionHtml: 'ចុងក្រោយ ក្រុមការងារអាចប្រើទិន្នន័យនេះដើម្បីធ្វើ<span class="kw">ការសម្រេចចិត្ត</span>បានល្អ។'
+      }
+    ];
+
+    // DOM elements
+    const viewport = document.getElementById("viewport");
+    const stageShell = document.getElementById("stageShell");
+    const topProgress = document.getElementById("topProgress");
+    const illustrativeBadge = document.getElementById("illustrativeBadge");
+    const sceneLabel = document.getElementById("sceneLabel");
+    const captionText = document.getElementById("captionText");
+    const sceneDots = Array.from(document.querySelectorAll(".scene-dot"));
+
+    const presenterCircle = document.getElementById("presenterCircle");
+    const presenterImg = document.getElementById("presenterImg");
+    const presenterSvg = document.getElementById("presenterSvg");
+    const presenterMoodTag = document.getElementById("presenterMoodTag");
+
+    const controls = document.getElementById("controls");
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const btnRestart = document.getElementById("btnRestart");
+    const scrubber = document.getElementById("scrubber");
+    const timeReadout = document.getElementById("timeReadout");
+    const btnPresenter = document.getElementById("btnPresenter");
+    const btnHideUI = document.getElementById("btnHideUI");
+    const presenterModal = document.getElementById("presenterModal");
+    const btnCloseModal = document.getElementById("btnCloseModal");
+    const btnResetPresenter = document.getElementById("btnResetPresenter");
+
+    // Scene SVG groups
+    const gScene1 = document.getElementById("scene1");
+    const gScene2 = document.getElementById("scene2");
+    const gScene3 = document.getElementById("scene3");
+    const gScene4 = document.getElementById("scene4");
+
+    // Scene 1 items: start positions (off/edges) -> chaotic pile target positions
+    const s1Items = [
+      { el: document.getElementById("s1-csv"),    sx: 120, sy: 90,  sr: -38, tx: 375, ty: 525, tr: -18, delay: 0.00 },
+      { el: document.getElementById("s1-app"),    sx: 960, sy: 100, sr:  34, tx: 700, ty: 530, tr:  17, delay: 0.14 },
+      { el: document.getElementById("s1-sensor"), sx: 90,  sy: 520, sr: -28, tx: 470, ty: 405, tr:  11, delay: 0.28 },
+      { el: document.getElementById("s1-db"),     sx: 990, sy: 490, sr:  30, tx: 615, ty: 418, tr: -12, delay: 0.42 },
+      { el: document.getElementById("s1-json"),   sx: 540, sy: 40,  sr:  22, tx: 535, ty: 565, tr:   7, delay: 0.56 },
+      { el: document.getElementById("s1-mess"),   sx: 540, sy: 760, sr: -25, tx: 540, ty: 318, tr: -10, delay: 0.68 }
+    ];
+    const s1Marks = document.getElementById("s1Marks");
+    const s1Tag = document.getElementById("s1Tag");
+    const s1Trails = document.getElementById("s1Trails");
+
+    // Scene 2 elements
+    const s2Gear = document.getElementById("s2Gear");
+    const s2Sparkles = document.getElementById("s2Sparkles");
+    const s2FlowArrows = document.getElementById("s2FlowArrows");
+    const s2Particles = [
+      document.getElementById("pItem0"),
+      document.getElementById("pItem1"),
+      document.getElementById("pItem2"),
+      document.getElementById("pItem3")
+    ];
+
+    // Scene 3 elements
+    const s3Blocks = Array.from(document.querySelectorAll(".s3-block"));
+    const s3Checks = [
+      document.getElementById("s3Check0"),
+      document.getElementById("s3Check1"),
+      document.getElementById("s3Check2")
+    ];
+    const s3Tag = document.getElementById("s3Tag");
+
+    // Scene 4 elements
+    const s4PulseL = document.getElementById("s4PulseL");
+    const s4PulseC = document.getElementById("s4PulseC");
+    const s4PulseR = document.getElementById("s4PulseR");
+    const s4Cards = [
+      document.getElementById("s4Card0"),
+      document.getElementById("s4Card1"),
+      document.getElementById("s4Card2")
+    ];
+    const s4Bar1 = document.getElementById("s4Bar1");
+    const s4Bar2 = document.getElementById("s4Bar2");
+    const s4Bar3 = document.getElementById("s4Bar3");
+    const s4Bulb = document.getElementById("s4Bulb");
+    const s4Banner = document.getElementById("s4Banner");
+
+    // Helper math functions
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+    function easeOutBack(t) {
+      const c1 = 1.70158, c3 = c1 + 1;
+      const x = clamp01(t);
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+
+    // Fit 1080x1920 stage smoothly to viewport
+    function fitStage() {
+      const clean = viewport.classList.contains("clean-mode");
+      const padX = clean ? 0 : 32;
+      const padY = clean ? 0 : 92;
+      const availW = Math.max(100, window.innerWidth - padX);
+      const availH = Math.max(100, window.innerHeight - padY);
+      const scale = Math.min(availW / 1080, availH / 1920);
+      stageShell.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitStage);
+    fitStage();
+
+    // Update presenter expression (supports both custom PNG and vector fallback)
+    let activeExpression = null;
+    function setPresenterExpression(expr, animatePop = true) {
+      const changed = expr !== activeExpression;
+      activeExpression = expr;
+
+      const customSrc = PRESENTER_IMAGES[expr] || (expr === "proud" ? PRESENTER_IMAGES.happy : "");
+      if (customSrc) {
+        presenterImg.src = customSrc;
+        presenterImg.classList.add("active");
+        presenterSvg.classList.add("hidden");
+        presenterMoodTag.style.display = "none";
+      } else {
+        presenterImg.classList.remove("active");
+        presenterSvg.classList.remove("hidden");
+        presenterMoodTag.style.display = "block";
+        presenterMoodTag.textContent = expr;
+
+        ["thinking", "surprised", "happy", "proud"].forEach((name) => {
+          const el = document.getElementById(`expr-${name}`);
+          if (el) el.style.display = name === expr ? "block" : "none";
+        });
+      }
+
+      if (changed && animatePop) {
+        presenterCircle.classList.add("pop");
+        setTimeout(() => presenterCircle.classList.remove("pop"), 240);
+      }
+    }
+
+    // Build SVG markup for a pipeline particle (raw messy before x=540, clean block after x=540)
+    function renderPipelineParticle(el, x, y, isClean, variant, wobbleDeg) {
+      if (isClean) {
+        el.innerHTML = `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <rect x="-28" y="-28" width="56" height="56" rx="12" fill="#1A9BB0" stroke="#1B2A41" stroke-width="6" />
+            <line x1="-14" y1="-8" x2="14" y2="-8" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <line x1="-14" y1="8" x2="6" y2="8" stroke="#D6F0F4" stroke-width="5" stroke-linecap="round" />
+          </g>
+        `;
+      } else {
+        const fills = ["#F2C1B6", "#F4E6CE", "#FFFFFF", "#D6F0F4"];
+        const shapes = [
+          `<rect x="-24" y="-26" width="48" height="52" rx="8" fill="${fills[0]}" stroke="#1B2A41" stroke-width="5.5" />
+           <line x1="-12" y1="-6" x2="12" y2="-6" stroke="#1B2A41" stroke-width="4.5" />
+           <line x1="-12" y1="8" x2="6" y2="8" stroke="#1B2A41" stroke-width="4.5" />`,
+          `<circle cx="0" cy="0" r="24" fill="${fills[1]}" stroke="#1B2A41" stroke-width="5.5" />
+           <circle cx="0" cy="0" r="8" fill="#1A9BB0" />`,
+          `<polygon points="0,-28 28,22 -28,22" fill="${fills[2]}" stroke="#1B2A41" stroke-width="5.5" stroke-linejoin="round" />`,
+          `<rect x="-26" y="-20" width="52" height="40" rx="10" fill="${fills[3]}" stroke="#1B2A41" stroke-width="5.5" />
+           <text x="0" y="7" text-anchor="middle" font-size="18" font-weight="800" fill="#1B2A41">{ }</text>`
+        ];
+        el.innerHTML = `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${wobbleDeg.toFixed(1)})">
+            ${shapes[variant % shapes.length]}
+          </g>
+        `;
+      }
+    }
+
+    // Render Scene 1 (0–4s)
+    function renderScene1(localT) {
+      // localT in [0, 4]
+      s1Items.forEach((item, idx) => {
+        const p = easeOutBack((localT - item.delay) / 1.15);
+        const x = lerp(item.sx, item.tx, p);
+        const y = lerp(item.sy, item.ty, p);
+        const wobble = localT > 1.4 ? Math.sin((localT * 5.2) + idx * 1.4) * 3.5 : 0;
+        const bobY = localT > 1.4 ? Math.cos((localT * 4.2) + idx * 1.1) * 4 : 0;
+        const rot = lerp(item.sr, item.tr, clamp01((localT - item.delay) / 1.1)) + wobble;
+        const sc = lerp(0.55, 1, easeOutCubic((localT - item.delay) / 0.8));
+        item.el.setAttribute("transform", `translate(${x.toFixed(1)}, ${(y + bobY).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+      });
+
+      s1Trails.setAttribute("opacity", (0.55 * (1 - clamp01((localT - 1.6) / 1.0))).toFixed(3));
+      const marksOpacity = easeOutCubic((localT - 1.35) / 0.5);
+      const marksBob = Math.sin(localT * 4.5) * 6;
+      s1Marks.setAttribute("opacity", marksOpacity.toFixed(3));
+      s1Marks.setAttribute("transform", `translate(0, ${marksBob.toFixed(1)})`);
+
+      s1Tag.setAttribute("opacity", easeOutCubic((localT - 1.75) / 0.5).toFixed(3));
+    }
+
+    // Render Scene 2 (4–9s)
+    function renderScene2(localT) {
+      // localT in [0, 5]
+      // Rotate transform gear smoothly
+      const angle = localT * 110;
+      s2Gear.setAttribute("transform", `translate(0, 26) rotate(${angle.toFixed(1)})`);
+
+      // Pulse sparkles
+      const spScale = 0.85 + 0.25 * Math.abs(Math.sin(localT * 5));
+      s2Sparkles.setAttribute("opacity", (0.5 + 0.5 * Math.abs(Math.sin(localT * 4.5))).toFixed(3));
+
+      // Subtle flow arrow pulse
+      s2FlowArrows.setAttribute("opacity", (0.35 + 0.5 * Math.abs(Math.sin(localT * 4))).toFixed(3));
+
+      // Move 4 particles continuously through pipe x = 110 -> 970
+      const speed = 0.34; // cycles per second
+      s2Particles.forEach((el, idx) => {
+        const phase = (localT * speed + idx * 0.25) % 1;
+        const x = lerp(108, 972, phase);
+        const isClean = x >= 540;
+        const wobble = isClean ? 0 : Math.sin(localT * 10 + idx * 2) * 18;
+        const y = 420 + (isClean ? 0 : Math.sin(localT * 8 + idx) * 9);
+        // Hide while directly behind station card centers so it looks like entering/exiting stations
+        const inExtract = Math.abs(x - 205) < 70;
+        const inTransform = Math.abs(x - 540) < 78;
+        const inLoad = Math.abs(x - 875) < 70;
+        if (inExtract || inTransform || inLoad) {
+          el.setAttribute("opacity", "0");
+        } else {
+          el.setAttribute("opacity", "1");
+          renderPipelineParticle(el, x, y, isClean, idx, wobble);
+        }
+      });
+    }
+
+    // Render Scene 3 (9–14s)
+    function renderScene3(localT) {
+      // localT in [0, 5]
+      // Drop 12 clean blocks sequentially (row by row, left to right)
+      s3Blocks.forEach((block, i) => {
+        const delay = i * 0.24;
+        const p = easeOutBack((localT - delay) / 0.55);
+        const op = clamp01((localT - delay) / 0.18);
+        const dropY = lerp(-120, 0, p);
+        block.setAttribute("opacity", op.toFixed(3));
+        block.setAttribute("transform", `translate(0, ${dropY.toFixed(1)})`);
+      });
+
+      // Row checkmarks pop in as each row finishes
+      const checkDelays = [1.25, 2.25, 3.25];
+      s3Checks.forEach((chk, idx) => {
+        const p = easeOutBack((localT - checkDelays[idx]) / 0.45);
+        const op = clamp01((localT - checkDelays[idx]) / 0.2);
+        const yPos = [-111, 25, 161][idx];
+        chk.setAttribute("opacity", op.toFixed(3));
+        chk.setAttribute("transform", `translate(268, ${yPos}) scale(${Math.max(0.01, p).toFixed(3)})`);
+      });
+
+      s3Tag.setAttribute("opacity", easeOutCubic((localT - 3.35) / 0.55).toFixed(3));
+    }
+
+    // Helper to position a pulse along a 3-segment L-path
+    function setBranchPulse(circle, t, targetX) {
+      const p = t % 1;
+      let x = 540, y = 204;
+      if (targetX === 540) {
+        x = 540;
+        y = lerp(204, 342, p);
+      } else if (p < 0.3) {
+        x = 540;
+        y = lerp(204, 278, p / 0.3);
+      } else if (p < 0.78) {
+        x = lerp(540, targetX, (p - 0.3) / 0.48);
+        y = 278;
+      } else {
+        x = targetX;
+        y = lerp(278, 342, (p - 0.78) / 0.22);
+      }
+      circle.setAttribute("cx", x.toFixed(1));
+      circle.setAttribute("cy", y.toFixed(1));
+    }
+
+    // Render Scene 4 (14–20s)
+    function renderScene4(localT) {
+      // localT in [0, 6]
+      // Animate teal data pulses down the 3 branches
+      setBranchPulse(s4PulseL, localT * 0.75, 210);
+      setBranchPulse(s4PulseC, localT * 0.75 + 0.33, 540);
+      setBranchPulse(s4PulseR, localT * 0.75 + 0.66, 870);
+
+      // Cards pop in gently
+      const cardX = [210, 540, 870];
+      s4Cards.forEach((card, idx) => {
+        const p = easeOutBack((localT - (0.2 + idx * 0.28)) / 0.65);
+        const op = clamp01((localT - (0.2 + idx * 0.28)) / 0.25);
+        const yOff = lerp(34, 0, p);
+        card.setAttribute("opacity", op.toFixed(3));
+        card.setAttribute("transform", `translate(${cardX[idx]}, ${(504 + yOff).toFixed(1)})`);
+      });
+
+      // Animate dashboard bars growing up
+      const barP = easeOutCubic((localT - 0.7) / 0.9);
+      const h1 = 54 * barP, h2 = 96 * barP, h3 = 142 * barP;
+      s4Bar1.setAttribute("y", (88 - h1).toFixed(1));
+      s4Bar1.setAttribute("height", Math.max(4, h1).toFixed(1));
+      s4Bar2.setAttribute("y", (88 - h2).toFixed(1));
+      s4Bar2.setAttribute("height", Math.max(4, h2).toFixed(1));
+      s4Bar3.setAttribute("y", (88 - h3).toFixed(1));
+      s4Bar3.setAttribute("height", Math.max(4, h3).toFixed(1));
+
+      // Lightbulb gentle pulse
+      const bulbScale = 1 + 0.05 * Math.sin(localT * 5);
+      s4Bulb.setAttribute("transform", `translate(0, 12) scale(${bulbScale.toFixed(3)})`);
+
+      // Bottom summary banner
+      s4Banner.setAttribute("opacity", easeOutCubic((localT - 1.6) / 0.6).toFixed(3));
+    }
+
+    // Master render for any time t in [0, DURATION)
+    let currentSceneIdx = -1;
+    function renderFrame(t) {
+      const wrappedT = ((t % DURATION) + DURATION) % DURATION;
+
+      // Update top progress bar & controls
+      topProgress.style.width = `${(wrappedT / DURATION) * 100}%`;
+      scrubber.value = wrappedT.toFixed(2);
+      timeReadout.textContent = `${wrappedT.toFixed(1)}s / ${DURATION.toFixed(0)}s`;
+
+      // Determine active scene
+      let scene = SCENES[0];
+      for (const s of SCENES) {
+        if (wrappedT >= s.start && wrappedT < s.end) {
+          scene = s;
+          break;
+        }
+      }
+
+      // Scene transition UI updates
+      if (scene.id !== currentSceneIdx) {
+        currentSceneIdx = scene.id;
+        sceneLabel.textContent = scene.label;
+        illustrativeBadge.classList.toggle("visible", scene.illustrative);
+        setPresenterExpression(scene.expression, true);
+
+        captionText.classList.add("switching");
+        setTimeout(() => {
+          captionText.innerHTML = scene.captionHtml;
+          captionText.classList.remove("switching");
+        }, 120);
+
+        sceneDots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === scene.id);
+        });
+      }
+
+      // Show only active scene with crisp crossfade at edges
+      const groups = [gScene1, gScene2, gScene3, gScene4];
+      SCENES.forEach((s, idx) => {
+        if (idx === scene.id) {
+          const local = wrappedT - s.start;
+          const dur = s.end - s.start;
+          const fadeIn = clamp01(local / 0.25);
+          const fadeOut = clamp01((dur - local) / 0.22);
+          groups[idx].setAttribute("opacity", Math.min(fadeIn, fadeOut).toFixed(3));
+          groups[idx].style.display = "block";
+        } else {
+          groups[idx].setAttribute("opacity", "0");
+          groups[idx].style.display = "none";
+        }
+      });
+
+      // Animate active scene internals
+      const localT = wrappedT - scene.start;
+      if (scene.id === 0) renderScene1(localT);
+      else if (scene.id === 1) renderScene2(localT);
+      else if (scene.id === 2) renderScene3(localT);
+      else if (scene.id === 3) renderScene4(localT);
+    }
+
+    // Playback loop
+    let isPlaying = true;
+    let currentTime = 0;
+    let lastTimestamp = null;
+
+    function tick(ts) {
+      if (lastTimestamp === null) lastTimestamp = ts;
+      const dt = (ts - lastTimestamp) / 1000;
+      lastTimestamp = ts;
+
+      if (isPlaying) {
+        currentTime = (currentTime + dt) % DURATION;
+        renderFrame(currentTime);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Initialize first caption immediately without fade delay
+    captionText.innerHTML = SCENES[0].captionHtml;
+    setPresenterExpression(SCENES[0].expression, false);
+    renderFrame(0);
+    requestAnimationFrame(tick);
+
+    // Controls
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      btnPlayPause.textContent = isPlaying ? "Pause" : "Play";
+      lastTimestamp = null;
+    }
+
+    btnPlayPause.addEventListener("click", togglePlay);
+
+    btnRestart.addEventListener("click", () => {
+      currentTime = 0;
+      currentSceneIdx = -1;
+      renderFrame(0);
+      if (!isPlaying) togglePlay();
+    });
+
+    scrubber.addEventListener("input", (e) => {
+      currentTime = parseFloat(e.target.value);
+      renderFrame(currentTime);
+    });
+
+    document.querySelectorAll(".scene-jump").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTime = parseFloat(btn.dataset.seek);
+        renderFrame(currentTime);
+      });
+    });
+
+    function toggleCleanUI() {
+      const hidden = controls.classList.toggle("hidden");
+      viewport.classList.toggle("clean-mode", hidden);
+      fitStage();
+    }
+
+    btnHideUI.addEventListener("click", toggleCleanUI);
+
+    window.addEventListener("keydown", (e) => {
+      if (presenterModal.classList.contains("open")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "r" || e.key === "R") {
+        currentTime = 0;
+        renderFrame(0);
+      } else if (e.key === "h" || e.key === "H") {
+        toggleCleanUI();
+      }
+    });
+
+    // Presenter PNG upload modal
+    btnPresenter.addEventListener("click", () => presenterModal.classList.add("open"));
+    btnCloseModal.addEventListener("click", () => presenterModal.classList.remove("open"));
+    presenterModal.addEventListener("click", (e) => {
+      if (e.target === presenterModal) presenterModal.classList.remove("open");
+    });
+
+    presenterModal.querySelectorAll('input[type="file"]').forEach((input) => {
+      input.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const expr = input.dataset.expr;
+        const url = URL.createObjectURL(file);
+        PRESENTER_IMAGES[expr] = url;
+        if (activeExpression === expr) {
+          setPresenterExpression(expr, true);
+        }
+      });
+    });
+
+    btnResetPresenter.addEventListener("click", () => {
+      Object.keys(PRESENTER_IMAGES).forEach((k) => (PRESENTER_IMAGES[k] = ""));
+      presenterModal.querySelectorAll('input[type="file"]').forEach((i) => (i.value = ""));
+      setPresenterExpression(activeExpression || "thinking", true);
+    });
+  </script>
+</body>
+</html>

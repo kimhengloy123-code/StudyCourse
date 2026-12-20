@@ -1,0 +1,466 @@
+delivery_id,order_time,delivered_time,district,cuisine,weather,traffic_level,order_amount_usd,delivery_fee_usd,rider_rating
+DEL-5000,2025-05-15 18:00,2025-05-15 18:20,Sen Sok,Fast Food,Cloudy,Low,$9.26,1.00,5.0
+DEL-5001,2025-05-04 13:47,2025-05-04 14:13,Toul Kork,Khmer,Clear,Medium,$34.96,1.00,4.3
+DEL-5002,2025-05-10 13:49,2025-05-10 14:29,Daun Penh,Japanese,Rainy,Medium,$18.37,1.50,4.0
+DEL-5003,2025-05-17 20:52,2025-05-17 21:25,Sen Sok,Japanese,Clear,High,$29.04,Free,4.0
+DEL-5004,2025-05-28 17:20,2025-05-28 17:20,Daun Penh,Beverages,Cloudy,High,$10.17,$2.00,3.8
+DEL-5005,2025-05-23 17:39,2025-05-23 18:16,Toul Kork,Beverages,rain,Medium,$34.07,1.00,3.9
+DEL-5006,2025-05-16 12:16,2025-05-16 13:01,Chamkarmon,Khmer,rain,Medium,$7.11,1.50,3.9
+DEL-5007,2025-05-29 18:09,2025-05-29 18:38,Toul Kork,Khmer,Cloudy,High,$26.78,1.50,4.9
+DEL-5008,2025-05-26 10:02,2025-05-26 10:33,Toul Kork,Chinese,Clear,High,$7.36,1.00,4.2
+DEL-5009,2025-05-03 13:46,2025-05-03 14:28,Daun Penh,Khmer,rain,Medium,$17.0,1.00,
+DEL-5010,2025-05-17 09:00,2025-05-17 09:24,Daun Penh,Japanese,Clear,Low,$19.27,1.50,4.8
+DEL-5011,2025-05-15 20:48,2025-05-15 21:00,Chamkarmon,Chinese,Clear,Low,$27.71,1.50,5.0
+DEL-5012,2025-05-25 11:22,2025-05-25 11:44,Chamkarmon,Khmer,Cloudy,Medium,$12.16,$2.00,5.0
+DEL-5013,2025-05-12 18:30,2025-05-12 19:09,Daun Penh,Fast Food,Clear,High,$21.57,1.50,4.2
+DEL-5014,2025-05-03 10:40,2025-05-03 10:55,Daun Penh,Khmer,Cloudy,Low,$7.03,1.00,5.0
+DEL-5015,2025-05-13 17:57,2025-05-13 18:32,chamkar mon,Khmer,Rainy,Medium,$30.4,1.00,4.6
+DEL-5016,2025-05-04 12:05,2025-05-04 12:37,Chamkarmon,Beverages,Clear,Medium,$18.85,1.50,4.7
+DEL-5017,2025-05-20 09:09,2025-05-20 09:45,Chamkarmon,Japanese,Clear,High,$6.59,1.00,4.2
+DEL-5018,2025-05-04 11:40,2025-04-01 10:00,Sen Sok,Khmer,Clear,Low,$22.85,$2.00,5.0
+DEL-5019,2025-05-29 11:53,2025-05-29 12:31,Daun Penh,Khmer,Rainy,Medium,$9.68,1.00,4.0
+DEL-5020,2025-05-07 18:32,2025-05-07 18:56,Chamkarmon,Chinese,Clear,Low,$21.56,1.50,4.5
+DEL-5021,2025-05-14 09:51,2025-05-14 10:12,Sen Sok,Khmer,Cloudy,Medium,$28.26,1.50,4.3
+DEL-5022,2025-05-02 11:16,2025-05-02 11:47,Chamkarmon,Fast Food,Clear,Low,$8.66,1.00,
+DEL-5023,2025-05-29 12:49,2025-05-29 13:21,Daun Penh,Khmer,Cloudy,Medium,$33.6,1.00,4.3
+DEL-5024,2025-05-01 14:32,2025-05-01 15:13,,Beverages,Rainy,Medium,$13.55,1.00,4.3
+DEL-5025,2025-05-02 11:07,2025-05-02 11:33,Chamkarmon,Fast Food,Cloudy,Low,$26.22,$2.00,4.3
+DEL-5026,2025-05-26 11:32,2025-05-26 12:02,Meanchey,Khmer,Clear,High,$29.03,nan,4.7
+DEL-5027,2025-05-21 10:43,2025-05-21 11:14,Chamkarmon,Beverages,Cloudy,Medium,$23.75,1.00,4.7
+DEL-5028,2025-05-17 11:10,2025-05-17 11:24,Toul Kork,Chinese,Clear,Low,$24.31,1.50,5.0
+DEL-5029,not_a_time,2025-05-13 12:54,TK,Beverages,Clear,Low,$8.04,Free,5.0
+DEL-5030,2025-05-29 17:48,2025-05-29 18:00,Toul Kork,Fast Food,Clear,Low,$6.39,1.50,5.0
+DEL-5031,2025-05-23 18:17,2025-05-23 18:46,Daun Penh,Fast Food,Clear,High,$20.5,1.50,4.4
+DEL-5032,2025-05-28 20:52,2025-05-28 21:39,TK,Khmer,Rainy,Medium,$23.16,$2.00,3.5
+DEL-5033,2025-05-11 18:32,2025-05-11 19:02,chamkar mon,Japanese,rain,Low,$26.45,nan,4.0
+DEL-5034,2025-05-22 13:42,2025-05-22 14:01,Chamkarmon,Beverages,Clear,Medium,$21.1,$2.00,5.0
+DEL-5035,2025-05-02 14:38,2025-05-02 15:11,Toul Kork,Fast Food,Clear,Medium,$12.43,1.00,4.1
+DEL-5036,2025-05-27 21:28,2025-05-27 22:06,Toul Kork,Chinese,Cloudy,High,$24.53,Free,4.6
+DEL-5037,2025-05-16 18:10,2025-05-16 18:41,chamkar mon,Fast Food,Cloudy,High,$25.44,1.50,4.3
+DEL-5038,2025-05-28 12:12,2025-05-28 12:34,Toul Kork,Khmer,Clear,Low,$12.62,1.00,4.8
+DEL-5039,2025-05-11 19:34,2025-05-11 20:14,Sen Sok,Japanese,Cloudy,High,$12.4,1.00,4.3
+DEL-5040,2025-05-11 13:24,2025-05-11 13:47,Meanchey,Beverages,Clear,Medium,$12.74,Free,4.5
+DEL-5041,2025-05-29 12:44,2025-05-29 13:23,Meanchey,Fast Food,Clear,High,$33.26,Free,4.0
+DEL-5042,2025-05-27 12:39,2025-05-27 13:29,,Khmer,Rainy,Medium,$5.58,$2.00,3.7
+DEL-5043,2025-05-19 19:15,2025-05-19 19:38,Sen Sok,Japanese,Cloudy,Low,$29.49,1.00,4.9
+DEL-5044,2025-05-16 13:09,2025-05-16 13:40,Daun Penh,Khmer,Rainy,Low,$17.48,$2.00,4.4
+DEL-5045,2025-05-13 17:23,2025-05-13 17:50,Sen Sok,Chinese,Cloudy,Medium,$25.89,$2.00,
+DEL-5046,2025-05-30 13:00,2025-05-30 13:24,Meanchey,Khmer,Cloudy,Low,$17.36,$2.00,4.5
+DEL-5047,2025-05-25 17:50,2025-05-25 18:18,Sen Sok,Fast Food,Clear,Medium,$29.68,1.50,4.3
+DEL-5048,2025-05-09 14:49,2025-05-09 15:23,chamkar mon,Japanese,Clear,Medium,$9.95,$2.00,4.4
+DEL-5049,2025-05-11 12:35,2025-05-11 13:16,Sen Sok,Beverages,Clear,High,$4.56,1.00,4.5
+DEL-5050,2025-05-08 21:39,2025-05-08 22:15,Meanchey,Fast Food,Clear,Medium,$18.08,nan,4.3
+DEL-5051,2025-05-09 17:42,2025-05-09 18:11,Chamkarmon,Fast Food,Cloudy,Medium,$20.92,1.00,4.0
+DEL-5052,2025-05-25 21:37,2025-05-25 22:21,Meanchey,Khmer,rain,Low,$32.4,1.00,3.5
+DEL-5053,2025-05-20 20:33,2025-05-20 20:59,Chamkarmon,Fast Food,Clear,Low,$30.31,1.00,4.6
+DEL-5054,2025-05-20 14:58,2025-05-20 15:16,Sen Sok,Khmer,Clear,Medium,$30.01,1.00,4.5
+DEL-5055,2025-05-28 20:10,2025-05-28 20:39,Chamkarmon,Khmer,rain,Low,$17.0,1.50,4.9
+DEL-5056,2025-05-09 19:47,2025-05-09 20:22,Sen Sok,Fast Food,Clear,Medium,$18.92,1.50,4.1
+DEL-5057,2025-05-17 13:43,2025-05-17 14:31,chamkar mon,Japanese,Clear,Low,$24.74,Free,3.8
+DEL-5058,2025-05-28 19:12,2025-05-28 19:53,Sen Sok,Fast Food,rain,Medium,$31.13,1.00,4.0
+DEL-5059,2025-05-09 18:16,2025-05-09 18:55,chamkar mon,Japanese,Clear,Medium,$24.1,1.50,4.3
+DEL-5060,2025-05-27 12:49,2025-05-27 13:30,Daun Penh,Fast Food,Rainy,Low,$12.25,1.50,9.5
+DEL-5061,2025-05-09 18:05,2025-05-09 18:47,Toul Kork,Fast Food,Rainy,Low,$17.69,1.00,4.5
+DEL-5062,2025-05-16 11:51,2025-05-16 12:21,Chamkarmon,Chinese,Cloudy,Medium,$14.52,$2.00,5.0
+DEL-5063,2025-05-18 13:35,2025-05-18 14:00,Sen Sok,Fast Food,Clear,Medium,$12.72,Free,5.0
+DEL-5064,2025-05-06 10:01,2025-05-06 10:47,Daun Penh,Fast Food,Clear,High,$8.19,1.50,3.1
+DEL-5065,2025-05-07 20:27,2025-05-07 21:07,Chamkarmon,Fast Food,Rainy,Low,$34.88,1.50,4.3
+DEL-5066,2025-05-26 12:32,2025-05-26 13:05,Meanchey,Beverages,Clear,High,$21.4,$2.00,4.2
+DEL-5067,2025-05-11 17:35,2025-05-11 18:26,Daun Penh,Beverages,Rainy,High,$12.28,1.00,2.8
+DEL-5068,2025-05-30 09:48,2025-05-30 10:17,Sen Sok,Japanese,Clear,High,$10.15,1.50,4.7
+DEL-5069,2025-05-12 21:19,2025-05-12 21:40,TK,Japanese,Clear,Medium,$32.46,1.50,4.6
+DEL-5070,2025-05-17 19:27,2025-05-17 20:17,Chamkarmon,Khmer,Rainy,High,$18.24,1.50,3.6
+DEL-5071,2025-05-15 13:51,2025-05-15 14:21,Chamkarmon,Beverages,Rainy,Low,$29.36,nan,4.6
+DEL-5072,2025-05-20 13:33,2025-05-20 14:14,Daun Penh,Khmer,Clear,High,$11.28,1.00,4.7
+DEL-5073,2025-05-19 11:07,2025-05-19 11:23,TK,Khmer,Cloudy,Low,$32.03,1.00,4.3
+DEL-5074,2025-05-17 13:00,2025-05-17 13:23,chamkar mon,Beverages,Cloudy,Low,$19.7,1.00,4.9
+DEL-5075,2025-05-17 19:54,2025-05-17 20:28,Toul Kork,Khmer,Clear,High,$29.19,1.00,4.5
+DEL-5076,2025-05-01 19:12,2025-05-01 19:33,Chamkarmon,Beverages,Cloudy,Low,$18.06,$2.00,4.6
+DEL-5077,2025-05-01 18:06,2025-05-01 18:31,Sen Sok,Khmer,Cloudy,Medium,$30.16,1.00,4.8
+DEL-5078,2025-05-28 18:44,2025-05-28 19:35,Sen Sok,Japanese,Rainy,Medium,$19.97,1.00,
+DEL-5079,2025-05-07 11:14,2025-05-07 11:31,Sen Sok,Chinese,Cloudy,Low,$31.74,1.00,5.0
+DEL-5080,2025-05-12 19:24,2025-05-12 19:57,Sen Sok,Fast Food,Rainy,Low,$15.01,nan,4.5
+DEL-5081,2025-05-11 17:01,2025-05-11 17:38,Daun Penh,Khmer,Clear,High,$29.78,1.00,3.8
+DEL-5082,2025-05-04 18:30,2025-05-04 19:00,Toul Kork,Beverages,Cloudy,Low,$14.67,1.00,3.8
+DEL-5083,2025-05-23 10:28,2025-05-23 11:18,Chamkarmon,Japanese,Rainy,High,$21.84,Free,3.1
+DEL-5084,2025-05-11 19:53,2025-05-11 20:38,Sen Sok,Khmer,Clear,High,$19.82,1.00,4.2
+DEL-5085,2025-05-28 11:53,2025-05-28 12:33,Meanchey,Fast Food,Clear,High,$21.86,$2.00,4.2
+DEL-5086,2025-05-14 11:14,2025-05-14 11:54,Meanchey,Fast Food,Cloudy,Medium,$17.3,1.00,3.7
+DEL-5087,2025-05-30 14:37,2025-05-30 15:20,TK,Khmer,Rainy,Medium,$4.78,1.00,3.8
+DEL-5088,2025-05-11 12:14,2025-05-11 12:44,Chamkarmon,Khmer,Rainy,Low,$26.7,1.00,4.4
+DEL-5089,2025-05-16 19:28,2025-05-16 20:00,TK,Khmer,Clear,High,$12.13,$2.00,3.5
+DEL-5090,2025-05-16 18:35,2025-05-16 19:13,,Khmer,rain,Low,$32.96,1.00,4.8
+DEL-5091,2025-05-06 17:24,2025-05-06 18:01,Meanchey,Fast Food,Cloudy,High,$16.74,1.50,3.9
+DEL-5092,2025-05-25 13:05,2025-05-25 13:31,Toul Kork,Khmer,Clear,Medium,$5.92,1.00,4.9
+DEL-5093,2025-05-16 10:11,2025-05-16 11:00,Chamkarmon,Khmer,rain,Medium,$27.4,1.50,3.6
+DEL-5094,2025-05-23 13:55,2025-05-23 14:14,Chamkarmon,Khmer,Cloudy,Medium,$29.86,1.50,5.0
+DEL-5095,2025-05-11 18:05,2025-05-11 18:33,Chamkarmon,Khmer,Cloudy,Medium,$33.96,$2.00,4.4
+DEL-5096,2025-05-24 10:50,2025-05-24 11:20,Toul Kork,Fast Food,Clear,Medium,$29.87,$2.00,3.8
+DEL-5097,2025-05-04 14:50,2025-05-04 15:25,Sen Sok,Japanese,Rainy,Medium,$5.63,1.50,4.2
+DEL-5098,2025-05-21 11:10,2025-05-21 11:59,Chamkarmon,Fast Food,rain,High,$24.64,1.50,3.4
+DEL-5099,2025-05-06 18:36,2025-05-06 19:03,Chamkarmon,Khmer,Cloudy,Medium,$21.68,1.50,4.9
+DEL-5100,2025-05-16 13:41,2025-05-16 14:19,TK,Fast Food,Rainy,Low,$24.91,1.50,3.8
+DEL-5101,2025-05-04 12:08,2025-05-04 12:26,Daun Penh,Khmer,Clear,Medium,$5.26,1.50,5.0
+DEL-5102,2025-05-27 18:06,2025-05-27 18:33,Daun Penh,Khmer,Cloudy,Low,$23.11,Free,4.6
+DEL-5103,2025-05-07 18:53,2025-05-07 19:13,TK,Khmer,Cloudy,Medium,$29.43,1.50,5.0
+DEL-5104,2025-05-22 18:10,2025-05-22 18:23,Toul Kork,Fast Food,Clear,Low,$9.88,1.50,5.0
+DEL-5105,2025-05-10 17:37,2025-05-10 18:05,Chamkarmon,Fast Food,Clear,High,$15.69,1.50,5.0
+DEL-5106,2025-05-12 10:17,2025-05-12 10:53,Sen Sok,Khmer,Cloudy,High,$9.97,1.00,4.4
+DEL-5107,2025-05-29 18:58,2025-05-29 19:54,Meanchey,Khmer,Rainy,High,$34.02,1.00,3.1
+DEL-5108,2025-05-26 11:47,2025-05-26 12:35,Daun Penh,Beverages,Rainy,Medium,$4.47,1.50,3.6
+DEL-5109,2025-05-06 13:17,2025-05-06 13:42,chamkar mon,Fast Food,Cloudy,Medium,$6.52,1.50,4.1
+DEL-5110,2025-05-05 10:08,2025-05-05 10:27,Toul Kork,Fast Food,Clear,Low,$28.41,1.00,4.8
+DEL-5111,2025-05-17 13:22,2025-05-17 13:56,Toul Kork,Khmer,Cloudy,Medium,$22.66,1.50,4.5
+DEL-5112,2025-05-02 14:24,2025-05-02 14:46,Daun Penh,Fast Food,Clear,Medium,$20.99,1.50,4.9
+DEL-5113,2025-05-08 18:58,2025-05-08 19:28,Toul Kork,Beverages,Clear,Medium,$15.73,1.00,4.6
+DEL-5114,2025-05-20 14:42,2025-05-20 15:13,TK,Fast Food,Clear,Medium,$30.96,1.50,4.3
+DEL-5115,2025-05-13 12:23,2025-05-13 12:46,,Beverages,Clear,Low,$25.88,Free,5.0
+DEL-5116,2025-05-28 19:10,2025-05-28 19:31,Meanchey,Fast Food,Rainy,Low,$29.01,Free,4.5
+DEL-5117,2025-05-08 12:19,2025-05-08 12:46,Sen Sok,Beverages,Clear,Low,$26.39,1.00,4.7
+DEL-5118,2025-05-23 13:57,2025-05-23 14:30,Chamkarmon,Khmer,Clear,Low,$24.84,Free,4.4
+DEL-5119,2025-05-17 12:55,2025-05-17 13:18,Sen Sok,Japanese,Clear,Low,$14.42,1.50,5.0
+DEL-5120,2025-05-16 18:13,2025-05-16 18:53,Meanchey,Khmer,Clear,High,$13.51,1.50,4.2
+DEL-5121,2025-05-15 18:12,2025-05-15 19:00,Daun Penh,Fast Food,Rainy,Medium,$6.03,1.00,3.9
+DEL-5122,2025-05-05 18:16,2025-05-05 18:51,Sen Sok,Fast Food,Clear,High,$13.12,1.50,4.2
+DEL-5123,2025-05-18 11:31,2025-05-18 12:08,Meanchey,Japanese,Clear,High,$11.64,Free,3.9
+DEL-5124,2025-05-18 14:24,2025-05-18 15:05,Sen Sok,Beverages,Clear,High,$34.92,1.50,4.2
+DEL-5125,2025-05-25 11:28,2025-05-25 12:06,Toul Kork,Fast Food,Cloudy,High,$31.85,1.50,4.5
+DEL-5126,2025-05-30 18:33,2025-05-30 19:09,Sen Sok,Fast Food,Rainy,Low,$7.26,1.00,4.6
+DEL-5127,2025-05-20 12:10,2025-05-20 12:43,Toul Kork,Fast Food,Clear,High,$11.56,1.50,4.1
+DEL-5128,2025-05-12 10:11,2025-05-12 10:43,Daun Penh,Beverages,Cloudy,High,$5.27,1.00,4.5
+DEL-5129,2025-05-14 17:33,2025-05-14 18:18,Sen Sok,Fast Food,Cloudy,High,$27.47,1.50,3.7
+DEL-5130,2025-05-07 18:31,2025-05-07 19:06,Chamkarmon,Khmer,Cloudy,Medium,$15.38,1.50,4.4
+DEL-5131,2025-05-07 18:42,2025-05-07 19:03,Chamkarmon,Khmer,Cloudy,Low,$32.07,$2.00,4.7
+DEL-5132,2025-05-16 14:18,2025-05-16 15:17,Daun Penh,Beverages,rain,High,$14.5,1.00,3.0
+DEL-5133,2025-05-01 19:40,2025-05-01 20:15,chamkar mon,Beverages,Rainy,Medium,$13.86,1.50,4.6
+DEL-5134,2025-05-24 14:15,2025-05-24 14:48,,Beverages,Clear,Medium,$12.24,1.00,4.5
+DEL-5135,2025-05-24 12:33,2025-05-24 13:06,Toul Kork,Khmer,Clear,Low,$6.26,Free,4.0
+DEL-5136,2025-05-05 19:47,2025-05-05 20:09,Toul Kork,Fast Food,Clear,Medium,$12.08,Free,4.2
+DEL-5137,2025-05-18 09:45,2025-05-18 10:14,Chamkarmon,Fast Food,Clear,Medium,$23.91,1.50,4.8
+DEL-5138,2025-05-05 12:44,2025-05-05 13:15,,Fast Food,Clear,Medium,$14.0,$2.00,4.5
+DEL-5139,2025-05-13 20:29,2025-05-13 21:19,Daun Penh,Khmer,Rainy,High,$11.24,1.50,4.2
+DEL-5140,2025-05-20 21:17,2025-05-20 21:52,Meanchey,Fast Food,Rainy,Low,$19.19,1.50,4.4
+DEL-5141,2025-05-26 21:01,2025-05-26 21:30,chamkar mon,Japanese,Cloudy,High,$12.56,1.50,4.3
+DEL-5142,2025-05-17 12:24,2025-05-17 12:53,Chamkarmon,Fast Food,Clear,Low,$26.15,1.50,4.5
+DEL-5143,2025-05-10 21:51,2025-05-10 22:12,Toul Kork,Khmer,Cloudy,Medium,$7.6,Free,4.0
+DEL-5144,2025-05-05 21:37,2025-05-05 21:53,Meanchey,Fast Food,Clear,Low,$31.04,$2.00,5.0
+DEL-5145,2025-05-02 12:23,2025-05-02 13:11,Daun Penh,Fast Food,rain,High,$4.42,1.00,3.3
+DEL-5146,2025-05-08 21:44,2025-05-08 22:22,chamkar mon,Beverages,Rainy,Low,$13.18,1.50,4.2
+DEL-5147,2025-05-21 13:12,2025-05-21 14:06,Toul Kork,Beverages,Rainy,Medium,$8.07,1.50,3.4
+DEL-5148,2025-05-28 17:55,2025-05-28 18:11,Sen Sok,Fast Food,Clear,Low,$8.18,1.00,5.0
+DEL-5149,2025-05-13 17:27,2025-05-13 17:45,Chamkarmon,Fast Food,Clear,Low,$22.68,1.50,5.0
+DEL-5150,2025-05-29 18:16,2025-05-29 18:55,Toul Kork,Chinese,Clear,High,$10.9,1.50,4.2
+DEL-5151,2025-05-17 18:07,2025-05-17 18:42,Daun Penh,Beverages,rain,Low,$25.37,1.50,4.5
+DEL-5152,2025-05-22 12:37,2025-05-22 13:07,Daun Penh,Beverages,Clear,Low,$26.59,1.00,3.8
+DEL-5153,2025-05-20 18:34,2025-05-20 19:12,Meanchey,Beverages,Rainy,Medium,$17.8,1.00,3.5
+DEL-5154,2025-05-20 17:06,2025-05-20 17:33,Chamkarmon,Fast Food,Cloudy,Medium,$21.73,Free,5.0
+DEL-5155,2025-05-28 12:11,2025-05-28 12:43,Toul Kork,Beverages,Clear,Medium,$18.81,1.50,4.6
+DEL-5156,2025-05-18 19:02,2025-05-18 19:29,Meanchey,Chinese,Clear,High,$29.32,$2.00,4.7
+DEL-5157,2025-05-13 17:44,2025-05-13 18:15,Chamkarmon,Khmer,Clear,High,$31.24,1.50,4.7
+DEL-5158,2025-05-23 09:04,2025-05-23 09:26,chamkar mon,Khmer,Clear,Medium,$30.56,1.00,4.5
+DEL-5159,2025-05-04 12:16,2025-05-04 13:01,Sen Sok,Khmer,Rainy,Medium,$29.44,1.50,4.1
+DEL-5160,2025-05-25 18:35,2025-05-25 19:18,Chamkarmon,Chinese,Rainy,Medium,$34.62,Free,4.1
+DEL-5161,2025-05-02 13:14,2025-05-02 13:43,Sen Sok,Japanese,Clear,Medium,$20.97,1.50,5.0
+DEL-5162,2025-05-23 21:26,2025-05-23 21:46,Toul Kork,Beverages,Cloudy,Low,$25.04,1.50,5.0
+DEL-5163,2025-05-25 20:28,2025-05-25 21:13,Meanchey,Fast Food,Cloudy,High,$23.89,nan,3.4
+DEL-5164,2025-05-15 11:10,2025-05-15 11:34,Sen Sok,Chinese,Clear,Medium,$11.97,1.50,4.1
+DEL-5165,2025-05-08 12:44,2025-05-08 13:27,chamkar mon,Fast Food,Rainy,Medium,$7.64,nan,3.2
+DEL-5166,2025-05-22 13:06,2025-05-22 13:51,TK,Fast Food,Clear,High,$20.06,1.00,3.8
+DEL-5167,2025-05-14 18:44,2025-05-14 19:15,Meanchey,Beverages,Cloudy,Medium,$18.62,1.00,4.2
+DEL-5168,2025-05-17 12:26,2025-05-17 12:50,Toul Kork,Chinese,Cloudy,Low,$30.33,1.00,5.0
+DEL-5169,2025-05-16 11:55,2025-05-16 12:21,Chamkarmon,Beverages,Cloudy,Medium,$25.64,1.00,5.0
+DEL-5170,2025-05-16 13:01,2025-05-16 13:33,Sen Sok,Khmer,Cloudy,Medium,$8.18,$2.00,4.8
+DEL-5171,2025-05-29 18:56,2025-05-29 19:27,Daun Penh,Fast Food,Rainy,Low,$24.05,1.00,4.3
+DEL-5172,2025-05-16 18:49,2025-05-16 19:19,Chamkarmon,Fast Food,Cloudy,Low,$19.37,1.50,3.8
+DEL-5173,2025-05-07 12:06,2025-05-07 12:36,chamkar mon,Khmer,Cloudy,Medium,$26.62,1.00,4.2
+DEL-5174,2025-05-07 17:20,2025-05-07 17:58,Chamkarmon,Beverages,Rainy,Medium,$14.94,1.00,3.5
+DEL-5175,2025-05-12 10:55,2025-05-12 11:24,Toul Kork,Fast Food,Clear,Medium,$27.79,nan,4.0
+DEL-5176,2025-05-05 13:27,2025-05-05 13:42,TK,Khmer,Clear,Medium,$27.71,$2.00,5.0
+DEL-5177,2025-05-09 12:13,2025-05-09 12:32,Chamkarmon,Chinese,Clear,Medium,$14.26,Free,4.8
+DEL-5178,2025-05-29 10:46,2025-05-29 10:56,Daun Penh,Fast Food,Clear,Low,$32.91,1.50,5.0
+DEL-5179,2025-05-30 17:22,2025-05-30 18:09,Toul Kork,Fast Food,Rainy,Medium,$21.55,$2.00,3.8
+DEL-5180,2025-05-02 19:53,2025-05-02 20:23,Daun Penh,Fast Food,rain,Low,$22.89,1.50,4.3
+DEL-5181,2025-05-11 11:36,2025-05-11 12:08,Chamkarmon,Fast Food,Clear,High,$18.85,1.00,4.3
+DEL-5182,2025-05-03 20:02,2025-05-03 20:37,chamkar mon,Khmer,Cloudy,Low,$11.34,Free,4.9
+DEL-5183,2025-05-08 20:31,2025-05-08 20:57,Toul Kork,Japanese,Clear,Low,$6.22,1.50,4.5
+DEL-5184,2025-05-16 12:01,2025-05-16 12:35,Toul Kork,Khmer,Cloudy,Medium,$9.12,1.00,4.0
+DEL-5185,2025-05-28 18:26,2025-05-28 19:05,Daun Penh,Beverages,rain,Low,$31.02,1.50,4.0
+DEL-5186,2025-05-20 14:10,2025-05-20 14:44,Chamkarmon,Fast Food,Clear,Medium,$6.02,1.00,3.4
+DEL-5187,2025-05-18 17:57,2025-05-18 18:40,Daun Penh,Japanese,rain,Medium,$26.32,1.00,3.9
+DEL-5188,2025-05-07 21:57,2025-05-07 22:50,Toul Kork,Japanese,Rainy,High,$30.14,1.50,3.1
+DEL-5189,2025-05-24 13:11,2025-05-24 13:36,Toul Kork,Khmer,Cloudy,Medium,$8.22,1.50,4.5
+DEL-5190,2025-05-27 19:20,2025-05-27 20:02,Chamkarmon,Beverages,Rainy,Medium,$33.4,1.00,3.5
+DEL-5191,2025-05-07 13:29,2025-05-07 14:14,Meanchey,Japanese,Rainy,High,$33.77,1.50,3.9
+DEL-5192,2025-05-03 11:48,2025-05-03 12:19,Daun Penh,Chinese,Clear,Medium,$10.06,1.00,3.3
+DEL-5193,2025-05-21 13:27,2025-05-21 14:10,Meanchey,Japanese,Cloudy,Medium,$7.89,Free,3.1
+DEL-5194,2025-05-26 12:05,2025-05-26 12:47,Toul Kork,Chinese,Cloudy,High,$17.07,1.00,3.6
+DEL-5195,2025-05-04 11:35,2025-05-04 12:05,Daun Penh,Fast Food,Clear,Medium,$27.42,1.50,4.8
+DEL-5196,2025-05-09 19:49,2025-05-09 20:26,Chamkarmon,Beverages,Cloudy,High,$9.3,1.50,4.4
+DEL-5197,2025-05-26 11:30,2025-05-26 12:14,Chamkarmon,Chinese,Clear,High,$8.54,1.00,4.1
+DEL-5198,2025-05-11 12:02,2025-05-11 12:37,chamkar mon,Japanese,Rainy,Low,$27.85,$2.00,4.4
+DEL-5199,2025-05-21 18:30,2025-05-21 19:15,Toul Kork,Khmer,Rainy,Low,$29.49,1.00,3.5
+DEL-5200,2025-05-13 18:05,2025-05-13 18:25,chamkar mon,Khmer,Clear,Low,$34.84,1.00,4.3
+DEL-5201,2025-05-12 10:18,2025-05-12 10:47,Toul Kork,Khmer,Clear,High,$32.77,$2.00,4.8
+DEL-5202,2025-05-20 09:10,2025-05-20 09:50,Daun Penh,Chinese,rain,Low,$4.45,1.00,4.2
+DEL-5203,2025-05-02 12:30,2025-05-02 12:50,Sen Sok,Khmer,Clear,Medium,$16.56,Free,5.0
+DEL-5204,2025-05-20 18:11,2025-05-20 18:49,TK,Khmer,Clear,High,$27.34,$2.00,3.8
+DEL-5205,2025-05-06 13:34,2025-05-06 14:00,Meanchey,Beverages,Clear,Medium,$14.64,1.00,5.0
+DEL-5206,2025-05-18 14:41,2025-05-18 15:00,TK,Chinese,Clear,Medium,$8.99,1.50,4.5
+DEL-5207,2025-05-11 18:43,2025-05-11 19:09,Meanchey,Fast Food,Clear,Medium,$28.67,1.00,4.2
+DEL-5208,2025-05-07 12:01,2025-05-07 12:36,TK,Beverages,Clear,High,$20.37,1.50,4.5
+DEL-5209,2025-05-30 19:50,2025-05-30 20:01,Chamkarmon,Japanese,Clear,Low,$13.0,Free,5.0
+DEL-5210,2025-05-23 13:05,2025-05-23 13:41,Daun Penh,Japanese,Clear,Medium,$33.37,1.00,3.9
+DEL-5211,2025-05-02 21:46,2025-05-02 22:27,Daun Penh,Fast Food,Cloudy,Medium,$13.67,1.50,4.1
+DEL-5212,2025-05-03 19:50,2025-05-03 20:38,Daun Penh,Khmer,Rainy,High,$30.46,1.00,3.6
+DEL-5213,2025-05-18 12:58,2025-05-18 13:38,Toul Kork,Japanese,rain,Medium,$26.9,1.00,3.6
+DEL-5214,2025-05-04 19:04,2025-05-04 19:19,Toul Kork,Khmer,Clear,Low,$13.14,1.00,4.9
+DEL-5215,2025-05-02 17:09,2025-05-02 17:29,Sen Sok,Fast Food,Rainy,Low,$19.45,1.00,4.9
+DEL-5216,2025-05-11 14:10,2025-05-11 14:52,TK,Khmer,Rainy,Medium,$32.65,1.00,3.8
+DEL-5217,2025-05-30 11:45,2025-05-30 12:19,chamkar mon,Khmer,Clear,Medium,$29.1,1.50,4.2
+DEL-5218,2025-05-26 11:12,2025-05-26 11:49,chamkar mon,Khmer,Clear,High,$33.63,1.50,4.5
+DEL-5219,2025-05-09 11:29,2025-05-09 12:05,Daun Penh,Khmer,Rainy,Medium,$19.46,$2.00,4.1
+DEL-5220,2025-05-25 09:55,2025-05-25 10:49,,Japanese,Rainy,High,$13.86,1.00,3.6
+DEL-5221,2025-05-23 18:01,2025-05-23 18:23,Chamkarmon,Beverages,Clear,Low,$16.08,1.00,5.0
+DEL-5222,2025-05-06 19:23,2025-05-06 19:53,Chamkarmon,Khmer,Cloudy,Medium,$10.01,1.50,4.3
+DEL-5223,2025-05-03 17:55,2025-05-03 18:16,Meanchey,Khmer,Clear,Low,$7.57,$2.00,5.0
+DEL-5224,2025-05-02 19:55,2025-05-02 20:18,Toul Kork,Khmer,Clear,Medium,$29.56,1.50,4.5
+DEL-5225,2025-05-08 14:35,2025-05-08 15:24,Toul Kork,Japanese,Rainy,Medium,$7.28,$2.00,3.4
+DEL-5226,2025-05-08 21:51,2025-05-08 22:21,TK,Khmer,Cloudy,Low,$23.71,$2.00,4.5
+DEL-5227,2025-05-21 12:08,2025-05-21 12:42,Chamkarmon,Japanese,rain,Low,$18.5,1.00,4.2
+DEL-5228,2025-05-13 13:30,2025-05-13 14:02,Toul Kork,Japanese,Clear,Medium,$29.31,$2.00,4.3
+DEL-5229,2025-05-11 19:55,2025-05-11 20:14,Sen Sok,Khmer,Clear,Medium,$34.64,$2.00,4.7
+DEL-5230,2025-05-09 12:36,2025-05-09 13:02,Sen Sok,Fast Food,Rainy,Medium,$16.32,1.00,4.4
+DEL-5231,2025-05-18 11:30,2025-05-18 11:52,TK,Beverages,Cloudy,Low,$31.17,1.50,5.0
+DEL-5232,2025-05-30 19:53,2025-05-30 20:06,chamkar mon,Fast Food,Cloudy,Low,$27.03,1.50,5.0
+DEL-5233,2025-05-25 17:46,2025-05-25 18:22,TK,Khmer,Clear,High,$11.15,1.50,4.1
+DEL-5234,2025-05-14 19:05,2025-05-14 19:29,TK,Khmer,Cloudy,High,$23.19,1.50,4.9
+DEL-5235,2025-05-16 19:54,2025-05-16 20:31,Toul Kork,Beverages,Rainy,Low,$26.76,1.00,4.0
+DEL-5236,2025-05-28 19:20,2025-05-28 20:00,Chamkarmon,Beverages,Rainy,Low,$17.66,$2.00,3.8
+DEL-5237,2025-05-08 18:19,2025-05-08 18:59,chamkar mon,Khmer,Clear,High,$4.19,1.50,4.3
+DEL-5238,2025-05-21 20:07,2025-05-21 20:37,Toul Kork,Chinese,Clear,Medium,$10.48,$2.00,4.2
+DEL-5239,2025-05-08 18:56,2025-05-08 19:20,TK,Khmer,Cloudy,Medium,$33.74,$2.00,4.9
+DEL-5240,2025-05-26 19:19,2025-05-26 19:49,Daun Penh,Khmer,Clear,Medium,$6.1,$2.00,3.8
+DEL-5241,2025-05-08 13:55,2025-05-08 14:12,Chamkarmon,Khmer,Clear,Low,$19.54,Free,4.6
+DEL-5242,2025-05-26 17:12,2025-05-26 17:31,TK,Beverages,Clear,Low,$18.88,Free,5.0
+DEL-5243,2025-05-11 20:03,2025-05-11 20:21,Chamkarmon,Japanese,Cloudy,Medium,$32.21,1.50,4.6
+DEL-5244,2025-05-10 13:24,2025-05-10 14:06,chamkar mon,Fast Food,Rainy,Low,$25.56,1.50,4.3
+DEL-5245,2025-05-21 12:31,2025-05-21 13:08,Toul Kork,Khmer,Rainy,Medium,$4.42,1.00,4.4
+DEL-5246,2025-05-24 19:23,2025-05-24 19:50,Toul Kork,Beverages,Clear,Medium,$20.28,1.00,4.5
+DEL-5247,2025-05-29 11:20,2025-05-29 11:54,chamkar mon,Beverages,Rainy,Medium,$8.66,$2.00,4.7
+DEL-5248,2025-05-01 11:57,2025-05-01 12:33,Sen Sok,Beverages,Rainy,Medium,$20.86,1.00,4.3
+DEL-5249,2025-05-10 12:12,2025-05-10 12:45,chamkar mon,Khmer,Clear,Medium,$15.72,1.50,5.0
+DEL-5250,2025-05-06 19:18,2025-05-06 19:33,Chamkarmon,Khmer,Clear,Low,$28.46,1.50,5.0
+DEL-5251,2025-05-10 14:06,2025-05-10 14:58,Meanchey,Khmer,rain,Medium,$28.12,1.00,3.6
+DEL-5252,2025-05-13 10:00,2025-05-13 10:34,chamkar mon,Khmer,Rainy,Low,$27.36,1.50,4.2
+DEL-5253,2025-05-01 12:54,2025-05-01 13:36,Toul Kork,Khmer,Cloudy,High,$18.99,1.50,3.9
+DEL-5254,2025-05-21 13:50,2025-05-21 14:16,Chamkarmon,Fast Food,Cloudy,Medium,$15.85,1.50,4.2
+DEL-5255,2025-05-10 18:20,2025-05-10 18:56,Meanchey,Khmer,Clear,Medium,$15.62,$2.00,3.8
+DEL-5256,2025-05-20 12:33,2025-05-20 13:03,TK,Beverages,Rainy,Low,$30.75,1.50,4.7
+DEL-5257,2025-05-16 17:03,2025-05-16 17:59,Daun Penh,Fast Food,Rainy,High,$15.83,1.50,3.2
+DEL-5258,2025-05-01 09:19,2025-05-01 09:54,,Khmer,Clear,High,$31.87,1.50,4.3
+DEL-5259,2025-05-05 18:18,2025-05-05 18:42,chamkar mon,Beverages,Cloudy,Medium,$11.24,1.00,5.0
+DEL-5260,2025-05-04 18:13,2025-05-04 18:57,TK,Khmer,Rainy,Medium,$20.77,1.50,3.3
+DEL-5261,2025-05-15 12:04,2025-05-15 13:01,chamkar mon,Beverages,Rainy,High,$18.45,1.50,3.1
+DEL-5262,2025-05-25 19:18,2025-05-25 19:56,Sen Sok,Fast Food,rain,Medium,$34.58,1.50,4.4
+DEL-5263,2025-05-10 12:03,2025-05-10 12:44,chamkar mon,Khmer,Rainy,High,$9.32,1.00,3.7
+DEL-5264,2025-05-17 21:32,2025-05-17 22:27,Chamkarmon,Fast Food,Rainy,High,$9.73,1.00,3.0
+DEL-5265,2025-05-29 18:35,2025-05-29 19:24,Meanchey,Beverages,Rainy,High,$33.21,1.00,3.5
+DEL-5266,2025-05-29 13:57,2025-05-29 14:21,Chamkarmon,Fast Food,Clear,Medium,$22.72,$2.00,4.8
+DEL-5267,2025-05-09 18:40,2025-05-09 19:21,Daun Penh,Fast Food,Rainy,Low,$26.87,1.50,5.0
+DEL-5268,2025-05-14 13:45,2025-05-14 14:09,Toul Kork,Khmer,Clear,Medium,$23.81,Free,4.8
+DEL-5269,2025-05-13 13:18,2025-05-13 13:44,Chamkarmon,Fast Food,Clear,Medium,$28.4,1.50,4.7
+DEL-5270,2025-05-21 12:09,2025-05-21 12:32,Daun Penh,Japanese,Cloudy,Low,$30.1,$2.00,4.7
+DEL-5271,2025-05-27 11:58,2025-05-27 12:29,Chamkarmon,Fast Food,Clear,Medium,$5.96,1.50,4.3
+DEL-5272,2025-05-25 19:39,2025-05-25 20:21,Sen Sok,Beverages,Rainy,Medium,$23.57,1.50,3.5
+DEL-5273,2025-05-11 17:13,2025-05-11 17:57,TK,Beverages,Rainy,Medium,$28.63,$2.00,3.9
+DEL-5274,2025-05-09 12:13,2025-05-09 12:38,chamkar mon,Beverages,Clear,Low,$20.04,1.00,4.8
+DEL-5275,2025-05-04 19:10,2025-05-04 19:41,Toul Kork,Beverages,Cloudy,Medium,$23.25,$2.00,4.8
+DEL-5276,2025-05-11 13:58,2025-05-11 14:29,Toul Kork,Fast Food,Clear,Medium,$12.7,$2.00,3.9
+DEL-5277,2025-05-18 10:59,2025-05-18 11:46,TK,Khmer,Rainy,High,$34.49,Free,4.0
+DEL-5278,2025-05-17 09:49,2025-05-17 10:25,Toul Kork,Beverages,Clear,Medium,$9.5,Free,4.4
+DEL-5279,2025-05-17 12:07,2025-05-17 12:49,Meanchey,Khmer,Rainy,High,$8.49,1.50,4.2
+DEL-5280,2025-05-05 17:21,2025-05-05 18:00,Daun Penh,Japanese,Clear,High,$21.31,1.00,3.9
+DEL-5281,2025-05-26 12:20,2025-05-26 12:35,Sen Sok,Khmer,Clear,Medium,$10.08,$2.00,5.0
+DEL-5282,2025-05-08 12:27,2025-05-08 13:26,Toul Kork,Japanese,Rainy,High,$34.45,1.00,3.1
+DEL-5283,2025-05-12 10:28,2025-05-12 11:07,,Chinese,Cloudy,High,$26.24,1.50,4.4
+DEL-5284,2025-05-11 17:36,2025-05-11 18:09,Daun Penh,Beverages,Cloudy,Low,$25.72,1.50,4.2
+DEL-5285,2025-05-18 17:57,2025-05-18 18:58,Daun Penh,Khmer,Rainy,High,$5.83,$2.00,3.4
+DEL-5286,2025-05-25 14:00,2025-05-25 14:15,Sen Sok,Khmer,Cloudy,Medium,$32.53,1.50,5.0
+DEL-5287,2025-05-13 21:22,2025-05-13 22:03,Chamkarmon,Beverages,Clear,High,$7.52,1.50,3.7
+DEL-5288,2025-05-04 11:36,2025-05-04 12:02,Chamkarmon,Khmer,Cloudy,High,$26.5,$2.00,4.9
+DEL-5289,2025-05-22 18:34,2025-05-22 18:59,Sen Sok,Beverages,Cloudy,Medium,$34.25,$2.00,5.0
+DEL-5290,2025-05-16 13:28,2025-05-16 14:15,chamkar mon,Fast Food,rain,High,$16.61,$2.00,3.9
+DEL-5291,2025-05-17 20:15,2025-05-17 20:37,Sen Sok,Beverages,Clear,Low,$20.33,1.00,4.9
+DEL-5292,2025-05-18 21:30,2025-05-18 22:27,Toul Kork,Fast Food,Rainy,High,$13.57,1.00,2.9
+DEL-5293,2025-05-26 20:11,2025-05-26 20:37,,Beverages,Clear,Medium,$11.25,$2.00,4.9
+DEL-5294,2025-05-26 19:38,2025-05-26 20:23,TK,Chinese,Rainy,High,$6.32,1.00,3.6
+DEL-5295,2025-05-10 11:08,2025-05-10 11:26,Meanchey,Khmer,Cloudy,Low,$10.44,1.50,5.0
+DEL-5296,2025-05-17 18:27,2025-05-17 18:51,Sen Sok,Fast Food,Clear,Medium,$28.16,Free,4.0
+DEL-5297,2025-05-27 12:04,2025-05-27 12:33,Chamkarmon,Khmer,Cloudy,Medium,$9.24,$2.00,4.6
+DEL-5298,2025-05-26 20:02,2025-05-26 20:26,Toul Kork,Khmer,Clear,Medium,$10.89,nan,4.8
+DEL-5299,2025-05-16 10:41,2025-05-16 11:23,chamkar mon,Chinese,Rainy,Medium,$28.6,1.00,4.0
+DEL-5300,2025-05-05 19:11,2025-05-05 19:49,Meanchey,Khmer,Clear,High,$13.66,1.50,3.7
+DEL-5301,2025-05-17 10:19,2025-05-17 11:00,Sen Sok,Beverages,Rainy,Low,$31.12,1.00,4.9
+DEL-5302,2025-05-17 11:56,2025-05-17 12:38,Daun Penh,Japanese,Clear,High,$24.25,1.00,4.1
+DEL-5303,2025-05-16 14:58,2025-05-16 15:19,Toul Kork,Khmer,Clear,Low,$18.63,nan,5.0
+DEL-5304,2025-05-02 18:27,2025-05-02 18:52,Sen Sok,Khmer,Clear,Medium,$25.57,1.50,4.5
+DEL-5305,2025-05-09 19:06,2025-05-09 19:51,Toul Kork,Khmer,Rainy,Medium,$14.89,1.00,3.3
+DEL-5306,2025-05-03 12:10,2025-05-03 12:32,Meanchey,Beverages,Clear,Medium,$28.8,1.50,4.7
+DEL-5307,2025-05-15 11:16,2025-05-15 11:32,Toul Kork,Fast Food,Cloudy,Low,$19.75,1.00,5.0
+DEL-5308,2025-05-26 12:36,2025-05-26 13:16,Sen Sok,Beverages,Clear,Medium,$20.37,1.50,3.9
+DEL-5309,2025-05-01 13:01,2025-05-01 13:16,Chamkarmon,Japanese,Cloudy,Medium,$22.15,Free,5.0
+DEL-5310,2025-05-14 13:18,2025-05-14 13:52,Sen Sok,Chinese,Clear,Medium,$13.38,1.00,4.2
+DEL-5311,2025-05-10 11:02,2025-05-10 11:32,Daun Penh,Khmer,Cloudy,Medium,$28.68,nan,4.6
+DEL-5312,2025-05-14 13:48,2025-05-14 14:18,Toul Kork,Khmer,Cloudy,Medium,$21.43,1.00,4.3
+DEL-5313,2025-05-30 13:48,2025-05-30 14:31,Toul Kork,Beverages,Rainy,High,$16.1,1.50,4.3
+DEL-5314,2025-05-01 18:13,2025-05-01 18:33,Toul Kork,Khmer,Clear,Low,$5.05,1.00,5.0
+DEL-5315,2025-05-14 10:20,2025-05-14 10:36,Meanchey,Chinese,Cloudy,Low,$24.9,1.00,5.0
+DEL-5316,2025-05-18 19:34,2025-05-18 20:02,Daun Penh,Beverages,Rainy,Medium,$15.6,1.00,4.6
+DEL-5317,2025-05-11 17:35,2025-05-11 18:05,Chamkarmon,Fast Food,Cloudy,High,$19.42,1.00,4.6
+DEL-5318,2025-05-30 19:54,2025-05-30 20:21,Toul Kork,Beverages,Clear,Low,$26.6,$2.00,4.6
+DEL-5319,2025-05-18 20:53,2025-05-18 21:14,Daun Penh,Khmer,Cloudy,Medium,$9.34,$2.00,5.0
+DEL-5320,2025-05-18 12:28,2025-05-18 12:53,Toul Kork,Fast Food,Clear,Low,$20.03,$2.00,4.5
+DEL-5321,2025-05-24 18:53,2025-05-24 19:36,Sen Sok,Japanese,Rainy,High,$34.19,1.00,4.0
+DEL-5322,2025-05-07 12:12,2025-05-07 12:36,Sen Sok,Fast Food,Clear,Medium,$13.23,$2.00,4.8
+DEL-5323,2025-05-18 20:39,2025-05-18 21:00,Sen Sok,Beverages,Clear,Medium,$31.31,1.50,4.8
+DEL-5324,2025-05-01 13:59,2025-05-01 14:39,TK,Japanese,Clear,High,$19.52,1.50,4.1
+DEL-5325,2025-05-28 13:08,2025-05-28 13:37,Sen Sok,Khmer,Clear,Medium,$4.85,$2.00,4.6
+DEL-5326,2025-05-21 20:53,2025-05-21 21:20,Daun Penh,Beverages,Cloudy,Medium,$11.32,$2.00,4.7
+DEL-5327,2025-05-18 13:39,2025-05-18 14:03,Meanchey,Khmer,Clear,High,$8.07,$2.00,4.7
+DEL-5328,2025-05-02 12:51,2025-05-02 13:17,Daun Penh,Khmer,Clear,Medium,$7.19,1.00,4.6
+DEL-5329,2025-05-01 21:52,2025-05-01 22:10,chamkar mon,Fast Food,Cloudy,Low,$21.55,Free,4.2
+DEL-5330,2025-05-18 18:04,2025-05-18 18:30,Chamkarmon,Khmer,Clear,Medium,$20.65,1.50,4.8
+DEL-5331,2025-05-20 18:31,2025-05-20 19:15,Toul Kork,Fast Food,Rainy,High,$4.52,1.50,3.7
+DEL-5332,2025-05-28 11:52,2025-05-28 12:49,Chamkarmon,Fast Food,Rainy,High,$24.7,1.50,3.6
+DEL-5333,2025-05-13 21:08,2025-05-13 21:39,Daun Penh,Fast Food,Clear,Medium,$32.54,1.50,4.0
+DEL-5334,2025-05-16 12:25,2025-05-16 12:45,Sen Sok,Fast Food,Clear,Low,$23.73,1.50,4.7
+DEL-5335,2025-05-04 10:51,2025-05-04 11:35,TK,Japanese,Rainy,High,$17.78,nan,3.3
+DEL-5336,2025-05-25 18:22,2025-05-25 18:53,,Chinese,Rainy,Low,$11.69,1.50,5.0
+DEL-5337,2025-05-03 10:59,2025-05-03 11:52,Chamkarmon,Khmer,rain,Low,$23.5,1.50,3.6
+DEL-5338,2025-05-24 11:04,2025-05-24 11:19,chamkar mon,Beverages,Clear,Medium,$8.79,1.00,5.0
+DEL-5339,2025-05-30 10:56,2025-05-30 11:40,,Khmer,Rainy,Medium,$27.86,nan,3.8
+DEL-5340,2025-05-29 19:31,2025-05-29 19:44,chamkar mon,Fast Food,Clear,Low,$25.58,$2.00,5.0
+DEL-5341,2025-05-16 18:12,2025-05-16 18:26,TK,Japanese,Clear,Low,$16.54,Free,5.0
+DEL-5342,2025-05-25 10:21,2025-05-25 10:55,chamkar mon,Beverages,Clear,Medium,$13.95,1.00,4.3
+DEL-5343,2025-05-12 17:05,2025-05-12 17:43,Sen Sok,Fast Food,Clear,High,$29.41,Free,3.9
+DEL-5344,2025-05-25 13:26,2025-05-25 13:45,Daun Penh,Beverages,Clear,Medium,$25.37,1.50,5.0
+DEL-5345,2025-05-22 12:36,2025-05-22 13:03,Toul Kork,Beverages,Clear,Low,$4.75,1.00,5.0
+DEL-5346,2025-05-01 11:48,2025-05-01 12:34,Toul Kork,Chinese,Rainy,Low,$27.94,Free,4.0
+DEL-5347,2025-05-01 19:48,2025-05-01 20:19,Meanchey,Khmer,Cloudy,Medium,$21.51,$2.00,4.8
+DEL-5348,2025-05-10 09:02,2025-05-10 09:32,TK,Khmer,Clear,High,$6.01,Free,4.7
+DEL-5349,2025-05-23 13:40,2025-05-23 14:03,TK,Beverages,Cloudy,Medium,$7.71,$2.00,5.0
+DEL-5350,2025-05-14 12:52,2025-05-14 13:43,Toul Kork,Beverages,Rainy,Medium,$29.02,Free,4.1
+DEL-5351,2025-05-09 19:39,2025-05-09 20:01,Daun Penh,Khmer,Clear,Low,$27.56,1.50,4.9
+DEL-5352,2025-05-11 12:49,2025-05-11 13:40,Chamkarmon,Japanese,Rainy,High,$31.0,1.50,3.3
+DEL-5353,2025-05-10 18:11,2025-05-10 18:33,Toul Kork,Fast Food,Clear,Medium,$28.54,1.50,5.0
+DEL-5354,2025-05-05 09:23,2025-05-05 09:57,Toul Kork,Fast Food,Clear,Medium,$30.44,Free,4.2
+DEL-5355,2025-05-20 18:31,2025-05-20 18:54,Daun Penh,Khmer,Clear,Low,$21.92,1.00,4.4
+DEL-5356,2025-05-21 12:47,2025-05-21 13:11,Daun Penh,Beverages,Clear,Low,$14.07,1.00,4.8
+DEL-5357,2025-05-23 18:01,2025-05-23 18:55,Sen Sok,Chinese,Rainy,High,$6.63,1.00,3.6
+DEL-5358,2025-05-13 18:34,2025-05-13 18:53,Chamkarmon,Khmer,Clear,Medium,$4.48,$2.00,4.5
+DEL-5359,2025-05-14 13:21,2025-05-14 13:55,Sen Sok,Japanese,Clear,Medium,$30.86,1.00,3.8
+DEL-5360,2025-05-10 14:09,2025-05-10 14:42,Sen Sok,Beverages,Clear,Medium,$4.32,1.00,3.7
+DEL-5361,2025-05-27 09:24,2025-05-27 09:55,TK,Fast Food,Clear,Medium,$11.81,1.50,4.3
+DEL-5362,2025-05-13 17:14,2025-05-13 17:47,Chamkarmon,Khmer,Cloudy,Medium,$18.78,Free,4.4
+DEL-5363,2025-05-15 13:00,2025-05-15 13:34,Daun Penh,Khmer,Rainy,Low,$16.75,1.00,4.2
+DEL-5364,2025-05-11 13:07,2025-05-11 13:18,Chamkarmon,Khmer,Clear,Low,$34.7,nan,5.0
+DEL-5365,2025-05-19 11:38,2025-05-19 12:25,Sen Sok,Beverages,Rainy,Medium,$13.2,1.00,3.8
+DEL-5366,2025-05-25 18:09,2025-05-25 18:43,Daun Penh,Beverages,Rainy,Low,$6.4,Free,4.1
+DEL-5367,2025-05-16 19:33,2025-05-16 20:09,Sen Sok,Chinese,Rainy,Low,$31.25,1.00,4.4
+DEL-5368,2025-05-13 11:39,2025-05-13 12:16,Chamkarmon,Beverages,Clear,High,$18.65,1.00,3.9
+DEL-5369,2025-05-07 14:25,2025-05-07 15:17,Sen Sok,Beverages,rain,High,$5.11,1.00,4.2
+DEL-5370,2025-05-10 11:51,2025-05-10 12:34,Meanchey,Khmer,Clear,High,$34.45,$2.00,3.3
+DEL-5371,2025-05-21 14:13,2025-05-21 14:45,Chamkarmon,Japanese,Clear,Low,$21.73,1.50,4.5
+DEL-5372,2025-05-22 21:57,2025-05-22 22:34,Chamkarmon,Fast Food,Clear,High,$28.82,Free,4.2
+DEL-5373,2025-05-07 11:52,2025-05-07 12:38,TK,Beverages,Rainy,Medium,$28.04,$2.00,3.5
+DEL-5374,2025-05-20 21:41,2025-05-20 22:21,Daun Penh,Japanese,Clear,High,$33.68,1.50,3.9
+DEL-5375,2025-05-13 13:42,2025-05-13 14:19,Daun Penh,Beverages,Clear,High,$13.85,1.50,4.1
+DEL-5376,2025-05-01 18:14,2025-05-01 18:42,Chamkarmon,Fast Food,Clear,Medium,$19.9,nan,4.9
+DEL-5377,2025-05-17 18:00,2025-05-17 18:43,Chamkarmon,Fast Food,Rainy,Medium,$22.31,1.50,4.1
+DEL-5378,2025-05-01 11:44,2025-05-01 12:26,Meanchey,Khmer,Rainy,High,$10.47,1.00,3.6
+DEL-5379,2025-05-10 11:01,2025-05-10 11:58,Chamkarmon,Khmer,Rainy,High,$26.97,$2.00,3.1
+DEL-5380,2025-05-07 17:34,2025-05-07 18:05,Meanchey,Khmer,Cloudy,Low,$17.77,nan,4.2
+DEL-5381,2025-05-25 12:01,2025-05-25 12:25,Chamkarmon,Beverages,Clear,Medium,$29.34,Free,4.7
+DEL-5382,2025-05-30 19:19,2025-05-30 20:14,Sen Sok,Japanese,Rainy,High,$13.63,1.50,3.0
+DEL-5383,2025-05-23 12:21,2025-05-23 12:57,Toul Kork,Khmer,Clear,Medium,$23.22,1.00,3.7
+DEL-5384,2025-05-07 12:31,2025-05-07 12:48,TK,Fast Food,Cloudy,Low,$31.41,Free,5.0
+DEL-5385,2025-05-09 14:42,2025-05-09 15:19,chamkar mon,Khmer,Rainy,Low,$25.2,1.50,4.8
+DEL-5386,2025-05-26 18:25,2025-05-26 18:50,Daun Penh,Khmer,Cloudy,Medium,$4.1,nan,4.9
+DEL-5387,2025-05-16 12:51,2025-05-16 13:21,Chamkarmon,Fast Food,Clear,Medium,$25.49,1.50,3.9
+DEL-5388,2025-05-28 18:35,2025-05-28 19:15,Meanchey,Japanese,Clear,Medium,$20.95,1.50,4.0
+DEL-5389,2025-05-14 13:26,2025-05-14 14:16,Daun Penh,Beverages,rain,Medium,$22.42,Free,3.5
+DEL-5390,2025-05-28 21:30,2025-05-28 21:58,Meanchey,Fast Food,Clear,High,$32.11,nan,4.5
+DEL-5391,2025-05-23 11:17,2025-05-23 11:42,Sen Sok,Khmer,Clear,Low,$32.5,1.00,4.8
+DEL-5392,2025-05-26 12:59,2025-05-26 13:22,Sen Sok,Beverages,Clear,High,$13.05,1.00,5.0
+DEL-5393,2025-05-21 12:46,2025-05-21 13:33,Daun Penh,Khmer,Rainy,Medium,$13.57,1.50,3.4
+DEL-5394,2025-05-03 20:29,2025-05-03 21:03,Daun Penh,Beverages,Rainy,Medium,$29.77,1.00,4.2
+DEL-5395,2025-05-18 19:16,2025-05-18 19:56,chamkar mon,Beverages,Cloudy,Low,$31.26,1.50,4.1
+DEL-5396,2025-05-01 13:40,2025-05-01 14:08,Daun Penh,Beverages,Clear,Medium,$26.63,1.00,4.0
+DEL-5397,2025-05-11 14:01,2025-05-11 14:31,Toul Kork,Japanese,Cloudy,Low,$28.13,1.50,3.9
+DEL-5398,2025-05-29 12:07,2025-05-29 12:35,Chamkarmon,Chinese,Cloudy,Low,$13.36,1.00,4.5
+DEL-5399,2025-05-25 18:46,2025-05-25 19:36,Chamkarmon,Fast Food,rain,Medium,$28.43,1.50,3.7
+DEL-5400,2025-05-02 12:33,2025-05-02 13:28,Chamkarmon,Khmer,Rainy,High,$17.17,Free,3.8
+DEL-5401,2025-05-11 17:01,2025-05-11 17:36,Meanchey,Khmer,Clear,Medium,$13.84,1.50,3.3
+DEL-5402,2025-05-17 19:35,2025-05-17 20:17,Meanchey,Japanese,rain,Low,$9.01,Free,4.0
+DEL-5403,2025-05-20 14:55,2025-05-20 15:17,Meanchey,Khmer,Clear,Medium,$15.19,Free,4.8
+DEL-5404,2025-05-15 17:10,2025-05-15 17:35,Toul Kork,Japanese,Cloudy,Medium,$31.26,1.50,4.6
+DEL-5405,2025-05-13 12:46,2025-05-13 13:08,Sen Sok,Beverages,Cloudy,Low,$30.24,1.50,4.7
+DEL-5406,2025-05-18 21:33,2025-05-18 22:24,Toul Kork,Beverages,Rainy,High,$33.91,1.00,3.8
+DEL-5407,2025-05-29 19:32,2025-05-29 20:14,Sen Sok,Japanese,Clear,High,$21.79,1.00,3.6
+DEL-5408,2025-05-16 18:19,2025-05-16 18:51,chamkar mon,Khmer,Cloudy,Medium,$5.38,1.50,4.3
+DEL-5409,2025-05-10 11:09,2025-05-10 11:53,Sen Sok,Beverages,Rainy,Low,$8.3,1.50,3.9
+DEL-5410,2025-05-23 12:54,2025-05-23 13:07,Meanchey,Khmer,Clear,Low,$9.72,1.50,5.0
+DEL-5411,2025-05-04 17:57,2025-05-04 18:39,chamkar mon,Khmer,Rainy,Medium,$31.22,1.00,3.8
+DEL-5412,2025-05-05 20:31,2025-05-05 21:06,Daun Penh,Chinese,Clear,Medium,$26.04,1.00,3.7
+DEL-5413,2025-05-20 11:56,2025-05-20 12:15,Toul Kork,Beverages,Clear,Medium,$22.52,1.00,4.7
+DEL-5414,2025-05-21 10:17,2025-05-21 10:58,Chamkarmon,Beverages,Clear,High,$4.49,Free,4.5
+DEL-5415,2025-05-17 11:54,2025-05-17 12:19,Toul Kork,Fast Food,Cloudy,Medium,$27.18,nan,4.9
+DEL-5416,2025-05-22 20:44,2025-05-22 21:16,Meanchey,Khmer,Clear,High,$29.75,1.00,4.1
+DEL-5417,2025-05-13 18:39,2025-05-13 19:03,Daun Penh,Fast Food,Clear,Low,$16.92,Free,4.2
+DEL-5418,2025-05-27 18:26,2025-05-27 18:48,Daun Penh,Chinese,Clear,Low,$7.86,1.50,4.7
+DEL-5419,2025-05-26 12:23,2025-05-26 12:54,Chamkarmon,Fast Food,Rainy,Medium,$28.0,1.00,4.3
+DEL-5420,2025-05-05 20:36,2025-05-05 21:05,Sen Sok,Khmer,Clear,High,$26.73,1.00,4.7
+DEL-5421,2025-05-04 12:42,2025-05-04 13:12,Meanchey,Beverages,Cloudy,Medium,$25.33,1.00,4.6
+DEL-5422,2025-05-09 13:42,2025-05-09 14:26,Meanchey,Khmer,rain,Medium,$19.21,1.00,3.9
+DEL-5423,2025-05-19 19:05,2025-05-19 19:29,Chamkarmon,Fast Food,Clear,Medium,$13.42,1.00,5.0
+DEL-5424,2025-05-12 17:58,2025-05-12 18:32,Daun Penh,Beverages,Rainy,Low,$10.45,1.50,4.7
+DEL-5425,2025-05-06 13:12,2025-05-06 13:41,Daun Penh,Fast Food,Clear,Medium,$33.71,1.50,4.0
+DEL-5426,2025-05-20 20:40,2025-05-20 21:05,Chamkarmon,Beverages,Clear,Low,$17.22,1.50,4.7
+DEL-5427,2025-05-18 11:10,2025-05-18 11:42,Sen Sok,Khmer,Clear,Low,$25.11,$2.00,4.5
+DEL-5428,2025-05-21 18:26,2025-05-21 18:53,Daun Penh,Japanese,Cloudy,Low,$16.48,1.00,4.2
+DEL-5429,2025-05-03 12:28,2025-05-03 12:57,Sen Sok,Fast Food,Cloudy,Medium,$6.87,1.50,4.5
+DEL-5430,2025-05-15 13:05,2025-05-15 13:39,Chamkarmon,Japanese,Rainy,Medium,$12.06,1.00,4.0
+DEL-5431,2025-05-19 17:42,2025-05-19 18:22,Chamkarmon,Fast Food,Rainy,Low,$20.06,1.00,4.0
+DEL-5432,2025-05-29 17:08,2025-05-29 17:47,Chamkarmon,Beverages,Rainy,Low,$9.75,$2.00,4.5
+DEL-5433,2025-05-25 19:04,2025-05-25 19:55,,Fast Food,rain,High,$12.19,Free,3.3
+DEL-5434,2025-05-09 20:59,2025-05-09 21:30,Chamkarmon,Japanese,Cloudy,High,$22.25,1.00,4.6
+DEL-5435,2025-05-17 13:09,2025-05-17 13:46,Toul Kork,Japanese,Clear,High,$17.98,1.00,4.2
+DEL-5436,2025-05-28 11:43,2025-05-28 12:10,TK,Fast Food,Cloudy,Medium,$29.56,Free,4.8
+DEL-5437,2025-05-30 13:17,2025-05-30 13:41,Meanchey,Khmer,Clear,Medium,$25.8,$2.00,4.8
+DEL-5438,2025-05-23 21:21,2025-05-23 21:49,Chamkarmon,Japanese,Clear,Medium,$19.09,1.00,4.6
+DEL-5439,2025-05-25 12:54,2025-05-25 13:11,Daun Penh,Khmer,Cloudy,Medium,$9.74,Free,5.0
+DEL-5440,2025-05-09 18:43,2025-05-09 19:31,Meanchey,Japanese,Rainy,Medium,$20.42,$2.00,2.8
+DEL-5441,2025-05-15 17:14,2025-05-15 18:09,Daun Penh,Khmer,Rainy,Medium,$28.49,1.50,2.6
+DEL-5442,2025-05-28 18:57,2025-05-28 19:27,Daun Penh,Beverages,Cloudy,Low,$17.54,1.00,4.5
+DEL-5443,2025-05-14 14:40,2025-05-14 15:00,Meanchey,Fast Food,Clear,Medium,$5.07,1.00,5.0
+DEL-5444,2025-05-15 21:34,2025-05-15 22:12,TK,Beverages,Clear,High,$24.24,1.50,4.0
+DEL-5445,2025-05-08 18:56,2025-05-08 19:18,chamkar mon,Khmer,Clear,Medium,$8.49,Free,5.0
+DEL-5446,2025-05-21 18:42,2025-05-21 19:10,Sen Sok,Khmer,Cloudy,High,$9.87,1.00,4.8
+DEL-5447,2025-05-13 10:46,2025-05-13 11:37,Toul Kork,Fast Food,Rainy,High,$4.75,nan,2.7
+DEL-5448,2025-05-25 11:40,2025-05-25 12:17,Sen Sok,Chinese,Cloudy,Medium,$22.03,$2.00,4.1
+DEL-5449,2025-05-23 13:47,2025-05-23 14:14,chamkar mon,Japanese,Clear,Low,$21.39,1.00,4.2
+DEL-5395,2025-05-18 19:16,2025-05-18 19:56,chamkar mon,Beverages,Cloudy,Low,$31.26,1.50,4.1
+DEL-5288,2025-05-04 11:36,2025-05-04 12:02,Chamkarmon,Khmer,Cloudy,High,$26.5,$2.00,4.9
+DEL-5289,2025-05-22 18:34,2025-05-22 18:59,Sen Sok,Beverages,Cloudy,Medium,$34.25,$2.00,5.0
+DEL-5239,2025-05-08 18:56,2025-05-08 19:20,TK,Khmer,Cloudy,Medium,$33.74,$2.00,4.9
+DEL-5220,2025-05-25 09:55,2025-05-25 10:49,,Japanese,Rainy,High,$13.86,1.00,3.6
+DEL-5408,2025-05-16 18:19,2025-05-16 18:51,chamkar mon,Khmer,Cloudy,Medium,$5.38,1.50,4.3
+DEL-5055,2025-05-28 20:10,2025-05-28 20:39,Chamkarmon,Khmer,rain,Low,$17.0,1.50,4.9
+DEL-5300,2025-05-05 19:11,2025-05-05 19:49,Meanchey,Khmer,Clear,High,$13.66,1.50,3.7
+DEL-5079,2025-05-07 11:14,2025-05-07 11:31,Sen Sok,Chinese,Cloudy,Low,$31.74,1.00,5.0
+DEL-5193,2025-05-21 13:27,2025-05-21 14:10,Meanchey,Japanese,Cloudy,Medium,$7.89,Free,3.1
+DEL-5029,not_a_time,2025-05-13 12:54,TK,Beverages,Clear,Low,$8.04,Free,5.0
+DEL-5022,2025-05-02 11:16,2025-05-02 11:47,Chamkarmon,Fast Food,Clear,Low,$8.66,1.00,
+DEL-5383,2025-05-23 12:21,2025-05-23 12:57,Toul Kork,Khmer,Clear,Medium,$23.22,1.00,3.7
+DEL-5229,2025-05-11 19:55,2025-05-11 20:14,Sen Sok,Khmer,Clear,Medium,$34.64,$2.00,4.7
+DEL-5415,2025-05-17 11:54,2025-05-17 12:19,Toul Kork,Fast Food,Cloudy,Medium,$27.18,nan,4.9

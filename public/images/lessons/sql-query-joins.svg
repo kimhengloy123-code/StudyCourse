@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" role="img" aria-label="SQL Queries and Table Joins">
+  <rect width="880" height="260" rx="22" fill="#183d5c"/>
+  <text x="36" y="40" fill="#bce6f7" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">RELATIONAL TABLES &amp; SQL JOINS</text>
+  <rect x="36" y="62" width="232" height="166" rx="14" fill="#fff"/>
+  <rect x="36" y="62" width="232" height="34" rx="14" fill="#4d9fc6"/>
+  <rect x="36" y="82" width="232" height="14" fill="#4d9fc6"/>
+  <text x="54" y="84" fill="#fff" font-family="sans-serif" font-size="13" font-weight="800">customers (id PK)</text>
+  <g font-family="monospace" font-size="12" fill="#23303d">
+    <text x="54" y="122">1 | Amina  | Phnom Penh</text>
+    <text x="54" y="150">2 | Dara   | Siem Reap</text>
+    <text x="54" y="178">3 | Lina   | Battambang</text>
+  </g>
+
+  <rect x="314" y="62" width="246" height="166" rx="14" fill="#fff"/>
+  <rect x="314" y="62" width="246" height="34" rx="14" fill="#7267dd"/>
+  <rect x="314" y="82" width="246" height="14" fill="#7267dd"/>
+  <text x="332" y="84" fill="#fff" font-family="sans-serif" font-size="13" font-weight="800">orders (customer_id FK)</text>
+  <g font-family="monospace" font-size="12" fill="#23303d">
+    <text x="332" y="122">901 | cid: 1 | $45.00</text>
+    <text x="332" y="150">902 | cid: 1 | $70.00</text>
+    <text x="332" y="178">903 | cid: 2 | $60.00</text>
+  </g>
+
+  <path d="M272 135h38" stroke="#b9ef66" stroke-width="3"/>
+  <path d="M566 135h32" stroke="#b9ef66" stroke-width="3"/>
+  <path d="m590 128 10 7-10 7" fill="none" stroke="#b9ef66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="608" y="62" width="236" height="166" rx="14" fill="#11273b" stroke="#4d9fc6"/>
+  <text x="626" y="90" fill="#b9ef66" font-family="sans-serif" font-size="14" font-weight="800">JOIN + GROUP BY</text>
+  <g font-family="monospace" font-size="12" fill="#e5f4fb">
+    <text x="626" y="124">Amina | 2 | $115.00</text>
+    <text x="626" y="152">Dara  | 1 | $60.00</text>
+    <text x="626" y="180">Lina  | 0 | $0.00</text>
+  </g>
+</svg>

@@ -1,0 +1,413 @@
+customer_id,gender,tenure_months,contract_type,internet_service,payment_method,monthly_charges,total_charges,churn
+CUST-2000,Male,68.0,One year,,ABA Auto-Pay,48.56,3302.08,No
+CUST-2001,Male,9.0,One year,Fiber optic,Electronic check,76.49,688.41,Yes
+CUST-2002,Female,48.0,Month-to-month,Fiber optic,ABA Auto-Pay,89.81,4310.88,No
+CUST-2003,Female,-5.0,Month-to-month,Fiber optic,Electronic check,89.03,6321.13,Yes
+CUST-2004,Female,40.0,One year,Fiber optic,,50.04,2001.6,No
+CUST-2005,F,54.0,Two year,DSL,ABA Auto-Pay,100.19,5410.26,No
+CUST-2006,Female,6.0,Month-to-month,Fiber optic,ABA Auto-Pay,52.21,313.26,Yes
+CUST-2007,Male,41.0,Two year,No,,87.74,3597.34,No
+CUST-2008,Female,59.0,Two year,Fiber optic,ABA Auto-Pay,32.8, ,No
+CUST-2009,Male,13.0,Month-to-month,Fiber optic,Electronic check,57.78,751.14,Yes
+CUST-2010,M,71.0,One year,Fiber optic,,113.29,8043.59,yes
+CUST-2011,Male,6.0,Month-to-month,DSL,ABA Auto-Pay,109.79,658.74,Yes
+CUST-2012,Male,9.0,Month-to-month,DSL,ABA Auto-Pay,56.31,506.79,Yes
+CUST-2013,F,61.0,Two year,,Credit card,106.62,6503.82,Yes
+CUST-2014,Female,59.0,month to month,Fiber optic,Electronic check,52.88,3119.92,No
+CUST-2015,Female,,Month-to-month,DSL,Electronic check,54.03,2485.38,No
+CUST-2016,Female,45.0,Month-to-month,DSL,Electronic check,86.99,3914.55,No
+CUST-2017,Male,63.0,One year,Fiber optic,Electronic check,68.97,4345.11,No
+CUST-2018,Male,40.0,Two year,DSL,,47.26,1890.4,No
+CUST-2019,Female,39.0,Month-to-month,Fiber optic,ABA Auto-Pay,23.96,934.44,No
+CUST-2020,Male,55.0,One year,Fiber optic,Bank transfer,41.07,2258.85,N
+CUST-2021,Female,17.0,One year,Fiber optic,ABA Auto-Pay,41.79,710.43,No
+CUST-2022,Male,38.0,Month-to-month,No,Electronic check,42.42,1611.96,Yes
+CUST-2023,Male,59.0,Month-to-month,Fiber optic,Electronic check,54.17,3196.03,No
+CUST-2024,Female,41.0,Month-to-month,No,ABA Auto-Pay,59.94, ,Yes
+CUST-2025,Male,23.0,month to month,DSL,Electronic check,100.81,2318.63,Yes
+CUST-2026,F,43.0,One year,DSL,Credit card,42.2,1814.6,No
+CUST-2027,Male,39.0,One year,Fiber optic,,69.24,2700.36,No
+CUST-2028,Male,46.0,Two year,DSL,ABA Auto-Pay,98.88,4548.48,No
+CUST-2029,Female,17.0,One year,DSL,,24.89,423.13,No
+CUST-2030,Female,53.0,Two year,DSL,ABA Auto-Pay,86.63,"$1,450.50",No
+CUST-2031,Male,18.0,Two year,DSL,Credit card,45.02,810.36,Yes
+CUST-2032,Male,23.0,Month-to-month,Fiber optic,ABA Auto-Pay,112.82,2594.86,No
+CUST-2033,Male,16.0,Month-to-month,,ABA Auto-Pay,66.73,1067.68,Yes
+CUST-2034,Male,19.0,month to month,DSL,Credit card,110.83,2105.77,Yes
+CUST-2035,F,38.0,Month-to-month,DSL,ABA Auto-Pay,91.85,3490.3,Yes
+CUST-2036,Female,49.0,Two year,Fiber optic,Bank transfer,79.6,3900.4,No
+CUST-2037,Female,3.0,Two year,DSL,ABA Auto-Pay,95.56,286.68,Yes
+CUST-2038,Male,3.0,One year,DSL,Electronic check,114.81,344.43,No
+CUST-2039,Female,32.0,month to month,Fiber optic,ABA Auto-Pay,54.89,1756.48,No
+CUST-2040,Female,51.0,Month-to-month,No,ABA Auto-Pay,86.4,4406.4,Yes
+CUST-2041,Male,71.0,Month-to-month,DSL,Credit card,40.07,2844.97,No
+CUST-2042,Female,41.0,One year,Fiber optic,ABA Auto-Pay,90.22,3699.02,No
+CUST-2043,F,61.0,Two year,Fiber optic,Credit card,63.41,3868.01,No
+CUST-2044,Female,63.0,Month-to-month,Fiber optic,ABA Auto-Pay,64.18,4043.34,No
+CUST-2045,F,70.0,Month-to-month,Fiber optic,Electronic check,84.03,5882.1,No
+CUST-2046,Male,35.0,One year,Fiber optic,ABA Auto-Pay,76.9,2691.5,No
+CUST-2047,Male,59.0,Month-to-month,Fiber optic,Bank transfer,77.13,4550.67,No
+CUST-2048,Male,5.0,One year,DSL,ABA Auto-Pay,58.15,290.75,Yes
+CUST-2049,F,71.0,One year,No,Credit card,91.72,6512.12,No
+CUST-2050,Female,21.0,One year,No,Electronic check,52.96,1112.16,No
+CUST-2051,Male,19.0,One year,DSL,Credit card,57.54,1093.26,No
+CUST-2052,M,67.0,Month-to-month,Fiber optic,ABA Auto-Pay,70.73,4738.91,No
+CUST-2053,Female,24.0,Month-to-month,,ABA Auto-Pay,33.53,804.72,No
+CUST-2054,Male,46.0,One year,DSL,Electronic check,28.86,1327.56,No
+CUST-2055,Male,65.0,Month-to-month,,Bank transfer,114.07, ,No
+CUST-2056,Female,7.0,One year,Fiber optic,Electronic check,35.68,249.76,No
+CUST-2057,Male,40.0,Month-to-month,Fiber optic,Electronic check,70.45,2818.0,No
+CUST-2058,Male,30.0,Month-to-month,Fiber optic,Electronic check,55.42,1662.6,No
+CUST-2059,Male,61.0,Month-to-month,No,Bank transfer,108.25,6603.25,No
+CUST-2060,Female,34.0,Month-to-month,DSL,Credit card,95.21,3237.14,No
+CUST-2061,Female,19.0,Two year,Fiber optic,Bank transfer,27.31,518.89,No
+CUST-2062,Female,60.0,month to month,DSL,Electronic check,23.43,1405.8,Yes
+CUST-2063,Female,65.0,Month-to-month,Fiber optic,Bank transfer,42.86,2785.9,No
+CUST-2064,Female,60.0,Month-to-month,DSL,Electronic check,81.86,4911.6,No
+CUST-2065,Male,66.0,One year,DSL,Electronic check,81.89,5404.74,No
+CUST-2066,Female,11.0,Month-to-month,Fiber optic,Credit card,93.79,1031.69,No
+CUST-2067,Male,67.0,Month-to-month,Fiber optic,ABA Auto-Pay,98.06,6570.02,No
+CUST-2068,Female,39.0,Month-to-month,Fiber optic,Electronic check,87.52,3413.28,Yes
+CUST-2069,Male,8.0,One year,Fiber optic,ABA Auto-Pay,21.64,173.12,No
+CUST-2070,Male,66.0,Two year,DSL,Bank transfer,37.56,2478.96,No
+CUST-2071,Female,51.0,One year,Fiber optic,Electronic check,50.57,2579.07,No
+CUST-2072,Male,54.0,One year,Fiber optic,Bank transfer,96.52,5212.08,No
+CUST-2073,Female,5.0,Month-to-month,No,ABA Auto-Pay,87.7,438.5,Yes
+CUST-2074,Female,40.0,One year,DSL,,105.35,4214.0,No
+CUST-2075,Male,2.0,Month-to-month,No,ABA Auto-Pay,33.15,66.3,Yes
+CUST-2076,Male,6.0,One year,DSL,Bank transfer,75.7,454.2,No
+CUST-2077,Female,68.0,One year,No,Bank transfer,64.67,4397.56,No
+CUST-2078,Male,51.0,Two year,DSL,Electronic check,85.85,4378.35,No
+CUST-2079,M,60.0,Month-to-month,No,Bank transfer,72.17,4330.2,Yes
+CUST-2080,Male,3.0,Two year,No,Electronic check,101.07,303.21,No
+CUST-2081,Male,15.0,One year,DSL,ABA Auto-Pay,25.11,376.65,No
+CUST-2082,Female,13.0,One year,Fiber optic,ABA Auto-Pay,29.04,377.52,No
+CUST-2083,Female,69.0,One year,Fiber optic,Bank transfer,33.83,2334.27,No
+CUST-2084,Female,14.0,month to month,Fiber optic,Electronic check,100.37,1405.18,Yes
+CUST-2085,Female,19.0,Month-to-month,Fiber optic,Bank transfer,49.84,946.96,Yes
+CUST-2086,Male,5.0,Month-to-month,DSL,Credit card,45.05,225.25,No
+CUST-2087,Female,23.0,Month-to-month,DSL,ABA Auto-Pay,54.43,1251.89,No
+CUST-2088,M,41.0,Month-to-month,DSL,Bank transfer,97.24,3986.84,Yes
+CUST-2089,Female,8.0,Two year,,ABA Auto-Pay,35.29,282.32,No
+CUST-2090,Male,3.0,Month-to-month,No,ABA Auto-Pay,111.86,335.58,No
+CUST-2091,Male,20.0,One year,DSL,Electronic check,48.3,966.0,No
+CUST-2092,Female,69.0,One year,Fiber optic,Electronic check,56.95,3929.55,No
+CUST-2093,Male,17.0,Month-to-month,No,ABA Auto-Pay,94.11,1599.87,Yes
+CUST-2094,Male,2.0,Month-to-month,Fiber optic,,64.3,128.6,Yes
+CUST-2095,Female,3.0,Two year,Fiber optic,Bank transfer,111.3,333.9,No
+CUST-2096,Male,66.0,Month-to-month,DSL,Electronic check,40.72,2687.52,Yes
+CUST-2097,Female,25.0,One year,,ABA Auto-Pay,48.2,1205.0,Yes
+CUST-2098,Male,18.0,One year,No,Electronic check,98.35,1770.3,No
+CUST-2099,Female,22.0,One year,No,Bank transfer,106.51,2343.22,No
+CUST-2100,F,45.0,One year,DSL,Credit card,102.24,4600.8,No
+CUST-2101,Male,37.0,Month-to-month,DSL,Electronic check,25.19,932.03,No
+CUST-2102,F,39.0,Month-to-month,DSL,ABA Auto-Pay,58.48,2280.72,Yes
+CUST-2103,Female,33.0,Month-to-month,DSL,ABA Auto-Pay,35.61,1175.13,No
+CUST-2104,Male,6.0,month to month,DSL,Bank transfer,46.83,280.98,No
+CUST-2105,Male,20.0,Month-to-month,DSL,Credit card,82.79,1655.8,No
+CUST-2106,Male,34.0,Month-to-month,No,Electronic check,21.43,728.62,Yes
+CUST-2107,Male,42.0,Month-to-month,,Electronic check,29.35,1232.7,No
+CUST-2108,Female,22.0,month to month,Fiber optic,,99.79,2195.38,Yes
+CUST-2109,F,21.0,Month-to-month,DSL,Credit card,110.44,2319.24,No
+CUST-2110,Female,55.0,Two year,Fiber optic,Electronic check,91.84,5051.2,No
+CUST-2111,Male,63.0,Two year,No,Electronic check,28.19,1775.97,No
+CUST-2112,Male,5.0,One year,DSL,Bank transfer,110.2,551.0,No
+CUST-2113,Female,53.0,Month-to-month,Fiber optic,Electronic check,103.14,5466.42,No
+CUST-2114,Female,56.0,month to month,DSL,Credit card,98.46,5513.76,No
+CUST-2115,Male,12.0,Two year,DSL,Electronic check,95.9,1150.8,No
+CUST-2116,Male,47.0,Month-to-month,DSL,Electronic check,48.3,2270.1,No
+CUST-2117,Male,40.0,Two year,DSL,ABA Auto-Pay,29.58,1183.2,No
+CUST-2118,Female,35.0,Two year,Fiber optic,Credit card,102.17,3575.95,No
+CUST-2119,Female,55.0,Month-to-month,Fiber optic,Electronic check,85.9,4724.5,Yes
+CUST-2120,F,50.0,Month-to-month,DSL,Bank transfer,20.0,1000.0,No
+CUST-2121,Male,12.0,One year,Fiber optic,ABA Auto-Pay,40.86,490.32,Yes
+CUST-2122,Male,63.0,Two year,Fiber optic,ABA Auto-Pay,76.05,4791.15,No
+CUST-2123,Female,12.0,Month-to-month,DSL,Credit card,114.9,1378.8,Yes
+CUST-2124,Female,26.0,Month-to-month,No,,26.83,697.58,No
+CUST-2125,Female,33.0,Month-to-month,DSL,ABA Auto-Pay,55.59,1834.47,Yes
+CUST-2126,Female,41.0,Month-to-month,DSL,Electronic check,66.92,2743.72,No
+CUST-2127,Male,28.0,One year,DSL,Electronic check,52.0,1456.0,No
+CUST-2128,Female,31.0,Month-to-month,DSL,Electronic check,66.08,2048.48,No
+CUST-2129,Male,60.0,One year,Fiber optic,Electronic check,71.78,4306.8,No
+CUST-2130,Male,18.0,Month-to-month,DSL,Credit card,54.8,986.4,No
+CUST-2131,Male,70.0,Month-to-month,DSL,ABA Auto-Pay,62.11,4347.7,Yes
+CUST-2132,Female,5.0,Month-to-month,DSL,Electronic check,29.44,147.2,Yes
+CUST-2133,Male,6.0,month to month,Fiber optic,ABA Auto-Pay,110.21,661.26,No
+CUST-2134,Female,50.0,Month-to-month,Fiber optic,Electronic check,86.22,4311.0,No
+CUST-2135,M,30.0,One year,No,ABA Auto-Pay,31.15,934.5,No
+CUST-2136,F,42.0,One year,Fiber optic,Credit card,79.19,3325.98,No
+CUST-2137,Female,39.0,Month-to-month,DSL,ABA Auto-Pay,77.73,3031.47,No
+CUST-2138,Female,23.0,Two year,DSL,Credit card,35.69,820.87,No
+CUST-2139,F,46.0,Month-to-month,DSL,Electronic check,35.01,1610.46,No
+CUST-2140,M,11.0,One year,Fiber optic,Electronic check,102.81,1130.91,No
+CUST-2141,F,66.0,Month-to-month,No,Credit card,61.44,4055.04,Yes
+CUST-2142,F,65.0,One year,Fiber optic,ABA Auto-Pay,100.9,6558.5,No
+CUST-2143,Female,21.0,Two year,No,ABA Auto-Pay,59.58,1251.18,No
+CUST-2144,Male,3.0,One year,DSL,Electronic check,96.98,290.94,No
+CUST-2145,Male,21.0,Month-to-month,No,ABA Auto-Pay,54.54,1145.34,Yes
+CUST-2146,Male,54.0,Two year,Fiber optic,Credit card,50.56,2730.24,No
+CUST-2147,Female,39.0,One year,No,Bank transfer,25.88,1009.32,No
+CUST-2148,Female,50.0,Month-to-month,DSL,Bank transfer,53.43,2671.5,No
+CUST-2149,Male,27.0,Two year,No,Bank transfer,42.16,1138.32,No
+CUST-2150,Female,22.0,Month-to-month,No,Credit card,43.29,952.38,No
+CUST-2151,Male,39.0,Two year,No,Electronic check,40.72,1588.08,No
+CUST-2152,Female,53.0,Month-to-month,Fiber optic,Electronic check,107.33,5688.49,No
+CUST-2153,Male,20.0,Two year,Fiber optic,ABA Auto-Pay,25.01,500.2,Yes
+CUST-2154,Female,6.0,Month-to-month,Fiber optic,Bank transfer,104.26,625.56,No
+CUST-2155,Male,71.0,One year,Fiber optic,Bank transfer,53.21,3777.91,No
+CUST-2156,F,28.0,Two year,DSL,Electronic check,66.99,1875.72,No
+CUST-2157,Male,7.0,month to month,DSL,Credit card,114.91,804.37,No
+CUST-2158,Female,72.0,Month-to-month,Fiber optic,ABA Auto-Pay,47.98,3454.56,No
+CUST-2159,Male,24.0,month to month,DSL,Electronic check,83.61,2006.64,No
+CUST-2160,Male,62.0,One year,Fiber optic,ABA Auto-Pay,88.53,5488.86,No
+CUST-2161,Male,55.0,month to month,No,Electronic check,26.45,1454.75,Yes
+CUST-2162,Female,57.0,One year,Fiber optic,ABA Auto-Pay,99.59,5676.63,No
+CUST-2163,Male,65.0,Month-to-month,Fiber optic,Credit card,85.81,5577.65,No
+CUST-2164,Male,42.0,One year,DSL,,27.21,1142.82,No
+CUST-2165,Female,62.0,Month-to-month,No,ABA Auto-Pay,89.98,5578.76,Yes
+CUST-2166,Female,57.0,One year,No,Electronic check,45.29,2581.53,No
+CUST-2167,Male,3.0,One year,Fiber optic,Bank transfer,55.99,167.97,Yes
+CUST-2168,Female,20.0,Month-to-month,No,ABA Auto-Pay,27.03,540.6,No
+CUST-2169,Female,6.0,Two year,Fiber optic,ABA Auto-Pay,75.64,453.84,Yes
+CUST-2170,Female,45.0,Two year,Fiber optic,Electronic check,67.67,3045.15,No
+CUST-2171,Male,16.0,Two year,DSL,ABA Auto-Pay,35.86,573.76,Yes
+CUST-2172,Female,71.0,Month-to-month,Fiber optic,Bank transfer,42.03,2984.13,Yes
+CUST-2173,Female,13.0,One year,DSL,Bank transfer,40.81,530.53,No
+CUST-2174,Female,14.0,Month-to-month,Fiber optic,Electronic check,49.56,693.84,No
+CUST-2175,Female,22.0,Month-to-month,Fiber optic,Credit card,65.67,1444.74,No
+CUST-2176,Male,47.0,Two year,Fiber optic,Bank transfer,68.57,3222.79,Yes
+CUST-2177,M,29.0,Two year,Fiber optic,Bank transfer,68.15,1976.35,No
+CUST-2178,Male,21.0,Two year,DSL,Electronic check,48.89,1026.69,No
+CUST-2179,Female,71.0,One year,Fiber optic,ABA Auto-Pay,33.12,2351.52,No
+CUST-2180,Female,15.0,Two year,Fiber optic,Electronic check,89.35,1340.25,No
+CUST-2181,F,57.0,Month-to-month,DSL,Credit card,63.84,3638.88,No
+CUST-2182,Male,20.0,Month-to-month,Fiber optic,Electronic check,97.86,1957.2,No
+CUST-2183,Female,60.0,Month-to-month,DSL,ABA Auto-Pay,114.19,6851.4,No
+CUST-2184,Female,34.0,Month-to-month,DSL,,23.64,803.76,No
+CUST-2185,Male,34.0,Month-to-month,Fiber optic,ABA Auto-Pay,100.73,3424.82,No
+CUST-2186,Male,12.0,Month-to-month,DSL,Electronic check,92.77,1113.24,Yes
+CUST-2187,Male,45.0,month to month,Fiber optic,Credit card,43.32,1949.4,No
+CUST-2188,Female,44.0,Two year,DSL,ABA Auto-Pay,22.44,987.36,No
+CUST-2189,Female,4.0,Two year,Fiber optic,Bank transfer,79.27,317.08,No
+CUST-2190,Male,40.0,One year,Fiber optic,,27.72,1108.8,No
+CUST-2191,Male,4.0,Month-to-month,Fiber optic,ABA Auto-Pay,58.76,235.04,Yes
+CUST-2192,Male,59.0,Month-to-month,Fiber optic,ABA Auto-Pay,37.63,2220.17,No
+CUST-2193,Male,52.0,Month-to-month,Fiber optic,Credit card,107.63,5596.76,No
+CUST-2194,Female,33.0,One year,DSL,Credit card,48.2,1590.6,No
+CUST-2195,Female,47.0,Two year,Fiber optic,Credit card,34.1,1602.7,No
+CUST-2196,Male,9.0,Month-to-month,DSL,ABA Auto-Pay,89.26,803.34,Yes
+CUST-2197,Male,10.0,Two year,DSL,ABA Auto-Pay,91.06,910.6,Yes
+CUST-2198,Male,14.0,Month-to-month,DSL,Bank transfer,72.15,1010.1,Yes
+CUST-2199,M,64.0,One year,Fiber optic,Bank transfer,41.85,2678.4,No
+CUST-2200,M,60.0,Month-to-month,No,ABA Auto-Pay,43.24,2594.4,Yes
+CUST-2201,Male,6.0,Month-to-month,Fiber optic,Credit card,69.81,418.86,Yes
+CUST-2202,F,34.0,One year,No,Electronic check,87.92,2989.28,Yes
+CUST-2203,Female,48.0,Month-to-month,Fiber optic,ABA Auto-Pay,75.83,3639.84,No
+CUST-2204,Female,30.0,Two year,Fiber optic,Bank transfer,86.77,2603.1,No
+CUST-2205,Male,63.0,One year,No,Credit card,83.66,5270.58,No
+CUST-2206,M,26.0,Month-to-month,Fiber optic,ABA Auto-Pay,20.75,539.5,No
+CUST-2207,Male,44.0,Month-to-month,,Bank transfer,61.65,2712.6,No
+CUST-2208,Male,47.0,Month-to-month,Fiber optic,ABA Auto-Pay,37.36,1755.92,No
+CUST-2209,Female,69.0,Month-to-month,Fiber optic,Bank transfer,69.86,4820.34,Yes
+CUST-2210,F,56.0,month to month,Fiber optic,,45.31,2537.36,Yes
+CUST-2211,Male,70.0,Two year,Fiber optic,Electronic check,51.03,3572.1,No
+CUST-2212,Female,42.0,One year,DSL,Bank transfer,31.5,1323.0,No
+CUST-2213,Male,42.0,Month-to-month,Fiber optic,Bank transfer,83.84,3521.28,Yes
+CUST-2214,Female,15.0,Month-to-month,Fiber optic,ABA Auto-Pay,60.0,900.0,Yes
+CUST-2215,Female,48.0,One year,Fiber optic,ABA Auto-Pay,97.39,4674.72,No
+CUST-2216,Female,4.0,One year,No,Electronic check,50.19,200.76,No
+CUST-2217,Female,65.0,Month-to-month,No,Electronic check,105.34,6847.1,Yes
+CUST-2218,Male,24.0,One year,Fiber optic,Credit card,31.61,758.64,No
+CUST-2219,Female,43.0,Two year,DSL,Bank transfer,77.71,3341.53,No
+CUST-2220,Female,11.0,Month-to-month,Fiber optic,Electronic check,36.72,403.92,Yes
+CUST-2221,Male,66.0,One year,DSL,Electronic check,99.87,6591.42,No
+CUST-2222,Male,9.0,Two year,Fiber optic,Electronic check,67.01,603.09,Yes
+CUST-2223,Female,15.0,Month-to-month,DSL,Bank transfer,87.59,1313.85,No
+CUST-2224,Female,29.0,Two year,Fiber optic,ABA Auto-Pay,102.28,2966.12,No
+CUST-2225,Female,18.0,month to month,Fiber optic,Electronic check,92.98,1673.64,No
+CUST-2226,Male,63.0,Month-to-month,Fiber optic,Electronic check,94.06,5925.78,No
+CUST-2227,Female,28.0,Month-to-month,Fiber optic,Electronic check,96.06,2689.68,Yes
+CUST-2228,Male,34.0,Month-to-month,Fiber optic,Electronic check,87.62,2979.08,No
+CUST-2229,Male,15.0,One year,,,52.37,785.55,No
+CUST-2230,Male,22.0,Month-to-month,Fiber optic,Bank transfer,89.38,1966.36,No
+CUST-2231,F,26.0,Month-to-month,Fiber optic,ABA Auto-Pay,69.9,1817.4,No
+CUST-2232,Female,65.0,Month-to-month,DSL,Electronic check,101.14,6574.1,No
+CUST-2233,Female,7.0,One year,Fiber optic,Electronic check,113.66,795.62,No
+CUST-2234,F,44.0,Month-to-month,Fiber optic,Electronic check,74.21,3265.24,Yes
+CUST-2235,Male,41.0,month to month,Fiber optic,Credit card,106.34,4359.94,Yes
+CUST-2236,Male,69.0,Two year,,Electronic check,20.62,1422.78,No
+CUST-2237,Male,46.0,Month-to-month,Fiber optic,Bank transfer,37.68,1733.28,No
+CUST-2238,Female,25.0,One year,DSL,Bank transfer,91.06,2276.5,No
+CUST-2239,Female,51.0,Two year,DSL,ABA Auto-Pay,111.14,5668.14,No
+CUST-2240,Male,37.0,One year,DSL,Electronic check,105.13,3889.81,Yes
+CUST-2241,Male,63.0,One year,DSL,Credit card,89.63,5646.69,No
+CUST-2242,Male,53.0,Two year,Fiber optic,Electronic check,80.6,4271.8,No
+CUST-2243,Male,10.0,Month-to-month,No,,50.94,509.4,Yes
+CUST-2244,Female,31.0,Month-to-month,No,ABA Auto-Pay,42.4,1314.4,No
+CUST-2245,Male,71.0,Month-to-month,DSL,ABA Auto-Pay,95.02,6746.42,No
+CUST-2246,Female,59.0,Month-to-month,DSL,Bank transfer,65.13,3842.67,No
+CUST-2247,Male,58.0,Two year,Fiber optic,Electronic check,60.42,3504.36,No
+CUST-2248,Male,61.0,month to month,DSL,ABA Auto-Pay,62.19,3793.59,No
+CUST-2249,Male,65.0,Month-to-month,No,ABA Auto-Pay,61.67,4008.55,No
+CUST-2250,Male,32.0,Month-to-month,Fiber optic,ABA Auto-Pay,57.39,1836.48,No
+CUST-2251,Female,23.0,One year,Fiber optic,ABA Auto-Pay,24.18,556.14,No
+CUST-2252,Female,4.0,Month-to-month,DSL,Credit card,28.54,114.16,Yes
+CUST-2253,Male,53.0,One year,DSL,ABA Auto-Pay,25.81,1367.93,No
+CUST-2254,Male,10.0,Month-to-month,No,Electronic check,85.27,852.7,Yes
+CUST-2255,Female,61.0,Month-to-month,DSL,Bank transfer,86.01,5246.61,No
+CUST-2256,Male,43.0,Two year,DSL,Credit card,82.19,3534.17,No
+CUST-2257,Female,2.0,Month-to-month,Fiber optic,ABA Auto-Pay,29.84,59.68,No
+CUST-2258,Female,16.0,One year,Fiber optic,Bank transfer,98.56,1576.96,No
+CUST-2259,F,39.0,One year,Fiber optic,Credit card,69.72,2719.08,Yes
+CUST-2260,Female,66.0,Two year,No,ABA Auto-Pay,81.4,5372.4,No
+CUST-2261,Female,11.0,Two year,Fiber optic,Electronic check,38.82,427.02,Yes
+CUST-2262,Female,64.0,Two year,Fiber optic,Credit card,73.79,4722.56,No
+CUST-2263,F,12.0,Month-to-month,DSL,Electronic check,89.54,1074.48,No
+CUST-2264,Female,68.0,Month-to-month,Fiber optic,ABA Auto-Pay,48.51,3298.68,No
+CUST-2265,Female,17.0,Two year,Fiber optic,Bank transfer,111.04,1887.68,No
+CUST-2266,Female,31.0,One year,,Electronic check,55.42,1718.02,Yes
+CUST-2267,Female,63.0,Month-to-month,DSL,Electronic check,48.59,3061.17,No
+CUST-2268,Female,63.0,Month-to-month,DSL,ABA Auto-Pay,108.19,6815.97,No
+CUST-2269,Male,43.0,Month-to-month,Fiber optic,Electronic check,33.64,1446.52,No
+CUST-2270,Female,11.0,Month-to-month,No,ABA Auto-Pay,39.56,435.16,Yes
+CUST-2271,Female,49.0,Two year,Fiber optic,ABA Auto-Pay,66.49,3258.01,No
+CUST-2272,M,34.0,Two year,Fiber optic,Bank transfer,48.06,1634.04,No
+CUST-2273,Female,53.0,Two year,Fiber optic,Electronic check,74.88,3968.64,No
+CUST-2274,Female,25.0,One year,DSL,Bank transfer,40.33,1008.25,No
+CUST-2275,Female,72.0,Two year,No,ABA Auto-Pay,111.7,8042.4,No
+CUST-2276,Male,20.0,Month-to-month,DSL,Bank transfer,86.74,1734.8,Yes
+CUST-2277,Male,72.0,Two year,Fiber optic,Electronic check,58.1,4183.2,No
+CUST-2278,Female,24.0,Month-to-month,Fiber optic,Credit card,97.04,2328.96,Yes
+CUST-2279,Female,59.0,Month-to-month,DSL,Credit card,29.0,1711.0,No
+CUST-2280,Female,49.0,Two year,No,Electronic check,51.51,2523.99,No
+CUST-2281,Female,64.0,Month-to-month,No,Bank transfer,100.65,6441.6,No
+CUST-2282,M,59.0,One year,,Electronic check,74.95,4422.05,No
+CUST-2283,Female,29.0,Month-to-month,DSL,ABA Auto-Pay,75.15,2179.35,No
+CUST-2284,Male,48.0,Month-to-month,No,Bank transfer,58.11,2789.28,No
+CUST-2285,Male,41.0,Month-to-month,Fiber optic,Electronic check,78.2,3206.2,Yes
+CUST-2286,F,64.0,Month-to-month,Fiber optic,Bank transfer,84.52,5409.28,Yes
+CUST-2287,Female,47.0,One year,Fiber optic,ABA Auto-Pay,96.6,4540.2,No
+CUST-2288,Female,23.0,Month-to-month,Fiber optic,Electronic check,80.88,1860.24,Yes
+CUST-2289,Female,7.0,month to month,Fiber optic,Credit card,45.6,319.2,No
+CUST-2290,Female,11.0,Month-to-month,Fiber optic,,26.22,288.42,No
+CUST-2291,Male,62.0,One year,Fiber optic,ABA Auto-Pay,50.95,3158.9,No
+CUST-2292,Male,16.0,Two year,DSL,ABA Auto-Pay,65.92,1054.72,No
+CUST-2293,Female,32.0,month to month,DSL,Electronic check,90.79,2905.28,Yes
+CUST-2294,Female,24.0,Two year,Fiber optic,Bank transfer,36.13,867.12,No
+CUST-2295,Male,17.0,Month-to-month,Fiber optic,Electronic check,52.79,897.43,Yes
+CUST-2296,Male,27.0,Month-to-month,DSL,,100.69,2718.63,No
+CUST-2297,Male,16.0,Two year,Fiber optic,ABA Auto-Pay,35.81,572.96,No
+CUST-2298,Female,43.0,Month-to-month,,Credit card,44.76,1924.68,Yes
+CUST-2299,Female,66.0,Month-to-month,Fiber optic,ABA Auto-Pay,78.49,5180.34,No
+CUST-2300,Male,22.0,One year,DSL,Bank transfer,67.37,1482.14,No
+CUST-2301,Female,35.0,Month-to-month,Fiber optic,,55.39,1938.65,Yes
+CUST-2302,Female,27.0,Month-to-month,DSL,Bank transfer,30.95,835.65,Yes
+CUST-2303,Female,30.0,One year,DSL,ABA Auto-Pay,76.6,2298.0,No
+CUST-2304,M,64.0,Month-to-month,Fiber optic,,33.82,2164.48,No
+CUST-2305,Male,31.0,Month-to-month,Fiber optic,Bank transfer,21.34,661.54,Yes
+CUST-2306,Male,43.0,month to month,DSL,ABA Auto-Pay,21.49,924.07,Yes
+CUST-2307,Male,14.0,Month-to-month,Fiber optic,ABA Auto-Pay,91.36,1279.04,No
+CUST-2308,F,28.0,One year,DSL,Credit card,103.0,2884.0,No
+CUST-2309,Male,1.0,Month-to-month,DSL,,36.2,36.2,No
+CUST-2310,Male,69.0,One year,Fiber optic,ABA Auto-Pay,45.6,3146.4,No
+CUST-2311,Male,53.0,One year,No,Credit card,98.38,5214.14,No
+CUST-2312,F,24.0,Two year,Fiber optic,Bank transfer,72.82,1747.68,Yes
+CUST-2313,Male,15.0,Month-to-month,Fiber optic,Electronic check,66.4,996.0,Yes
+CUST-2314,Male,26.0,Month-to-month,DSL,Credit card,95.06,2471.56,No
+CUST-2315,Male,19.0,Month-to-month,DSL,,40.15,762.85,No
+CUST-2316,Male,17.0,Month-to-month,Fiber optic,Bank transfer,62.18,1057.06,Yes
+CUST-2317,Male,63.0,One year,Fiber optic,Bank transfer,74.59,4699.17,No
+CUST-2318,F,26.0,Two year,Fiber optic,Credit card,40.38,1049.88,No
+CUST-2319,F,39.0,month to month,Fiber optic,Electronic check,62.22,2426.58,No
+CUST-2320,Male,66.0,Month-to-month,Fiber optic,Bank transfer,97.58,6440.28,No
+CUST-2321,F,48.0,Month-to-month,Fiber optic,Bank transfer,69.59,3340.32,Yes
+CUST-2322,Female,51.0,Two year,Fiber optic,Electronic check,85.8,4375.8,No
+CUST-2323,Male,64.0,One year,Fiber optic,Electronic check,109.48,7006.72,No
+CUST-2324,Male,15.0,Two year,DSL,Electronic check,43.56,653.4,No
+CUST-2325,Female,64.0,One year,DSL,,20.67,1322.88,No
+CUST-2326,Female,15.0,One year,,Credit card,24.11,361.65,No
+CUST-2327,Male,54.0,Two year,DSL,Electronic check,42.66,2303.64,No
+CUST-2328,Female,69.0,One year,Fiber optic,Electronic check,77.88,5373.72,No
+CUST-2329,Female,8.0,Month-to-month,No,Credit card,57.58,460.64,No
+CUST-2330,Female,67.0,Month-to-month,Fiber optic,ABA Auto-Pay,42.49,2846.83,No
+CUST-2331,Female,62.0,month to month,No,Electronic check,112.87,6997.94,Yes
+CUST-2332,Female,3.0,Month-to-month,Fiber optic,Bank transfer,27.11,81.33,Yes
+CUST-2333,Female,16.0,Month-to-month,Fiber optic,Electronic check,113.61,1817.76,Yes
+CUST-2334,Female,48.0,One year,Fiber optic,ABA Auto-Pay,111.95,5373.6,No
+CUST-2335,Male,18.0,Month-to-month,Fiber optic,Electronic check,29.6,532.8,Yes
+CUST-2336,F,9.0,One year,Fiber optic,Electronic check,43.53,391.77,No
+CUST-2337,Female,53.0,One year,DSL,Bank transfer,86.61,4590.33,Yes
+CUST-2338,Male,16.0,One year,DSL,ABA Auto-Pay,25.84,413.44,No
+CUST-2339,F,18.0,Month-to-month,Fiber optic,Electronic check,94.15,1694.7,No
+CUST-2340,Male,35.0,Two year,DSL,Electronic check,96.47,3376.45,No
+CUST-2341,Female,25.0,Month-to-month,DSL,Electronic check,110.28,2757.0,No
+CUST-2342,Female,24.0,Month-to-month,Fiber optic,Bank transfer,113.89,2733.36,Yes
+CUST-2343,Male,47.0,Two year,Fiber optic,Credit card,111.11,5222.17,No
+CUST-2344,Male,56.0,month to month,Fiber optic,ABA Auto-Pay,83.1,4653.6,No
+CUST-2345,Male,26.0,One year,DSL,,25.39,660.14,Yes
+CUST-2346,Male,65.0,Two year,Fiber optic,,78.21,5083.65,Yes
+CUST-2347,Female,57.0,One year,Fiber optic,ABA Auto-Pay,48.04,2738.28,No
+CUST-2348,Male,19.0,Month-to-month,DSL,Bank transfer,87.79,1668.01,No
+CUST-2349,Male,33.0,Month-to-month,Fiber optic,ABA Auto-Pay,73.47,2424.51,No
+CUST-2350,Female,32.0,Month-to-month,DSL,ABA Auto-Pay,97.48,3119.36,Yes
+CUST-2351,Female,13.0,Month-to-month,Fiber optic,Credit card,70.94,922.22,No
+CUST-2352,Female,17.0,Month-to-month,DSL,Electronic check,109.18,1856.06,Yes
+CUST-2353,Female,51.0,Month-to-month,Fiber optic,Bank transfer,103.71,5289.21,No
+CUST-2354,Male,37.0,Month-to-month,DSL,ABA Auto-Pay,112.88,4176.56,No
+CUST-2355,Female,61.0,Two year,,Credit card,85.47,5213.67,No
+CUST-2356,Female,8.0,Month-to-month,DSL,Electronic check,70.75,566.0,No
+CUST-2357,Female,35.0,Month-to-month,DSL,ABA Auto-Pay,101.8,3563.0,Yes
+CUST-2358,Male,5.0,One year,Fiber optic,Bank transfer,53.06,265.3,Yes
+CUST-2359,Male,38.0,Month-to-month,DSL,ABA Auto-Pay,90.1,3423.8,No
+CUST-2360,Female,43.0,Two year,Fiber optic,Bank transfer,88.47,3804.21,No
+CUST-2361,Female,12.0,Month-to-month,No,Electronic check,81.26,975.12,Yes
+CUST-2362,Male,32.0,Two year,DSL,Electronic check,100.84,3226.88,No
+CUST-2363,Female,67.0,Month-to-month,No,ABA Auto-Pay,30.37,2034.79,Yes
+CUST-2364,Male,14.0,month to month,DSL,Bank transfer,50.67,709.38,No
+CUST-2365,Female,57.0,month to month,Fiber optic,Bank transfer,114.78,6542.46,No
+CUST-2366,Male,67.0,month to month,DSL,,98.17,6577.39,No
+CUST-2367,M,17.0,Month-to-month,DSL,ABA Auto-Pay,36.59,622.03,Yes
+CUST-2368,Male,64.0,month to month,DSL,Electronic check,53.1,3398.4,Yes
+CUST-2369,Male,44.0,One year,Fiber optic,Bank transfer,68.17,2999.48,No
+CUST-2370,Female,47.0,One year,DSL,Bank transfer,98.11,4611.17,No
+CUST-2371,Female,51.0,Month-to-month,Fiber optic,ABA Auto-Pay,28.12,1434.12,No
+CUST-2372,F,38.0,Two year,Fiber optic,Electronic check,96.82,3679.16,No
+CUST-2373,Female,51.0,Month-to-month,Fiber optic,Credit card,113.52,5789.52,No
+CUST-2374,Female,54.0,Two year,No,ABA Auto-Pay,71.67,3870.18,No
+CUST-2375,Male,7.0,Month-to-month,DSL,Electronic check,43.15,302.05,No
+CUST-2376,Male,2.0,One year,Fiber optic,ABA Auto-Pay,61.45,122.9,No
+CUST-2377,Male,17.0,One year,DSL,Electronic check,110.09,1871.53,No
+CUST-2378,Male,36.0,Two year,Fiber optic,Bank transfer,68.86,2478.96,No
+CUST-2379,Male,22.0,Month-to-month,DSL,Bank transfer,62.9,1383.8,Yes
+CUST-2380,Female,34.0,Two year,Fiber optic,Electronic check,51.83,1762.22,No
+CUST-2381,M,68.0,Month-to-month,No,Bank transfer,95.31,6481.08,Yes
+CUST-2382,Female,45.0,Two year,Fiber optic,Electronic check,112.14,5046.3,No
+CUST-2383,Male,63.0,Two year,,Electronic check,77.84,4903.92,No
+CUST-2384,Male,37.0,Two year,Fiber optic,Electronic check,98.4,3640.8,Yes
+CUST-2385,Female,44.0,Month-to-month,No,Bank transfer,96.81,4259.64,Yes
+CUST-2386,Male,12.0,Month-to-month,Fiber optic,Credit card,30.46,365.52,No
+CUST-2387,Male,13.0,One year,Fiber optic,ABA Auto-Pay,108.5,1410.5,No
+CUST-2388,Female,7.0,Month-to-month,DSL,,71.24,498.68,Yes
+CUST-2389,Female,65.0,Two year,Fiber optic,,55.49,3606.85,Yes
+CUST-2390,Male,16.0,Month-to-month,Fiber optic,Bank transfer,47.31,756.96,Yes
+CUST-2391,Male,19.0,One year,No,Electronic check,44.83,851.77,No
+CUST-2392,Male,7.0,One year,Fiber optic,ABA Auto-Pay,58.13,406.91,Yes
+CUST-2393,Male,30.0,Month-to-month,Fiber optic,ABA Auto-Pay,110.18,3305.4,No
+CUST-2394,Male,12.0,One year,Fiber optic,ABA Auto-Pay,58.05,696.6,No
+CUST-2395,Male,49.0,Two year,Fiber optic,Electronic check,25.09,1229.41,No
+CUST-2396,Male,25.0,One year,Fiber optic,Credit card,23.81,595.25,No
+CUST-2397,Female,51.0,One year,DSL,Credit card,63.99,3263.49,No
+CUST-2398,Female,54.0,One year,,Electronic check,29.37,1585.98,No
+CUST-2399,Female,38.0,Month-to-month,Fiber optic,Electronic check,80.11,3044.18,Yes
+CUST-2038,Male,3.0,One year,DSL,Electronic check,114.81,344.43,No
+CUST-2387,Male,13.0,One year,Fiber optic,ABA Auto-Pay,108.5,1410.5,No
+CUST-2270,Female,11.0,Month-to-month,No,ABA Auto-Pay,39.56,435.16,Yes
+CUST-2181,F,57.0,Month-to-month,DSL,Credit card,63.84,3638.88,No
+CUST-2195,Female,47.0,Two year,Fiber optic,Credit card,34.1,1602.7,No
+CUST-2201,Male,6.0,Month-to-month,Fiber optic,Credit card,69.81,418.86,Yes
+CUST-2133,Male,6.0,month to month,Fiber optic,ABA Auto-Pay,110.21,661.26,No
+CUST-2118,Female,35.0,Two year,Fiber optic,Credit card,102.17,3575.95,No
+CUST-2189,Female,4.0,Two year,Fiber optic,Bank transfer,79.27,317.08,No
+CUST-2165,Female,62.0,Month-to-month,No,ABA Auto-Pay,89.98,5578.76,Yes
+CUST-2222,Male,9.0,Two year,Fiber optic,Electronic check,67.01,603.09,Yes
+CUST-2340,Male,35.0,Two year,DSL,Electronic check,96.47,3376.45,No
