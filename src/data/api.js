@@ -23,6 +23,13 @@ export function clearAdminToken() {
   setAdminToken('')
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
+export function resolveApiUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path
+  return API_BASE_URL ? `${API_BASE_URL}${path}` : path
+}
+
 export async function apiRequest(path, options = {}) {
   const localToken = getAdminToken()
   const token = localToken || (await auth.currentUser?.getIdToken())
@@ -33,7 +40,7 @@ export async function apiRequest(path, options = {}) {
   }
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const response = await fetch(path, { ...options, headers })
+  const response = await fetch(resolveApiUrl(path), { ...options, headers })
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) {
     throw new Error(payload.error || payload.message || 'Request failed.')

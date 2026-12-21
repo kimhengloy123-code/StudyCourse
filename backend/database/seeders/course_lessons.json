@@ -2164,5 +2164,156 @@
         "imageAlt": "CTE and window function pipeline producing ranked analytical output"
       }
     ]
+  },
+  "git-github": {
+    "title": "Git & GitHub",
+    "level": "Beginner to Pro",
+    "overview": "Master version control from your first commit to branches, pull requests, resolving merge conflicts, and collaborating cleanly on GitHub.",
+    "lessons": [
+      {
+        "title": "Initialize a repository, stage changes, and make your first commit",
+        "duration": "15 min",
+        "summary": "Configure your Git identity, turn any project folder into a tracked repository, and save clean snapshots using git status, git add, and git commit.",
+        "keyPoints": [
+          "Set your author name and email once with git config --global.",
+          "Understand the three areas: Working Directory, Staging Area, and Repository.",
+          "Write clear, short commit messages that explain why a change was made."
+        ],
+        "practice": "Create a new folder, run git init, add a README.md file, stage it with git add, and create your first commit.",
+        "example": "git config --global user.name \"Norn Kimheng\"\ngit config --global user.email \"you@example.com\"\n\ngit init\necho \"# My Project\" > README.md\ngit status\ngit add README.md\ngit commit -m \"Add project README\"",
+        "sampleData": {
+          "title": "Git File Lifecycle States",
+          "headers": ["state", "command", "meaning"],
+          "rows": [
+            ["Untracked", "git add README.md", "Move file into Staging Area"],
+            ["Staged", "git commit -m \"...\"", "Save permanent snapshot in history"],
+            ["Clean", "git status", "No uncommitted changes"]
+          ],
+          "output": "[main (root-commit) a1b2c3d] Add project README — 1 file changed"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Git workflow from working directory to staging area and commit history"
+      },
+      {
+        "title": "Inspect commit history, view diffs, and safely undo changes",
+        "duration": "20 min",
+        "summary": "Read your project timeline with git log, inspect line-by-line changes using git diff, and recover safely with git restore and git revert.",
+        "keyPoints": [
+          "Use git log --oneline --graph to see a compact visual history.",
+          "Check exact line changes before committing with git diff and git diff --staged.",
+          "Prefer git revert over hard resets once commits have been pushed to GitHub."
+        ],
+        "practice": "Edit a line in README.md, inspect the change with git diff, then discard the unstaged edit cleanly using git restore README.md.",
+        "example": "git log --oneline -n 5\ngit diff\ngit restore README.md\n# Safely undo an older commit without rewriting history:\ngit revert a1b2c3d",
+        "sampleData": {
+          "title": "Common Inspection & Undo Commands",
+          "headers": ["command", "scope", "safe_after_push"],
+          "rows": [
+            ["git diff", "Unstaged file edits", "Yes"],
+            ["git restore <file>", "Discard local edits", "Yes"],
+            ["git revert <hash>", "Creates inverse commit", "Yes"]
+          ],
+          "output": "a1b2c3d (HEAD -> main) Add project README"
+        },
+        "image": "/images/lessons/code-flow-functions.svg",
+        "imageAlt": "Comparing file diffs and stepping safely through Git commit history"
+      },
+      {
+        "title": "Create feature branches, merge code, and resolve conflicts",
+        "duration": "25 min",
+        "summary": "Build new features in isolation using branches without breaking main, then merge your work and resolve merge conflicts calmly.",
+        "keyPoints": [
+          "Create and switch to a new branch in one step with git switch -c feature/login.",
+          "Merge completed feature branches back into main and delete old branches.",
+          "Read conflict markers (<<<<<<<, =======, >>>>>>>), keep the right code, stage, and commit."
+        ],
+        "practice": "Create a branch named feature/hero, commit a small edit on it, switch back to main, and merge feature/hero into main.",
+        "example": "git switch -c feature/hero\n# edit files and commit\ngit add .\ngit commit -m \"Improve hero layout\"\n\ngit switch main\ngit merge feature/hero\ngit branch -d feature/hero",
+        "sampleData": {
+          "title": "Branching & Merging Flow",
+          "headers": ["branch", "commit", "status"],
+          "rows": [
+            ["main", "a1b2c3d", "Stable release branch"],
+            ["feature/hero", "e4f5a6b", "Merged into main"],
+            ["main", "9c8d7e6", "Includes feature/hero changes"]
+          ],
+          "output": "Updating a1b2c3d..e4f5a6b — Fast-forward merge complete"
+        },
+        "image": "/images/lessons/etl-pipeline.svg",
+        "imageAlt": "Feature branch diverging from main and merging cleanly back"
+      },
+      {
+        "title": "Connect your repository to GitHub with push, pull, and tokens",
+        "duration": "20 min",
+        "summary": "Link a local repository to GitHub using git remote, authenticate securely with Personal Access Tokens or SSH keys, and sync changes with push and pull.",
+        "keyPoints": [
+          "Inspect or update remote URLs with git remote -v and git remote set-url origin.",
+          "Authenticate HTTPS pushes with a GitHub Personal Access Token (repo scope) or SSH key.",
+          "Always git pull before starting new work on a shared branch."
+        ],
+        "practice": "Create an empty GitHub repository, connect it as origin, and push your main branch with git push -u origin main.",
+        "example": "git remote add origin https://github.com/username/my-project.git\ngit branch -M main\ngit push -u origin main\n\n# Later, fetch and merge teammates' updates:\ngit pull origin main",
+        "sampleData": {
+          "title": "Local ↔ GitHub Sync Commands",
+          "headers": ["action", "command", "direction"],
+          "rows": [
+            ["Upload commits", "git push -u origin main", "Local → GitHub"],
+            ["Download & merge", "git pull origin main", "GitHub → Local"],
+            ["Check remote URL", "git remote -v", "Inspect config"]
+          ],
+          "output": "branch 'main' set up to track 'origin/main'"
+        },
+        "image": "/images/lessons/web-html-css-dom.svg",
+        "imageAlt": "Syncing commits between a local Git repository and GitHub remote"
+      },
+      {
+        "title": "Collaborate with Pull Requests, Code Reviews, and Issues",
+        "duration": "20 min",
+        "summary": "Work like a real engineering team on GitHub by pushing feature branches, opening Pull Requests (PRs), reviewing diffs, and linking Issues.",
+        "keyPoints": [
+          "Push a feature branch to GitHub and open a Pull Request into main.",
+          "Write a clear PR description listing what changed and how you tested it.",
+          "Use 'Closes #12' in a PR description to automatically close the linked Issue on merge."
+        ],
+        "practice": "Push a new branch to GitHub, open a Pull Request against main, review your own diff in the Files Changed tab, and merge it.",
+        "example": "git switch -c fix/navbar-spacing\ngit add src/style.css\ngit commit -m \"Fix navbar spacing on mobile\"\ngit push -u origin fix/navbar-spacing\n# Open Pull Request on GitHub -> Review -> Squash & Merge",
+        "sampleData": {
+          "title": "Team Pull Request Checklist",
+          "headers": ["step", "owner", "goal"],
+          "rows": [
+            ["1. Open PR", "Author", "Explain changes & test steps"],
+            ["2. Code Review", "Reviewer", "Verify logic, edge cases & style"],
+            ["3. Merge PR", "Maintainer", "Land clean commits onto main"]
+          ],
+          "output": "PR #4 merged into main — linked Issue #12 closed automatically"
+        },
+        "image": "/images/lessons/oop-classes-files.svg",
+        "imageAlt": "Pull Request review workflow from feature branch to merged main branch"
+      },
+      {
+        "title": "Keep repositories clean with .gitignore, tags, and releases",
+        "duration": "20 min",
+        "summary": "Prevent secrets and build artifacts from ever entering Git using .gitignore, untrack accidental files safely, and mark versions with Git tags.",
+        "keyPoints": [
+          "Always ignore .env files, node_modules/, vendor/, dist/, and cache folders in .gitignore.",
+          "Remove an accidentally tracked file without deleting it locally using git rm --cached.",
+          "Tag stable releases (e.g., v1.0.0) and publish release notes on GitHub."
+        ],
+        "practice": "Add .env and node_modules/ to .gitignore, verify with git status, and create an annotated tag v1.0.0.",
+        "example": "cat <<'EOF' >> .gitignore\nnode_modules/\ndist/\n.env\nEOF\n\ngit rm -r --cached --ignore-unmatch node_modules dist\ngit tag -a v1.0.0 -m \"First public release\"\ngit push origin v1.0.0",
+        "sampleData": {
+          "title": "Files That Must Stay Out of Git",
+          "headers": ["pattern", "reason", "fix_if_tracked"],
+          "rows": [
+            [".env", "Contains secrets & DB passwords", "git rm --cached .env + rotate keys"],
+            ["node_modules/", "Huge reinstallable dependencies", "git rm -r --cached node_modules"],
+            ["dist/", "Generated build output", "git rm -r --cached dist"]
+          ],
+          "output": "Tag v1.0.0 pushed cleanly with zero secrets or build artifacts"
+        },
+        "image": "/images/lessons/security-cia-defense.svg",
+        "imageAlt": "Keeping Git repositories clean and secret-free with .gitignore and tags"
+      }
+    ]
   }
 }

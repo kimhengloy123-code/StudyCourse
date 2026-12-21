@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getCourses } from '../data/courseStorage'
-import { apiRequest, getAdminToken } from '../data/api'
+import { apiRequest, getAdminToken, resolveApiUrl } from '../data/api'
 import { auth } from '../firebase/firebaseConfig'
 
 export default function AdminDashboard({ admin, onSignOut }) {
@@ -58,7 +58,7 @@ export default function AdminDashboard({ admin, onSignOut }) {
     setError('')
     try {
       const token = getAdminToken() || (await auth.currentUser?.getIdToken())
-      const response = await fetch('/api/admin/registrations/export', {
+      const response = await fetch(resolveApiUrl('/api/admin/registrations/export'), {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
       if (!response.ok) {

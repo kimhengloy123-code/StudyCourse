@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f05032"/>
+      <stop offset="1" stop-color="#24292e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="40" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round">
+    <path d="M270 150v240"/>
+    <path d="M270 230c0-55 150-55 150 0v90"/>
+  </g>
+  <g fill="#17202a" stroke="#fff" stroke-width="10">
+    <circle cx="270" cy="150" r="24"/>
+    <circle cx="270" cy="270" r="24"/>
+    <circle cx="270" cy="390" r="24"/>
+    <circle cx="420" cy="220" r="24"/>
+    <circle cx="420" cy="320" r="24"/>
+  </g>
+  <rect x="520" y="150" width="295" height="240" rx="22" fill="#17202a" fill-opacity=".86" stroke="#fff" stroke-opacity=".32" stroke-width="5"/>
+  <text x="550" y="215" fill="#b9ef66" font-family="monospace" font-weight="800" font-size="25">$ git commit -m</text>
+  <text x="550" y="260" fill="#ffffff" font-family="monospace" font-weight="700" font-size="22">"feat: add login"</text>
+  <text x="550" y="308" fill="#ffb899" font-family="monospace" font-weight="700" font-size="23">$ git push origin</text>
+  <rect x="550" y="336" width="160" height="12" rx="6" fill="#b9ef66" opacity=".85"/>
+</svg>

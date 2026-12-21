@@ -4,9 +4,9 @@ import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
 import Features from './components/Features'
 import Courses from './components/Courses'
-import Rating from './components/Rating'
 import Blog from './components/Blog'
 import Footer from './components/Footer'
+import { HomeCtaBanner, LearningRoadmap } from './components/HomeShowcase'
 import CourseLessons from './components/CourseLessons'
 import AdminPage from './components/AdminPage'
 import LoginPage from './pages/LoginPage'
@@ -67,8 +67,9 @@ function HomeApp() {
         error={coursesError}
         onRetry={loadCourses}
       />
-      <Rating />
+      <LearningRoadmap />
       <Blog />
+      <HomeCtaBanner courseCount={courses.length} />
       <Footer />
     </>
   )

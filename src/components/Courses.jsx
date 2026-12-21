@@ -12,13 +12,15 @@ export default function Courses({ courses, loading, error, onRetry }) {
           Admin dashboard <span aria-hidden="true">→</span>
         </a>
       </div>
-      {error && (
+      {loading && courses.length === 0 && (
+        <p className="course-form-message" role="status">Loading courses...</p>
+      )}
+      {error && courses.length === 0 && (
         <p className="course-form-message" role="alert">
-          The course service is unavailable. Showing the available course list instead. {error}{' '}
+          Unable to load courses. {error}{' '}
           <button className="text-link" type="button" onClick={onRetry}>Retry</button>
         </p>
       )}
-      {loading && <p className="course-form-message" role="status">Loading courses from the database...</p>}
       <CourseCatalog courses={courses} />
     </section>
   )

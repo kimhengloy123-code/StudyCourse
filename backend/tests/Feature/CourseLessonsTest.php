@@ -21,7 +21,7 @@ class CourseLessonsTest extends TestCase
         $response = $this->getJson('/api/courses')->assertOk();
         $courses = collect($response->json());
 
-        $this->assertCount(10, $courses);
+        $this->assertCount(11, $courses);
 
         foreach ($courses as $course) {
             $this->assertNotEmpty($course['lessons']);

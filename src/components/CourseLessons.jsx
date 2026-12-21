@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { courses as builtInCourses } from '../data/courses'
 import { getCourseProgressStats, useLearningProgress } from '../data/learningProgress'
 import { getCourseBranding } from '../data/courseLogos'
+import { triggerButtonRipple } from '../utils/buttonRipple'
 import TechLogoStack from './TechLogoStack'
 
 function parseMinutes(duration) {
@@ -46,15 +47,15 @@ function buildLessonDetails(course) {
       summary:
         saved?.summary ||
         fallbackSaved?.summary ||
-        `Beginner-friendly walkthrough covering ${title.toLowerCase()} so you can build confidence step by step in ${course.title}.`,
+        `Step-by-step walkthrough covering ${title.toLowerCase()} in ${course.title}.`,
       keyPoints,
       practice:
         saved?.practice ||
         fallbackSaved?.practice ||
-        `Practice "${title}" using a small example file or notebook and verify your output step by step.`,
+        `Practice "${title}" using a small example file and verify your output.`,
       example: saved?.example || fallbackSaved?.example || '',
       sampleData: saved?.sampleData || fallbackSaved?.sampleData || null,
-      image: saved?.image || fallbackSaved?.image || '/images/lessons/code-flow-functions.svg',
+      image: saved?.image || fallbackSaved?.image || '',
       imageAlt: saved?.imageAlt || fallbackSaved?.imageAlt || `${title} visual overview`,
       video: saved?.video || fallbackSaved?.video || '',
       index,
@@ -65,12 +66,10 @@ function buildLessonDetails(course) {
 export default function CourseLessons({ course, loading, error, onRetry }) {
   const [openLessons, setOpenLessons] = useState(() => new Set([0]))
   const [copiedIndex, setCopiedIndex] = useState(null)
-  const [showRemainingOnly, setShowRemainingOnly] = useState(false)
   const { progress, toggleLesson, toggleBookmark, togglePractice, recordVisit } = useLearningProgress()
 
   useEffect(() => {
     setOpenLessons(new Set([0]))
-    setShowRemainingOnly(false)
     if (course?.slug) {
       recordVisit(course.slug, 0)
     }
@@ -114,23 +113,16 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
   }
 
   const builtInMeta = builtInCourses.find((item) => item.slug === course.slug)
-  const courseImage = course.image || builtInMeta?.image
   const courseLevel = course.level || builtInMeta?.level || 'Beginner'
   const courseOverview =
     course.overview ||
     builtInMeta?.overview ||
-    'Build practical skills with a clear, step-by-step beginner course designed for curious minds.'
+    'Build practical skills with a clear, step-by-step course designed for curious minds.'
   const totalMinutes = lessons.reduce((sum, lesson) => sum + parseMinutes(lesson.duration), 0)
   const totalTimeLabel = totalMinutes >= 60
     ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
     : `${totalMinutes} min`
   const allExpanded = lessons.length > 0 && openLessons.size === lessons.length
-  const authorInitials = course.author
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
 
   const progressStats = getCourseProgressStats(progress, course.slug, lessons.length)
   const completedSet = new Set(progressStats.completedIndices)
@@ -149,7 +141,6 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
   }
 
   function openAndScrollTo(index) {
-    setShowRemainingOnly(false)
     setOpenLessons((current) => {
       const next = new Set(current)
       next.add(index)
@@ -181,20 +172,8 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
     }
   }
 
-  function handleMarkAndAdvance(index) {
-    const alreadyDone = completedSet.has(index)
-    toggleLesson(course.slug, index)
-    if (!alreadyDone && index < lessons.length - 1) {
-      openAndScrollTo(index + 1)
-    }
-  }
-
-  const visibleLessons = showRemainingOnly
-    ? lessons.filter((lesson) => !completedSet.has(lesson.index))
-    : lessons
-
   return (
-    <main className="course-page">
+    <main className="course-page course-page-clean">
       <div className="course-breadcrumb">
         <a href="/courses" className="course-back-link">← All courses</a>
         <button
@@ -204,106 +183,66 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
           aria-pressed={isBookmarked}
         >
           <span aria-hidden="true">{isBookmarked ? '★' : '☆'}</span>
-          {isBookmarked ? 'Saved in library' : 'Save course'}
+          {isBookmarked ? 'Saved' : 'Save'}
         </button>
       </div>
 
-      <section className="course-hero">
+      <section className="course-hero course-hero-clean">
         <div className="course-hero-copy">
-          <span className="course-hero-kicker">{courseLevel} learning path</span>
+          <div className="course-clean-header">
+            {branding && (
+              <div className="course-clean-badge" style={{ background: branding.gradient }}>
+                <img src={branding.primary[0]?.src} alt="" aria-hidden="true" />
+              </div>
+            )}
+            <span className="course-hero-kicker">{courseLevel}</span>
+          </div>
+
           <h1>{course.title}</h1>
           <p>{courseOverview}</p>
-          <div className="course-hero-meta">
+
+          <div className="course-clean-meta">
             <span>{lessons.length} lessons</span>
-            <span>~{totalTimeLabel} total</span>
-            <span>{progressStats.percent}% complete</span>
-            <span className="course-author">
-              <span className="course-author-avatar" aria-hidden="true">{authorInitials}</span>
-              {course.author}
-            </span>
+            <span aria-hidden="true">·</span>
+            <span>~{totalTimeLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>By {course.author}</span>
           </div>
+
           {branding && (
-            <div className="course-hero-stack">
-              <span>Technologies in this course</span>
-              <TechLogoStack logos={branding.stack} max={8} showNames />
+            <div className="course-clean-tools">
+              <TechLogoStack logos={branding.stack} max={6} showNames />
             </div>
-          )}
-        </div>
-        <div className="course-hero-art">
-          {branding ? (
-            <div className="course-hero-logo-card" style={{ background: branding.gradient }}>
-              {branding.primary.map((logo) => (
-                <span className="course-logo-tile course-logo-tile-lg" key={logo.key}>
-                  <img src={logo.src} alt={`${logo.name} logo`} />
-                </span>
-              ))}
-            </div>
-          ) : courseImage ? (
-            <figure className="course-hero-image-frame">
-              <img className="course-hero-image" src={courseImage} alt={`${course.title} course illustration`} />
-            </figure>
-          ) : (
-            <>
-              <span className="course-art-orbit course-art-orbit-one" aria-hidden="true" />
-              <span className="course-art-orbit course-art-orbit-two" aria-hidden="true" />
-              <span className="course-art-card" aria-hidden="true">
-                <span className="course-art-card-icon">S</span>
-                <span className="course-art-card-line" />
-                <span className="course-art-card-line short" />
-              </span>
-              <span className="course-art-dot" aria-hidden="true" />
-            </>
           )}
         </div>
       </section>
 
-      {error && (
-        <p className="course-form-message" role="status">
-          Showing the saved course. The database is unavailable right now.
-        </p>
-      )}
-
       {progressStats.isCompleted && (
         <section className="course-celebration-banner" role="status">
           <div className="course-celebration-copy">
-            <span className="course-celebration-badge">🎉 Track Completed</span>
-            <h2>Congratulations! You completed {course.title}.</h2>
-            <p>
-              All {lessons.length} lessons ({totalTimeLabel}) are checked off. Keep practicing with the sample datasets or register for your next track!
-            </p>
+            <span className="course-celebration-badge">✓ Completed</span>
+            <h2>You finished {course.title}.</h2>
+            <p>All {lessons.length} lessons are checked off. Great work!</p>
           </div>
           <div className="course-celebration-actions">
-            <button
-              type="button"
-              className="button-primary"
-              onClick={() => window.print()}
-            >
-              Print summary <span aria-hidden="true">↗</span>
+            <button type="button" className="button-primary" onClick={() => window.print()}>
+              Print summary
             </button>
             <a className="course-celebration-next" href="/courses">
-              Explore next course →
+              More courses →
             </a>
           </div>
         </section>
       )}
 
       <div className="course-layout">
-        <section className="curriculum-panel" aria-labelledby="curriculum-title">
+        <section className="curriculum-panel curriculum-panel-clean" aria-labelledby="curriculum-title">
           <div className="curriculum-heading">
             <div>
-              <span className="section-kicker">Course outline</span>
-              <h2 id="curriculum-title">Interactive lesson roadmap</h2>
+              <span className="section-kicker">Curriculum</span>
+              <h2 id="curriculum-title">Lessons</h2>
             </div>
             <div className="curriculum-heading-actions">
-              {progressStats.isStarted && !progressStats.isCompleted && (
-                <button
-                  className={`curriculum-toggle-all${showRemainingOnly ? ' is-active' : ''}`}
-                  type="button"
-                  onClick={() => setShowRemainingOnly((current) => !current)}
-                >
-                  {showRemainingOnly ? 'Show all' : 'Remaining only'}
-                </button>
-              )}
               <button
                 className="curriculum-toggle-all"
                 type="button"
@@ -318,7 +257,7 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
           </div>
 
           <ol className="lesson-list">
-            {visibleLessons.map((lesson) => {
+            {lessons.map((lesson) => {
               const index = lesson.index
               const isOpen = openLessons.has(index)
               const isLessonDone = completedSet.has(index)
@@ -342,34 +281,18 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                       {isLessonDone ? '✓' : String(index + 1).padStart(2, '0')}
                     </span>
                     <span className="lesson-item-copy">
-                      <span className="lesson-item-meta">
-                        <span className="lesson-item-label">
-                          {isLessonDone
-                            ? 'Completed'
-                            : index === 0
-                              ? 'Start here'
-                              : `Lesson ${String(index + 1).padStart(2, '0')}`}
-                        </span>
-                        <span className="lesson-duration">{lesson.duration}</span>
-                      </span>
                       <span className="lesson-item-title">{lesson.title}</span>
+                      <span className="lesson-item-meta">
+                        <span className="lesson-duration">{lesson.duration}</span>
+                        {isLessonDone && <span className="lesson-done-text">Completed</span>}
+                      </span>
                     </span>
                     <span className="lesson-arrow" aria-hidden="true">{isOpen ? '−' : '+'}</span>
                   </button>
 
                   {isOpen && (
                     <div className="lesson-detail-panel" id={panelId}>
-                      {lesson.image && (
-                        <figure className="lesson-visual">
-                          <img
-                            className="lesson-visual-image"
-                            src={lesson.image}
-                            alt={lesson.imageAlt}
-                            loading="lazy"
-                          />
-                          <figcaption className="lesson-visual-caption">{lesson.imageAlt}</figcaption>
-                        </figure>
-                      )}
+                      <p className="lesson-detail-summary">{lesson.summary}</p>
 
                       {lesson.video && (
                         <figure className="lesson-visual">
@@ -377,14 +300,11 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                             <source src={lesson.video} />
                             Your browser does not support video playback.
                           </video>
-                          <figcaption className="lesson-visual-caption">{lesson.title} lesson video</figcaption>
                         </figure>
                       )}
 
-                      <p className="lesson-detail-summary">{lesson.summary}</p>
-
                       <div className="lesson-detail-block">
-                        <h3>What you'll cover</h3>
+                        <h3>Key takeaways</h3>
                         <ul className="lesson-key-points">
                           {lesson.keyPoints.map((point) => (
                             <li key={point}>{point}</li>
@@ -395,13 +315,13 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                       {lesson.example && (
                         <div className="lesson-detail-block">
                           <div className="lesson-code-header">
-                            <h3>Code example</h3>
+                            <h3>Example</h3>
                             <button
                               type="button"
                               className={`lesson-copy-btn${copiedIndex === index ? ' is-copied' : ''}`}
                               onClick={() => handleCopyCode(lesson.example, index)}
                             >
-                              {copiedIndex === index ? '✓ Copied!' : 'Copy code'}
+                              {copiedIndex === index ? '✓ Copied' : 'Copy'}
                             </button>
                           </div>
                           <pre className="lesson-example-code"><code>{lesson.example}</code></pre>
@@ -410,7 +330,7 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
 
                       {lesson.sampleData && (
                         <div className="lesson-detail-block">
-                          <h3>{lesson.sampleData.title || 'Sample data & output'}</h3>
+                          <h3>{lesson.sampleData.title || 'Sample output'}</h3>
                           <div className="lesson-data-card">
                             {Array.isArray(lesson.sampleData.headers) && Array.isArray(lesson.sampleData.rows) && (
                               <div className="lesson-data-table-wrap">
@@ -436,7 +356,7 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                             )}
                             {lesson.sampleData.output && (
                               <div className="lesson-data-output">
-                                <span className="lesson-data-output-label">Result / Output</span>
+                                <span className="lesson-data-output-label">Output</span>
                                 <pre><code>{lesson.sampleData.output}</code></pre>
                               </div>
                             )}
@@ -446,14 +366,14 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
 
                       <div className={`lesson-practice-box${isPracticeDone ? ' is-checked' : ''}`}>
                         <div className="lesson-practice-header">
-                          <span className="lesson-practice-label">Try it yourself</span>
+                          <span className="lesson-practice-label">Practice</span>
                           <button
                             type="button"
                             className={`lesson-practice-check${isPracticeDone ? ' is-done' : ''}`}
                             onClick={() => togglePractice(course.slug, index)}
                             aria-pressed={isPracticeDone}
                           >
-                            {isPracticeDone ? '✓ Challenge solved' : 'Mark challenge done'}
+                            {isPracticeDone ? '✓ Done' : 'Mark done'}
                           </button>
                         </div>
                         <p>{lesson.practice}</p>
@@ -467,19 +387,16 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                               type="button"
                               onClick={() => openAndScrollTo(index - 1)}
                             >
-                              ← Prev
+                              ← Previous
                             </button>
                           )}
                           <button
                             type="button"
-                            className={`lesson-complete-button${isLessonDone ? ' is-done' : ''}`}
-                            onClick={() => handleMarkAndAdvance(index)}
+                            className={`lesson-complete-button cool-btn${isLessonDone ? ' is-done' : ''}`}
+                            onPointerDown={triggerButtonRipple}
+                            onClick={() => toggleLesson(course.slug, index)}
                           >
-                            {isLessonDone
-                              ? '✓ Lesson completed'
-                              : index < lessons.length - 1
-                                ? 'Complete & next →'
-                                : 'Complete final lesson 🎉'}
+                            {isLessonDone ? '✓ Completed' : 'Mark complete'}
                           </button>
                         </div>
 
@@ -489,7 +406,7 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
                             type="button"
                             onClick={() => openAndScrollTo(index + 1)}
                           >
-                            Skip to {String(index + 2).padStart(2, '0')} →
+                            Next lesson →
                           </button>
                         )}
                       </div>
@@ -501,58 +418,61 @@ export default function CourseLessons({ course, loading, error, onRetry }) {
           </ol>
         </section>
 
-        <aside className="course-summary">
-          {branding ? (
-            <div className="course-summary-logo" style={{ background: branding.gradient }}>
-              {branding.primary.map((logo) => (
-                <span className="course-logo-tile" key={logo.key}>
-                  <img src={logo.src} alt="" aria-hidden="true" />
-                </span>
-              ))}
-            </div>
-          ) : courseImage && (
-            <img className="course-summary-thumb" src={courseImage} alt="" aria-hidden="true" />
-          )}
-          <span className="course-summary-icon" aria-hidden="true">✦</span>
-          <span className="course-summary-label">{courseLevel} snapshot</span>
-          <h2>{progressStats.isCompleted ? 'Track mastered!' : 'Track your progress.'}</h2>
-          <p>Check off lessons and hands-on challenges as you go — your progress stays saved automatically in this browser.</p>
-
+        <aside className="course-summary course-summary-clean">
           <div className="course-sidebar-progress">
             <div className="course-sidebar-progress-top">
-              <strong>{progressStats.percent}% complete</strong>
-              <span>{progressStats.completedCount} of {lessons.length}</span>
+              <strong>Progress</strong>
+              <span>{progressStats.percent}%</span>
             </div>
             <div className="course-sidebar-progress-bar">
               <span style={{ width: `${progressStats.percent}%` }} />
             </div>
+            <small className="course-sidebar-sub">
+              {progressStats.completedCount} of {lessons.length} lessons completed
+            </small>
           </div>
 
-          <div className="course-summary-stat">
-            <strong>{String(lessons.length).padStart(2, '0')}</strong>
-            <span>lessons · ~{totalTimeLabel}</span>
-          </div>
+          <dl className="course-clean-facts">
+            <div>
+              <dt>Lessons</dt>
+              <dd>{lessons.length}</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd>~{totalTimeLabel}</dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd>{courseLevel}</dd>
+            </div>
+            <div>
+              <dt>Instructor</dt>
+              <dd>{course.author}</dd>
+            </div>
+          </dl>
 
           <a
-            className="course-start-link"
+            className="course-start-link cool-btn"
             href={`#lesson-${(nextIncompleteIndex >= 0 ? nextIncompleteIndex : 0) + 1}`}
+            onPointerDown={triggerButtonRipple}
             onClick={(event) => {
               event.preventDefault()
               openAndScrollTo(nextIncompleteIndex >= 0 ? nextIncompleteIndex : 0)
             }}
           >
             {progressStats.isCompleted
-              ? 'Review from Lesson 01'
+              ? 'Review Lesson 01'
               : progressStats.isStarted
                 ? `Continue Lesson ${String(nextIncompleteIndex + 1).padStart(2, '0')}`
-                : 'Start first lesson'}{' '}
+                : 'Start Lesson 01'}{' '}
             <span aria-hidden="true">→</span>
           </a>
           <a
-            className="course-register-cta"
+            className="course-register-cta cool-btn"
             href={`/register?course=${encodeURIComponent(course.slug)}`}
+            onPointerDown={triggerButtonRipple}
           >
-            Register for this course <span aria-hidden="true">＋</span>
+            Register for course <span aria-hidden="true">＋</span>
           </a>
         </aside>
       </div>

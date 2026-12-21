@@ -141,10 +141,12 @@ export default function StudentsPage({ variant = 'students' }) {
           </div>
         </div>
 
-        {loading && <p className="course-form-message" role="status">Loading courses...</p>}
-        {error && (
+        {loading && courses.length === 0 && (
+          <p className="course-form-message" role="status">Loading courses...</p>
+        )}
+        {error && courses.length === 0 && (
           <p className="course-form-message" role="alert">
-            We couldn’t refresh the course list, so these saved courses are shown. {error}{' '}
+            Unable to load courses. {error}{' '}
             <button className="text-link" type="button" onClick={loadCourses}>Retry</button>
           </p>
         )}

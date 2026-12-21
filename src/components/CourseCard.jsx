@@ -1,6 +1,7 @@
 import { getCourseSlug } from '../data/courseStorage'
 import { courses as builtInCourses, inferCourseCategory } from '../data/courses'
 import { getCourseBranding } from '../data/courseLogos'
+import { triggerButtonRipple } from '../utils/buttonRipple'
 import TechLogoStack from './TechLogoStack'
 
 export default function CourseCard({
@@ -39,7 +40,10 @@ export default function CourseCard({
           <button
             type="button"
             className={`course-bookmark-btn${isBookmarked ? ' is-saved' : ''}`}
-            onClick={onToggleBookmark}
+            onClick={(event) => {
+              triggerButtonRipple(event)
+              onToggleBookmark()
+            }}
             aria-label={isBookmarked ? `Remove ${title} from saved courses` : `Save ${title}`}
             aria-pressed={isBookmarked}
             title={isBookmarked ? 'Saved course' : 'Save course'}
@@ -88,15 +92,16 @@ export default function CourseCard({
           </div>
         )}
 
-        <a className="course-link" href={`/courses/${resolvedSlug}/lessons`}>
-          {isCompleted ? 'Review lessons' : isStarted ? 'Continue learning' : 'View course'}{' '}
-          <span aria-hidden="true">→</span>
-        </a>
         <a
-          className="course-link course-register-link"
-          href={`/register?course=${encodeURIComponent(resolvedSlug)}`}
+          className="course-link course-link-primary cool-btn"
+          href={`/courses/${resolvedSlug}/lessons`}
+          onPointerDown={triggerButtonRipple}
+          style={branding ? { '--course-accent': branding.colors[0], '--course-accent-2': branding.colors[1] } : undefined}
         >
-          Register for course <span aria-hidden="true">＋</span>
+          <span className="course-link-label">
+            {isCompleted ? 'Review lessons' : isStarted ? 'Continue learning' : 'View course'}
+          </span>
+          <span className="course-link-icon" aria-hidden="true">→</span>
         </a>
       </div>
     </article>

@@ -53,7 +53,9 @@ class CourseController extends Controller
                 return $course->load('lessons');
             });
         } catch (QueryException $exception) {
-            if (($exception->errorInfo[0] ?? null) === '23505') {
+            $sqlState = $exception->errorInfo[0] ?? null;
+            $driverCode = $exception->errorInfo[1] ?? null;
+            if ($sqlState === '23505' || ($sqlState === '23000' && (int) $driverCode === 1062)) {
                 return response()->json(['error' => 'A course with that name already exists.'], 409);
             }
 

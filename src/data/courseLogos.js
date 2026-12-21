@@ -99,6 +99,11 @@ const courseBranding = {
     stack: ['mysql', 'postgresql', 'python', 'docker'],
     colors: ['#00758f', '#f29111'],
   },
+  'git-github': {
+    primary: ['git'],
+    stack: ['git', 'bash', 'vscode'],
+    colors: ['#f05032', '#24292e'],
+  },
 }
 
 // Aliases so curriculum keys and older slugs resolve too
@@ -120,6 +125,7 @@ const keywordRules = [
   [/java\b/, 'java-programming'],
   [/python/, 'python-programming'],
   [/cyber|security|hacking/, 'cybersecurity-fundamentals'],
+  [/\bgit\b|github/, 'git-github'],
 ]
 
 function toLogoList(keys) {

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { courses as defaultCourses } from '../data/courses'
 import { getCourses } from '../data/courseStorage'
+import { resolveApiUrl } from '../data/api'
 
 async function submitRegistration(registration) {
-  const response = await fetch('/api/registrations', {
+  const response = await fetch(resolveApiUrl('/api/registrations'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(registration),

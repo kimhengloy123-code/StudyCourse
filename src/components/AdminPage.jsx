@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import AdminDashboard from '../Admin/AdminDashboard'
+import BrandLogo, { BrandMark } from './BrandLogo'
 import { auth } from '../firebase/firebaseConfig'
 import { apiRequest, clearAdminToken, getAdminToken, setAdminToken } from '../data/api'
 
@@ -122,7 +123,7 @@ export default function AdminPage() {
     <main className="admin-page">
       {loading ? (
         <section className="admin-auth-card admin-auth-loading">
-          <span className="admin-brand-mark">SC</span>
+          <BrandMark size={42} />
           <p role="status">Checking your admin session...</p>
         </section>
       ) : admin ? (
@@ -134,8 +135,7 @@ export default function AdminPage() {
         <div className="admin-auth-layout">
           <aside className="admin-auth-aside">
             <a className="admin-brand" href="/" aria-label="StudyCourse home">
-              <span className="admin-brand-mark">SC</span>
-              <span>StudyCourse<small>ADMIN CONSOLE</small></span>
+              <BrandLogo size={42} subtitle="ADMIN CONSOLE" />
             </a>
             <div className="admin-auth-aside-copy">
               <span className="admin-auth-eyebrow">COURSE MANAGEMENT</span>

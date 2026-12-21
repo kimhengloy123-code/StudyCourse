@@ -3,6 +3,7 @@ import CourseCard from './CourseCard'
 import { inferCourseCategory } from '../data/courses'
 import { getCourseSlug } from '../data/courseStorage'
 import { getCourseProgressStats, useLearningProgress } from '../data/learningProgress'
+import { triggerButtonRipple } from '../utils/buttonRipple'
 
 const FILTER_TABS = [
   { id: 'all', label: 'All courses' },
@@ -91,7 +92,8 @@ export default function CourseCatalog({ courses, layout = 'home' }) {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              className={`course-filter-pill${isSelected ? ' is-active' : ''}`}
+              className={`course-filter-pill cool-btn${isSelected ? ' is-active' : ''}`}
+              onPointerDown={triggerButtonRipple}
               onClick={() => setActiveFilter(tab.id)}
             >
               <span>{tab.label}</span>

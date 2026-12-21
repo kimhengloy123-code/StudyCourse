@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navLinks } from '../data/navLinks'
+import BrandLogo from './BrandLogo'
 
 export default function Navbar() {
   const [activeLink, setActiveLink] = useState(() => {
@@ -135,18 +136,34 @@ export default function Navbar() {
         <span style={{ width: `${scrollProgress}%` }} />
       </span>
       <a className="brand" href="/" aria-label="StudyCourse home" onClick={handleBrandClick}>
-        <span className="brand-mark">S</span>
-        <span>StudyCourse</span>
+        <BrandLogo size={38} />
       </a>
       <button
-        className="theme-toggle"
+        className={`theme-toggle${theme === 'dark' ? ' is-night' : ''}`}
         type="button"
         onClick={toggleTheme}
         aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         aria-pressed={theme === 'dark'}
       >
-        <span className="theme-toggle-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-        <span className="theme-toggle-label">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+        <span className="theme-switch-track" aria-hidden="true">
+          <span className="theme-switch-stars">
+            <i />
+            <i />
+          </span>
+          <span className="theme-switch-thumb">
+            {theme === 'dark' ? (
+              <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" width="13" height="13">
+                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            )}
+          </span>
+        </span>
+        <span className="theme-toggle-label">{theme === 'dark' ? 'Night' : 'Day'}</span>
       </button>
       <button
         className="nav-menu-button"

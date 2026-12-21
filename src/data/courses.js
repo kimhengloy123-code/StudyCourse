@@ -10,6 +10,7 @@ import webDevelopmentImage from './course-images/web-development.svg'
 import javascriptImage from './course-images/javascript.svg'
 import cybersecurityImage from './course-images/cybersecurity.svg'
 import mysqlImage from './course-images/mysql.svg'
+import gitGithubImage from './course-images/git-github.svg'
 
 const courseImages = {
   'data-science': dataScienceImage,
@@ -22,6 +23,7 @@ const courseImages = {
   'javascript-programming': javascriptImage,
   'cybersecurity-fundamentals': cybersecurityImage,
   'mysql-database': mysqlImage,
+  'git-github': gitGithubImage,
 }
 
 export const courseCategories = {
@@ -38,6 +40,7 @@ export const courseCategories = {
   'html-css-programming': 'Web & Security',
   'javascript-programming': 'Web & Security',
   'cybersecurity-fundamentals': 'Web & Security',
+  'git-github': 'Programming',
 }
 
 export function inferCourseCategory(course) {

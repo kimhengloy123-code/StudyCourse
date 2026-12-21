@@ -12,3 +12,30 @@ export const footerLinks = [
   { label: 'Courses', href: '/courses' },
   { label: 'Services', href: '/#feature' },
 ]
+
+export const socialLinks = [
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: 'Facebook',
+    href: 'https://facebook.com/',
+  },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    handle: 'TikTok',
+    href: 'https://tiktok.com/',
+  },
+  {
+    id: 'telegram',
+    label: 'Telegram',
+    handle: 'Telegram',
+    href: 'https://t.me/',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    handle: 'kimhengloy123-code',
+    href: 'https://github.com/kimhengloy123-code',
+  },
+]
