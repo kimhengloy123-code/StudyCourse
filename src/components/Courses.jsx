@@ -8,8 +8,8 @@ export default function Courses({ courses, loading, error, onRetry }) {
           <span className="section-kicker">Popular courses</span>
           <h2>Start learning today</h2>
         </div>
-        <a className="add-course-toggle" href="/admin">
-          Admin dashboard <span aria-hidden="true">→</span>
+        <a className="add-course-toggle" href="/courses">
+          View all courses <span aria-hidden="true">→</span>
         </a>
       </div>
       {loading && courses.length === 0 && (

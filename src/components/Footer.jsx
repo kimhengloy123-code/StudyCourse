@@ -62,7 +62,6 @@ export default function Footer() {
           <a href="/students">Student Hub</a>
           <a href="/register">Register Free</a>
           <a href="/login">Student Login</a>
-          <a href="/admin">Admin Portal</a>
         </div>
 
         <div className="footer-connect">

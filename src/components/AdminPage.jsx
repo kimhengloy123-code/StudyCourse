@@ -164,7 +164,7 @@ export default function AdminPage() {
                   type="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="kimhengloy123@gmail.com"
+                  placeholder="Enter administrator email"
                   required
                   maxLength="254"
                   autoComplete="username"
@@ -194,7 +194,7 @@ export default function AdminPage() {
                 <span aria-hidden="true">↗</span>
               </button>
             </form>
-            <p className="admin-switch">Credentials are configured in <code>backend/.env</code>.</p>
+            <p className="admin-switch">Authorized administrator access only.</p>
           </section>
         </div>
       )}

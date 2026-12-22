@@ -3,7 +3,6 @@ export const navLinks = [
   { label: 'Courses', href: '/courses', sectionId: 'course' },
   { label: 'Register', href: '/register' },
   { label: 'Students', href: '/students' },
-  { label: 'Admin', href: '/admin' },
   { label: 'Services', href: '/#feature', sectionId: 'feature' },
 ]
 
