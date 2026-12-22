@@ -9,8 +9,8 @@ async function submitRegistration(registration) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(registration),
   })
-  const result = await response.json()
-  if (!response.ok) throw new Error(result.error || 'Could not complete your registration.')
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(result.error || result.message || 'Could not complete your registration.')
   return result
 }
 
